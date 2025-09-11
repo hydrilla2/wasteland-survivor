@@ -1,0 +1,73 @@
+package game;
+
+import edu.monash.fit2099.engine.actions.ActionList;
+import edu.monash.fit2099.engine.actors.Actor;
+import edu.monash.fit2099.engine.items.Item;
+import edu.monash.fit2099.engine.positions.Location;
+import game.action.SleepAction;
+import game.interfaces.Sleepable;
+
+/**
+ * A class that implemented Sleepable that can be slept by an actor to have a rest.
+ *
+ * @author Tan Ying Bin
+ * @version 1.0
+ * @since 2025-09-08
+ */
+public class Bedroll extends Item implements Sleepable {
+
+    /** The sleeping duration. */
+    private int sleepTime;
+
+    /**
+     * Constructor
+     *
+     * Creates a new Bedroll class and generate the sleepTime
+     */
+    public Bedroll() {
+        super("Bedroll", '=', true);
+        this.generateSleepTime();
+    }
+
+    /**
+     * Provides actions available to actor at that location.
+     *
+     * @param location the location that the bedroll at
+     * @return an {@link ActionList} contains sleep actions
+     */
+    @Override
+    public ActionList allowableActions(Location location) {
+        return new ActionList(new SleepAction(this));
+    }
+
+    /**
+     * Describe the sleep behavior for the actor.
+     *
+     * It will deduct one for the sleepTime in each turn
+     *
+     * @param actor the actor can sleep on the item
+     * @return a message describes the remaining sleep turn
+     */
+    @Override
+    public String sleepBy(Actor actor) {
+        sleepTime --;
+        return actor + "sleep for " + sleepTime + " turns";
+    }
+
+    /**
+     * Generates the duration of sleep time.
+     *
+     */
+    public void generateSleepTime(){
+        this.sleepTime = 6 + (int)(Math.random() * 5);
+    }
+
+    /**
+     * Getting the sleepTime
+     *
+     * @return the sleepTime
+     */
+    public int getSleepTime(){
+        return this.sleepTime;
+    }
+}
