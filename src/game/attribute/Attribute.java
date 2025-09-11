@@ -1,4 +1,4 @@
-package game.Attribute;
+package game.attribute;
 
 /**
  * The enum Attribute class represents the various attributes that can affect an actor or entity in the game.
