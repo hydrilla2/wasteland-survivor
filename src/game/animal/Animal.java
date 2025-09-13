@@ -55,6 +55,9 @@ public abstract class Animal extends Actor {
      */
     @Override
     public Action playTurn(ActionList actions, Action lastAction, GameMap map, Display display) {
+        if (lastAction.getNextAction() != null)
+            return lastAction.getNextAction();
+
         for (Behaviour behaviour : behaviours.values()) {
             Action action = behaviour.generateAction(this, map);
             if (action != null)
