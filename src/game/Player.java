@@ -10,8 +10,8 @@ import edu.monash.fit2099.engine.actors.attributes.BaseAttributes;
 import edu.monash.fit2099.engine.displays.Display;
 import edu.monash.fit2099.engine.positions.GameMap;
 import edu.monash.fit2099.engine.displays.Menu;
-import game.Attribute.Attribute;
-import game.ConsumableItem.Bottle;
+import game.attribute.Attribute;
+import game.consumableItem.Bottle;
 import game.weapon.BareFist;
 
 /**
@@ -22,6 +22,19 @@ import game.weapon.BareFist;
  * @since 2025-09-08
  */
 public class Player extends Actor {
+
+    /**
+     * The min value of the health of player
+     */
+    public static final int MIN_HEALTH = 0;
+    /**
+     * The min value of the hydration of player
+     */
+    public static final int MIN_HYDRATION = 0;
+    /**
+     * The min value of the warmth of player
+     */
+    public static final int MIN_WARMTH = 0;
 
     /**
      * Constructor.
@@ -81,8 +94,8 @@ public class Player extends Actor {
         this.modifyAttribute(Attribute.WARMTH, ActorAttributeOperation.DECREASE,1);
 
         if (!this.isConscious()){
-            this.unconscious(map);
-            //return new DoNothingAction();
+            String result = this.unconscious(map);
+            return new DoNothingAction();
         }
 
         this.showInformation(display);
@@ -107,15 +120,15 @@ public class Player extends Actor {
      *
      * The player conscious if:
      *
-     * {@link BaseAttributes#HEALTH} > 0
-     * {@link Attribute#HYDRATION} > 0
-     * {@link Attribute#WARMTH} > 0
+     * {@link BaseAttributes#HEALTH} > MIN_HEALTH
+     * {@link Attribute#HYDRATION} > MIN_HYDRATION
+     * {@link Attribute#WARMTH} > MIN_WARMTH
      *
      * @return true if the player is conscious; false otherwise
      */
     @Override
     public boolean isConscious(){
-        return this.getAttribute(BaseAttributes.HEALTH) > 0 && this.getAttribute(Attribute.HYDRATION) > 0 && this.getAttribute(Attribute.WARMTH) > 0;
+        return this.getAttribute(BaseAttributes.HEALTH) > MIN_HEALTH && this.getAttribute(Attribute.HYDRATION) > MIN_HYDRATION && this.getAttribute(Attribute.WARMTH) > MIN_WARMTH;
     }
 
 
