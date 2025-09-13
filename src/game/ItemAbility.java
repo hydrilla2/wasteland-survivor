@@ -10,8 +10,7 @@ package game;
  */
 public enum ItemAbility {
     /**
-     * Shows that the item can be drunk
+     * The item that can be eaten by the actor such as fruit
      */
-    DRINK,
-
+    CAN_BE_EATEN;
 }
