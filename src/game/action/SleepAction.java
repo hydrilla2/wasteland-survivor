@@ -15,7 +15,7 @@ import game.interfaces.Sleepable;
 public class SleepAction extends Action {
 
     /** The {@link Sleepable} object relates to this action. */
-    private Sleepable sleepable;
+    private final Sleepable sleepable;
 
     /**
      * Creates a new {@link SleepAction} for the given {@link Sleepable} object.
