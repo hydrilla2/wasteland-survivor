@@ -16,7 +16,7 @@ import game.interfaces.Consumable;
 public class ConsumeAction extends Action {
 
     /** The {@link Consumable} object relates to this action. */
-    private Consumable consumable;
+    private final Consumable consumable;
 
     /**
      * Creates a new {@link ConsumeAction} for the given {@link Consumable} object.
