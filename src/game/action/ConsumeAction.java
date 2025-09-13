@@ -31,6 +31,7 @@ public class ConsumeAction extends Action {
      * Allow the actor to consume.
      *
      * The actor is not conscious when the consumable object has toxic and becomes unconscious.
+     * If the consumable disappears then remove this consumable from the inventory of actor.
      *
      * @param actor the actor performs the consume action
      * @param map   the map contains the actor
@@ -39,6 +40,9 @@ public class ConsumeAction extends Action {
     @Override
     public String execute(Actor actor, GameMap map) {
         String result = consumable.consumedBy(actor);
+        if(consumable.isDisappear()){
+            actor.removeItemFromInventory((Item) consumable);
+        }
         if (!actor.isConscious())
             result += "\n" + actor.unconscious(map);
         return result;
