@@ -28,6 +28,7 @@ public class Hazelnut extends Fruit {
     /**
      * Consumes the hazelnut, increasing the maximum HP.
      *
+     * If the consumable disappears then remove this consumable from the inventory of actor.
      * @param actor the actor consumes the hazelnut
      * @return a description of the effect
      */
@@ -36,6 +37,9 @@ public class Hazelnut extends Fruit {
         this.decreaseRemainingUses();
         if(actor.hasStatistic(BaseAttributes.HEALTH))
             actor.modifyStatsMaximum(BaseAttributes.HEALTH, ActorAttributeOperation.UPDATE, actor.getMaximumAttribute(BaseAttributes.HEALTH)+INCREASE_MAX_HEALTH_POINT);
+        if(this.isDisappear()){
+            actor.removeItemFromInventory(this);
+        }
         return actor + " eats " + this + " and increase the maximum health by 1";
     }
 

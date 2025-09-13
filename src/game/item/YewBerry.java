@@ -23,6 +23,8 @@ public class YewBerry extends Fruit {
     /**
      * Consumes the yew berry that kills the actor immediately.
      *
+     * If the consumable disappears then remove this consumable from the inventory of actor.
+     *
      * @param actor the actor consumes the yew berry
      * @return a description of the effect
      */
@@ -31,6 +33,9 @@ public class YewBerry extends Fruit {
         this.decreaseRemainingUses();
         if(actor.hasStatistic(BaseAttributes.HEALTH))
             actor.modifyAttribute(BaseAttributes.HEALTH, ActorAttributeOperation.UPDATE, 0);
+        if(this.isDisappear()){
+            actor.removeItemFromInventory(this);
+        }
         return actor + " eats " + this + " and fell unconscious";
     }
 
