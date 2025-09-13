@@ -17,6 +17,9 @@ public enum Abilities {
      * The actor can be attacked by other actors
      */
     CAN_BE_ATTACKED,
-
+    /**
+     * The actor can tame animal
+     */
+    CAN_TAME
 
 }
