@@ -9,6 +9,9 @@ import game.animal.Bear;
 import game.animal.Deer;
 import game.animal.Wolf;
 import game.ground.Snow;
+import game.plant.HazelnutTree;
+import game.plant.WildAppleTree;
+import game.plant.YewBerryTree;
 
 import java.util.Arrays;
 import java.util.List;
@@ -21,11 +24,13 @@ public class Earth extends World {
     public void constructWorld() throws Exception {
         DefaultGroundCreator groundCreator = new DefaultGroundCreator();
         groundCreator.registerGround('.', Snow::new);
-
+        groundCreator.registerGround('T', WildAppleTree::new);
+        groundCreator.registerGround('A', HazelnutTree::new);
+        groundCreator.registerGround('Y', YewBerryTree::new);
 
         List<String> map = Arrays.asList(
                 "........................................",
-                "........................................",
+                "....T.A.Y...............................",
                 "........................................",
                 "........................................",
                 "........................................",
