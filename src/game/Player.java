@@ -11,7 +11,9 @@ import edu.monash.fit2099.engine.displays.Display;
 import edu.monash.fit2099.engine.positions.GameMap;
 import edu.monash.fit2099.engine.displays.Menu;
 import game.attribute.Attribute;
-import game.consumableItem.Bottle;
+import game.item.Bedroll;
+import game.item.Bottle;
+import game.status.Status;
 import game.weapon.BareFist;
 
 /**
@@ -94,25 +96,25 @@ public class Player extends Actor {
         this.modifyAttribute(Attribute.WARMTH, ActorAttributeOperation.DECREASE,1);
 
         if (!this.isConscious()){
-            String result = this.unconscious(map);
+            this.unconscious(map);
             return new DoNothingAction();
         }
 
-        this.showInformation(display);
+        display.print(this.showInformation());
 
         return menu.showMenu(this, display);
     }
 
     /**
-     * Prints the player's current attribute information to the display,
-     * including health, hydration, and warmth.
+     * Concetenate the information of player
      *
-     * @param display print information on console
+     * @return A string value about the information of player
      */
-    public void showInformation(Display display){
-        display.println(this.toString());
-        display.println("Hydration: " + this.getAttribute(Attribute.HYDRATION));
-        display.println("Warmth: " + this.getAttribute(Attribute.WARMTH));
+    public String showInformation(){
+        String result = this.toString() + "\n";
+        result += "Hydration: " + this.getAttribute(Attribute.HYDRATION)+ "\n";
+        result += "Warmth: " + this.getAttribute(Attribute.WARMTH)+ "\n";
+        return result;
     }
 
     /**
