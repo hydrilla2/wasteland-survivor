@@ -10,10 +10,10 @@ import edu.monash.fit2099.engine.actors.attributes.BaseAttributes;
 import edu.monash.fit2099.engine.displays.Display;
 import edu.monash.fit2099.engine.positions.GameMap;
 import edu.monash.fit2099.engine.displays.Menu;
+import game.ability.Abilities;
 import game.attribute.Attribute;
 import game.item.Bedroll;
 import game.item.Bottle;
-import game.status.Status;
 import game.weapon.BareFist;
 
 /**
@@ -55,6 +55,8 @@ public class Player extends Actor {
     public Player(String name, char displayChar, int hitPoints) {
         super(name, displayChar, hitPoints);
         this.setIntrinsicWeapon(new BareFist());
+        this.enableAbility(Abilities.CAN_ATTACK);
+        this.enableAbility(Abilities.CAN_BE_ATTACKED);
 
         this.addNewStatistic(Attribute.HYDRATION,new BaseActorAttribute(20));
         this.addNewStatistic(Attribute.WARMTH,new BaseActorAttribute(30));
