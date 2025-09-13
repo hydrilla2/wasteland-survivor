@@ -46,6 +46,9 @@ public class Player extends Actor {
      *   <li>Hydration attribute which is 20.</li>
      *   <li>Warmth attribute which is 30.</li>
      *   <li>A {@link Bedroll} and {@link Bottle} in the inventory.</li>
+     *   <li>Has Ability to Attack</li>
+     *   <li>Has Ability to be Attacked</li>
+     *   <li>Has Ability to Tame</li>
      * </ul>
      * </p>
      * @param name        Name to call the player in the UI
@@ -57,7 +60,7 @@ public class Player extends Actor {
         this.setIntrinsicWeapon(new BareFist());
         this.enableAbility(Abilities.CAN_ATTACK);
         this.enableAbility(Abilities.CAN_BE_ATTACKED);
-
+        this.enableAbility(Abilities.CAN_TAME);
         this.addNewStatistic(Attribute.HYDRATION,new BaseActorAttribute(20));
         this.addNewStatistic(Attribute.WARMTH,new BaseActorAttribute(30));
         this.addItemToInventory(new Bedroll());
@@ -113,7 +116,7 @@ public class Player extends Actor {
      * @return A string value about the information of player
      */
     public String showInformation(){
-        String result = this.toString() + "\n";
+        String result = this + "\n";
         result += "Hydration: " + this.getAttribute(Attribute.HYDRATION)+ "\n";
         result += "Warmth: " + this.getAttribute(Attribute.WARMTH)+ "\n";
         return result;
