@@ -14,7 +14,6 @@ import edu.monash.fit2099.engine.positions.GameMap;
 import game.action.DeliverAction;
 import game.action.TameAction;
 import game.status.Status;
-import game.taming.Tameable;
 
 import java.util.Map;
 import java.util.TreeMap;
