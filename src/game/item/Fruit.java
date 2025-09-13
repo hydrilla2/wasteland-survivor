@@ -4,7 +4,7 @@ import edu.monash.fit2099.engine.actions.ActionList;
 import edu.monash.fit2099.engine.actors.Actor;
 import edu.monash.fit2099.engine.items.Item;
 import edu.monash.fit2099.engine.positions.GameMap;
-import game.ItemAbility;
+import game.ability.ItemAbility;
 import game.action.ConsumeAction;
 import game.interfaces.Consumable;
 
