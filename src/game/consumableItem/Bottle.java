@@ -6,7 +6,6 @@ import edu.monash.fit2099.engine.actors.attributes.ActorAttributeOperation;
 import edu.monash.fit2099.engine.items.Item;
 import edu.monash.fit2099.engine.positions.GameMap;
 import game.attribute.Attribute;
-import game.ItemAbility;
 import game.action.ConsumeAction;
 import game.interfaces.Consumable;
 
@@ -27,19 +26,16 @@ public class Bottle extends Item implements Consumable {
      * Constructor
      *
      * Creates a new Bottle class with a fixed limit.
-     * Enabled with the {@link ItemAbility#DRINK} ability.
      */
     public Bottle() {
         super("Bottle", 'o', true);
         this.drinkLimit = 5;
-        this.enableAbility(ItemAbility.DRINK);
     }
 
     /**
      * Provides actions available to the owner of the bottle.
      *
-     * If the bottle is still consumable and the owner has the
-     * {@link ItemAbility#DRINK} ability, a {@link ConsumeAction} is returned.
+     * If the bottle is still consumable, a {@link ConsumeAction} is returned.
      *
      *
      * @param owner the actor has the bottle
@@ -48,7 +44,7 @@ public class Bottle extends Item implements Consumable {
      */
     @Override
     public ActionList allowableActions(Actor owner, GameMap map) {
-        if(this.canBeConsumed() && owner.hasAbility(ItemAbility.DRINK))
+        if(this.canBeConsumed())
             return new ActionList(new ConsumeAction(this));
         return new ActionList();
     }
@@ -77,5 +73,15 @@ public class Bottle extends Item implements Consumable {
         return this.getClass().getSimpleName() + " is drunk by " + actor
                 + " and it increases the hydration by " + amount
                 + " and remain " + drinkLimit + " times to drink";
+    }
+
+    /**
+     * Check the consumable will disappear or not after consuming in a specific time.
+     *
+     * @return true if disappear else false
+     */
+    @Override
+    public boolean isDisappear() {
+        return false;
     }
 }
