@@ -26,4 +26,11 @@ public interface Consumable {
      * @return a message describe the result of the consumption
      */
     public String consumedBy(Actor actor);
+
+    /**
+     * Check the consumable will disappear or not after consuming in a specific time.
+     *
+     * @return true if disappear else false
+     */
+    public boolean isDisappear();
 }
