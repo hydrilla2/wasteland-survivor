@@ -9,6 +9,9 @@ import edu.monash.fit2099.engine.weapons.IntrinsicWeapon;
  * @author Adrian Kristanto
  */
 public class BareFist extends IntrinsicWeapon {
+    /**
+     * Creates a BareFist with 25 damage, 50% hit rate, and "punches" as verb and the name is "bare fist".
+     */
     public BareFist() {
         super(25, "punches", 50, "bare fist");
     }
