@@ -29,15 +29,15 @@ public class Earth extends World {
         groundCreator.registerGround('Y', YewBerryTree::new);
 
         List<String> map = Arrays.asList(
+                "......................T..........Y......",
+                "....T.A.Y..................A............",
                 "........................................",
-                "....T.A.Y...............................",
-                "........................................",
-                "........................................",
-                "........................................",
-                "........................................",
-                "........................................",
-                "........................................",
-                "........................................",
+                "..............................T.........",
+                ".........T..............................",
+                "................................A.......",
+                ".............A................Y.........",
+                ".....T...........Y......................",
+                "..............A..........Y..............",
                 "........................................"
         );
 
@@ -54,5 +54,17 @@ public class Earth extends World {
         gameMap.at(8, 2).addActor(wolf);
         Animal bear= new Bear();
         gameMap.at(10, 2).addActor(bear);
+        Animal deer2 = new Deer();
+        gameMap.at(5, 3).addActor(deer2);
+        Animal wolf2 = new Wolf();
+        gameMap.at(18, 2).addActor(wolf2);
+        Animal bear2= new Bear();
+        gameMap.at(20, 5).addActor(bear2);
+        Animal deer3 = new Deer();
+        gameMap.at(35, 9).addActor(deer3);
+        Animal wolf3 = new Wolf();
+        gameMap.at(19, 8).addActor(wolf3);
+        Animal bear3= new Bear();
+        gameMap.at(30, 2).addActor(bear3);
     }
 }
