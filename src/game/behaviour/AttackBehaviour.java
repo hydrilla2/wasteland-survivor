@@ -1,12 +1,12 @@
 package game.behaviour;
 
-import game.ability.Abilities;
-import game.action.AttackAction;
 import edu.monash.fit2099.engine.actions.Action;
 import edu.monash.fit2099.engine.actors.Actor;
 import edu.monash.fit2099.engine.actors.Behaviour;
 import edu.monash.fit2099.engine.positions.Exit;
 import edu.monash.fit2099.engine.positions.GameMap;
+import game.injector.AbilityInjector;
+import game.injector.ActionInjector;
 
 /**
  * A Behaviour that allows an actor attack nearby actors who can be attacked.
@@ -33,8 +33,8 @@ public class AttackBehaviour implements Behaviour {
         for (Exit exits : map.locationOf(actor).getExits()) {
             if(map.isAnActorAt(exits.getDestination())){
                 Actor otherActor= exits.getDestination().getActor();
-                if (otherActor.hasAbility(Abilities.CAN_BE_ATTACKED)) {
-                    return new AttackAction(otherActor, exits.getName());
+                if (otherActor.hasAbility(AbilityInjector.getCanBeAttacked())) {
+                    return ActionInjector.getAttackAction(otherActor, exits.getName());
                 }
             }
 
