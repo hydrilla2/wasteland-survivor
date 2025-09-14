@@ -91,6 +91,23 @@ public abstract class Animal extends Actor implements Tameable {
         return ActionInjector.getDoNothingAction();
     }
 
+    /**
+     * Returns a list of actions that another actor （player） can perform on this actor.
+     *
+     * The available actions depend on the current state of this actor:
+     *
+     * If this actor has not been tamed and the other actor has the ability to tame and provide etable items,
+     * a TameAction will be added for each etable item in the other actor's inventory.
+     * If the other actor is the owner of this actor, and this actor has items in its inventory,
+     * a DeliverAction will be added to transfer items to the owner.
+     * If the other actor can attack, an {AttackAction will be added.
+     *
+     *
+     * @param otherActor the actor interacts with this actor
+     * @param direction  the direction of the other actor relative to this actor
+     * @param map        the game map where this interaction occurs
+     * @return an ActionList contains all possible actions
+     */
     @Override
     public ActionList allowableActions(Actor otherActor, String direction, GameMap map) {
         ActionList actions = new ActionList();

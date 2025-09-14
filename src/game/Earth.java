@@ -16,11 +16,32 @@ import game.plant.YewBerryTree;
 import java.util.Arrays;
 import java.util.List;
 
+/**
+ * Represents the game world, focus on the "Earth" environment where the
+ * player, animals, and plants exist.
+ *
+ * @author Adrian Kristanto
+ * @modified Tan Ying Bin
+ * @version 1.0
+ * @since 2025-09-10
+ */
 public class Earth extends World {
     public Earth(Display display) {
         super(display);
     }
 
+    /**
+     * Constructs and initializes the game world.
+     *
+     *
+     * Registering ground symbols with their respective ground types
+     * Creating the map layout
+     * Adding the player at a fixed location
+     * Initialising multiple animals across the map
+     *
+     *
+     * @throws Exception if there is an error happens
+     */
     public void constructWorld() throws Exception {
         DefaultGroundCreator groundCreator = new DefaultGroundCreator();
         groundCreator.registerGround('.', Snow::new);
