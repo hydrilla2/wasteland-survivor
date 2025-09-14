@@ -127,9 +127,9 @@ public class Player extends Actor {
      *
      * The player conscious if:
      *
-     * BaseAttributes.HEALTH} > MIN_HEALTH
-     * Attribute.HYDRATION} > MIN_HYDRATION
-     * Attribute.WARMTH} > MIN_WARMTH
+     * BaseAttributes.HEALTH > MIN_HEALTH
+     * Attribute.HYDRATION > MIN_HYDRATION
+     * Attribute.WARMTH > MIN_WARMTH
      *
      * @return true if the player is conscious; false otherwise
      */
