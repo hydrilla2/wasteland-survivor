@@ -2,7 +2,6 @@ package game;
 
 import edu.monash.fit2099.engine.actions.Action;
 import edu.monash.fit2099.engine.actions.ActionList;
-import edu.monash.fit2099.engine.actions.DoNothingAction;
 import edu.monash.fit2099.engine.actors.Actor;
 import edu.monash.fit2099.engine.actors.attributes.ActorAttributeOperation;
 import edu.monash.fit2099.engine.actors.attributes.BaseActorAttribute;
@@ -10,8 +9,9 @@ import edu.monash.fit2099.engine.actors.attributes.BaseAttributes;
 import edu.monash.fit2099.engine.displays.Display;
 import edu.monash.fit2099.engine.positions.GameMap;
 import edu.monash.fit2099.engine.displays.Menu;
-import game.ability.Abilities;
 import game.attribute.Attribute;
+import game.injector.AbilityInjector;
+import game.injector.ActionInjector;
 import game.item.Bedroll;
 import game.item.Bottle;
 import game.weapon.BareFist;
@@ -58,9 +58,9 @@ public class Player extends Actor {
     public Player(String name, char displayChar, int hitPoints) {
         super(name, displayChar, hitPoints);
         this.setIntrinsicWeapon(new BareFist());
-        this.enableAbility(Abilities.CAN_ATTACK);
-        this.enableAbility(Abilities.CAN_BE_ATTACKED);
-        this.enableAbility(Abilities.CAN_TAME);
+        this.enableAbility(AbilityInjector.getCanAttack());
+        this.enableAbility(AbilityInjector.getCanBeEaten());
+        this.enableAbility(AbilityInjector.getCanTame());
         this.addNewStatistic(Attribute.HYDRATION,new BaseActorAttribute(20));
         this.addNewStatistic(Attribute.WARMTH,new BaseActorAttribute(30));
         this.addItemToInventory(new Bedroll());
@@ -102,7 +102,7 @@ public class Player extends Actor {
 
         if (!this.isConscious()){
             this.unconscious(map);
-            return new DoNothingAction();
+            return ActionInjector.getDoNothingAction();
         }
 
         display.print(this.showInformation());

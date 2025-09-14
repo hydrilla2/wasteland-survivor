@@ -1,10 +1,8 @@
 package game.animal;
 
 import edu.monash.fit2099.engine.actors.Actor;
-import game.ability.Abilities;
-import game.behaviour.CollectBehaviour;
-import game.behaviour.FollowBehaviour;
-import game.behaviour.WanderBehaviour;
+import game.injector.AbilityInjector;
+import game.injector.BehaviourInjector;
 
 /**
  * A deer can be attacked and wanders around.
@@ -20,8 +18,8 @@ public class Deer extends Animal {
      */
     public Deer() {
         super("Deer", 'd', 50,0.8);
-        this.enableAbility(Abilities.CAN_BE_ATTACKED);
-        this.addBehaviour(1, new WanderBehaviour());
+        this.enableAbility(AbilityInjector.getCanBeAttacked());
+        this.addBehaviour(1, BehaviourInjector.getWanderBehaviour());
     }
 
     /**
@@ -32,8 +30,8 @@ public class Deer extends Animal {
      */
     @Override
     public void addNewBehaviour(Actor tamer) {
-        this.addBehaviour(1, new CollectBehaviour());
-        this.addBehaviour(2, new FollowBehaviour(tamer));
-        this.addBehaviour(3, new WanderBehaviour());
+        this.addBehaviour(1, BehaviourInjector.getCollectBehaviour());
+        this.addBehaviour(2, BehaviourInjector.getFollowBehaviour(tamer));
+        this.addBehaviour(3, BehaviourInjector.getWanderBehaviour());
     }
 }

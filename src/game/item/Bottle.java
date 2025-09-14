@@ -7,6 +7,7 @@ import edu.monash.fit2099.engine.items.Item;
 import edu.monash.fit2099.engine.positions.GameMap;
 import game.attribute.Attribute;
 import game.action.ConsumeAction;
+import game.injector.ActionInjector;
 import game.interfaces.Consumable;
 
 /**
@@ -45,7 +46,7 @@ public class Bottle extends Item implements Consumable {
     @Override
     public ActionList allowableActions(Actor owner, GameMap map) {
         if(this.canBeConsumed())
-            return new ActionList(new ConsumeAction(this));
+            return new ActionList(ActionInjector.getConsumeAction(this));
         return new ActionList();
     }
 

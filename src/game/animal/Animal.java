@@ -2,18 +2,13 @@ package game.animal;
 
 import edu.monash.fit2099.engine.actions.Action;
 import edu.monash.fit2099.engine.actions.ActionList;
-import edu.monash.fit2099.engine.actions.DoNothingAction;
 import edu.monash.fit2099.engine.actors.Actor;
 import edu.monash.fit2099.engine.actors.Behaviour;
 import edu.monash.fit2099.engine.items.Item;
-import game.ability.Abilities;
-import game.ability.ItemAbility;
-import game.action.AttackAction;
 import edu.monash.fit2099.engine.displays.Display;
 import edu.monash.fit2099.engine.positions.GameMap;
-import game.action.DeliverAction;
-import game.action.TameAction;
-import game.status.Status;
+import game.injector.AbilityInjector;
+import game.injector.ActionInjector;
 
 import java.util.Map;
 import java.util.TreeMap;
@@ -93,17 +88,17 @@ public abstract class Animal extends Actor implements Tameable {
             if (action != null)
                 return action;
         }
-        return new DoNothingAction();
+        return ActionInjector.getDoNothingAction();
     }
 
     @Override
     public ActionList allowableActions(Actor otherActor, String direction, GameMap map) {
         ActionList actions = new ActionList();
         if (!this.isTamed()){
-            if (otherActor.hasAbility(Abilities.CAN_TAME) && otherActor.hasAbility(ItemAbility.CAN_BE_EATEN)){
+            if (otherActor.hasAbility(AbilityInjector.getCanTame()) && otherActor.hasAbility(AbilityInjector.getCanBeEaten())){
                 for(Item item: otherActor.getItemInventory()){
-                    if (item.hasAbility(ItemAbility.CAN_BE_EATEN)){
-                        actions.add(new TameAction(this,item,item.allowableActions(otherActor,map),direction));
+                    if (item.hasAbility(AbilityInjector.getCanBeEaten())){
+                        actions.add(ActionInjector.getTameAction(this,item,item.allowableActions(otherActor,map),direction));
                     }
                 }
             }
@@ -111,13 +106,13 @@ public abstract class Animal extends Actor implements Tameable {
 
         if(this.isOwner(otherActor)){
             if(!this.getItemInventory().isEmpty()){
-                actions.add(new DeliverAction(this,otherActor));
+                actions.add(ActionInjector.getDeliverAction(this,otherActor));
             }
             return actions;
         }
 
-        if(otherActor.hasAbility(Abilities.CAN_ATTACK)){
-            actions.add(new AttackAction(this, direction));
+        if(otherActor.hasAbility(AbilityInjector.getCanAttack())){
+            actions.add(ActionInjector.getAttackAction(this, direction));
         }
         return actions;
     }
@@ -138,7 +133,7 @@ public abstract class Animal extends Actor implements Tameable {
 
             // reset behaviours
             this.behaviours.clear();
-            this.disableAbility(Status.HOSTILE_TO_PLAYER);
+            this.disableAbility(AbilityInjector.getHostileToPlayer());
 
             // new "tamed" behaviours
             this.addNewBehaviour(tamer);

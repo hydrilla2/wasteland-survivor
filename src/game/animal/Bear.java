@@ -1,9 +1,8 @@
 package game.animal;
 
 import edu.monash.fit2099.engine.actors.Actor;
-import game.ability.Abilities;
-import game.behaviour.*;
-import game.status.Status;
+import game.injector.AbilityInjector;
+import game.injector.BehaviourInjector;
 import game.weapon.Claw;
 
 /**
@@ -20,12 +19,12 @@ public class Bear extends Animal{
      */
     public Bear() {
         super("Bear",'B',200,0.4);
-        this.enableAbility(Abilities.CAN_ATTACK);
-        this.enableAbility(Abilities.CAN_BE_ATTACKED);
-        this.enableAbility(Status.HOSTILE_TO_PLAYER);
+        this.enableAbility(AbilityInjector.getCanAttack());
+        this.enableAbility(AbilityInjector.getCanBeAttacked());
+        this.enableAbility(AbilityInjector.getHostileToPlayer());
         this.setIntrinsicWeapon(new Claw());
-        this.addBehaviour(1,new AttackBehaviour());
-        this.addBehaviour(2,new WanderBehaviour());
+        this.addBehaviour(1, BehaviourInjector.getAttackBehaviour());
+        this.addBehaviour(2,BehaviourInjector.getWanderBehaviour());
     }
 
     /**
@@ -36,9 +35,9 @@ public class Bear extends Animal{
      */
     @Override
     public void addNewBehaviour(Actor tamer) {
-        this.addBehaviour(1, new GuardBehaviour());
-        this.addBehaviour(2, new CollectBehaviour());
-        this.addBehaviour(3, new FollowBehaviour(tamer));
-        this.addBehaviour(4, new WanderBehaviour());
+        this.addBehaviour(1, BehaviourInjector.getGuardBehaviour());
+        this.addBehaviour(2, BehaviourInjector.getCollectBehaviour());
+        this.addBehaviour(3, BehaviourInjector.getFollowBehaviour(tamer));
+        this.addBehaviour(4, BehaviourInjector.getWanderBehaviour());
     }
 }

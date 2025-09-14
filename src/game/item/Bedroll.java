@@ -5,6 +5,7 @@ import edu.monash.fit2099.engine.actors.Actor;
 import edu.monash.fit2099.engine.items.Item;
 import edu.monash.fit2099.engine.positions.Location;
 import game.action.SleepAction;
+import game.injector.ActionInjector;
 import game.interfaces.Sleepable;
 
 /**
@@ -37,7 +38,7 @@ public class Bedroll extends Item implements Sleepable {
      */
     @Override
     public ActionList allowableActions(Location location) {
-        return new ActionList(new SleepAction(this));
+        return new ActionList(ActionInjector.getSleepAction(this));
     }
 
     /**
