@@ -65,6 +65,8 @@ public class TameAction extends Action {
         StringBuilder result = new StringBuilder();
 
         Actor animal = (Actor) tameable;
+        actor.removeItemFromInventory(fruit);
+        animal.addItemToInventory(fruit);
         for (Action action : consumeActions) {
             result.append(action.execute(animal, map)).append("\n");
         }
