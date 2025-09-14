@@ -42,10 +42,10 @@ public class Player extends Actor {
      * Constructor.
      * The player starts with:
      * <ul>
-     *   <li>{@link BareFist} is an intrinsic weapon.</li>
+     *   <li>BareFist is an intrinsic weapon.</li>
      *   <li>Hydration attribute which is 20.</li>
      *   <li>Warmth attribute which is 30.</li>
-     *   <li>A {@link Bedroll} and {@link Bottle} in the inventory.</li>
+     *   <li>A Bedroll and Bottle in the inventory.</li>
      *   <li>Has Ability to Attack</li>
      *   <li>Has Ability to be Attacked</li>
      *   <li>Has Ability to Tame</li>
@@ -127,9 +127,9 @@ public class Player extends Actor {
      *
      * The player conscious if:
      *
-     * {@link BaseAttributes#HEALTH} > MIN_HEALTH
-     * {@link Attribute#HYDRATION} > MIN_HYDRATION
-     * {@link Attribute#WARMTH} > MIN_WARMTH
+     * BaseAttributes.HEALTH} > MIN_HEALTH
+     * Attribute.HYDRATION} > MIN_HYDRATION
+     * Attribute.WARMTH} > MIN_WARMTH
      *
      * @return true if the player is conscious; false otherwise
      */
