@@ -49,7 +49,7 @@ public class Earth extends World {
         groundCreator.registerGround('A', HazelnutTree::new);
         groundCreator.registerGround('Y', YewBerryTree::new);
 
-        List<String> map = Arrays.asList(
+        List<String> map1 = Arrays.asList(
                 "......................T..........Y......",
                 "....T.A.Y..................A............",
                 "........................................",
@@ -62,30 +62,47 @@ public class Earth extends World {
                 "........................................"
         );
 
-        GameMap gameMap = new GameMap("Forest", groundCreator, map);
-        this.addGameMap(gameMap);
+        GameMap gameMap1 = new GameMap("Forest", groundCreator, map1);
+        this.addGameMap(gameMap1);
 
         Player player = new Player("Explorer", 'ඞ', 100);
-        this.addPlayer(player, gameMap.at(1, 1));
+        this.addPlayer(player, gameMap1.at(1, 1));
 
 
         Animal deer = new Deer();
-        gameMap.at(2, 2).addActor(deer);
+        gameMap1.at(2, 2).addActor(deer);
         Animal wolf = new Wolf();
-        gameMap.at(8, 2).addActor(wolf);
+        gameMap1.at(8, 2).addActor(wolf);
         Animal bear= new Bear();
-        gameMap.at(10, 2).addActor(bear);
+        gameMap1.at(10, 2).addActor(bear);
         Animal deer2 = new Deer();
-        gameMap.at(5, 3).addActor(deer2);
+        gameMap1.at(5, 3).addActor(deer2);
         Animal wolf2 = new Wolf();
-        gameMap.at(18, 2).addActor(wolf2);
+        gameMap1.at(18, 2).addActor(wolf2);
         Animal bear2= new Bear();
-        gameMap.at(20, 5).addActor(bear2);
+        gameMap1.at(20, 5).addActor(bear2);
         Animal deer3 = new Deer();
-        gameMap.at(35, 9).addActor(deer3);
+        gameMap1.at(35, 9).addActor(deer3);
         Animal wolf3 = new Wolf();
-        gameMap.at(19, 8).addActor(wolf3);
+        gameMap1.at(19, 8).addActor(wolf3);
         Animal bear3= new Bear();
-        gameMap.at(30, 2).addActor(bear3);
+        gameMap1.at(30, 2).addActor(bear3);
+
+
+        List<String> map2 = Arrays.asList(
+                ".........................",
+                ".........................",
+                ".........................",
+                ".........................",
+                ".........................",
+                ".........................",
+                ".........................",
+                "........................."
+        );
+
+        GameMap gameMap2 = new GameMap("Plains", groundCreator, map1);
+        this.addGameMap(gameMap2);
+
     }
+
 }
