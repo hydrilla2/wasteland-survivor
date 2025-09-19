@@ -1,14 +1,13 @@
 package game;
 
 import edu.monash.fit2099.engine.displays.Display;
-import edu.monash.fit2099.engine.positions.DefaultGroundCreator;
-import edu.monash.fit2099.engine.positions.GameMap;
-import edu.monash.fit2099.engine.positions.World;
+import edu.monash.fit2099.engine.positions.*;
 import game.animal.Animal;
 import game.animal.Bear;
 import game.animal.Deer;
 import game.animal.Wolf;
 import game.ground.Snow;
+import game.ground.TeleDoor;
 import game.plant.HazelnutTree;
 import game.plant.WildAppleTree;
 import game.plant.YewBerryTree;
@@ -21,7 +20,7 @@ import java.util.List;
  * player, animals, and plants exist.
  *
  * @author Adrian Kristanto
- * @modified Tan Ying Bin
+ * @modified Tan Ying Bin, Tan Le Han
  * @version 1.0
  * @since 2025-09-10
  */
@@ -32,7 +31,6 @@ public class Earth extends World {
 
     /**
      * Constructs and initializes the game world.
-     *
      *
      * Registering ground symbols with their respective ground types
      * Creating the map layout
@@ -49,8 +47,10 @@ public class Earth extends World {
         groundCreator.registerGround('A', HazelnutTree::new);
         groundCreator.registerGround('Y', YewBerryTree::new);
 
+        groundCreator.registerGround('#', TeleDoor::new);
+
         List<String> map1 = Arrays.asList(
-                "......................T..........Y......",
+                ".#....................T..........Y......",
                 "....T.A.Y..................A............",
                 "........................................",
                 "..............................T.........",
@@ -88,7 +88,6 @@ public class Earth extends World {
         Animal bear3= new Bear();
         gameMap1.at(30, 2).addActor(bear3);
 
-
         List<String> map2 = Arrays.asList(
                 ".........................",
                 ".........................",
@@ -103,6 +102,10 @@ public class Earth extends World {
         GameMap gameMap2 = new GameMap("Plains", groundCreator, map1);
         this.addGameMap(gameMap2);
 
+        Location doorLocation1 = gameMap1.at(1,0);
+        if (doorLocation1.getGround() instanceof TeleDoor teleDoor1) {
+            teleDoor1.getTeleportLocations().add(gameMap2.at(5, 5));
+        }
     }
 
 }

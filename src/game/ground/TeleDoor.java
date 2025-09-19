@@ -15,15 +15,17 @@ public class TeleDoor extends Ground implements Teleportable, Igniter {
     private final ArrayList<Location> locations = new ArrayList<>();
 
     public TeleDoor() {
-        super('#', "tele-door");
+        super('#', "Tele-door");
     }
 
     @Override
     public ActionList allowableActions(Actor actor, Location location, String direction){
         ActionList actions = super.allowableActions(actor, location, direction);
         for (Location teleportLocation : locations){
-            actions.add(
-                    ActionInjector.getTeleportAction(this,teleportLocation));
+            if (!teleportLocation.containsAnActor()) {
+                actions.add(
+                        ActionInjector.getTeleportAction(this, teleportLocation));
+            }
         }
         return actions;
     }
@@ -49,6 +51,7 @@ public class TeleDoor extends Ground implements Teleportable, Igniter {
     public void igniteSurrounding(Location location) {
         List<Location> nearby = location.getNearbyLocations(1);
         for (Location nearbyLocation: nearby) {
+            //can print strings of fire being added if needed
             nearbyLocation.setGround(new Fire());
         }
     }
