@@ -11,13 +11,36 @@ import game.interfaces.Teleportable;
 import java.util.ArrayList;
 import java.util.List;
 
+/**
+ * A type of ground representing a teleportation door
+ * Such ground can be used by actor to teleport to other location(s)
+ * After usage, it's destination surroundings will be caught on fire
+ * due to how powerful it is
+ *
+ * @author Tan Le Bin
+ * @since 19/9/2025
+ */
 public class TeleDoor extends Ground implements Teleportable, Igniter {
+
+    /** Locations that it can teleport to */
     private final ArrayList<Location> locations = new ArrayList<>();
 
+    /**
+     * Constructor for TeleDoor.
+     * Initializes with the display character '#' and name "Tele-door".
+     */
     public TeleDoor() {
         super('#', "Tele-door");
     }
 
+    /**
+     * Provides teleportation action(s) to the actor for each location
+     *
+     * @param actor the Actor that can perform such action
+     * @param location the current Location
+     * @param direction the direction of the Ground from the Actor
+     * @return all TeleportAction(s) from this class
+     */
     @Override
     public ActionList allowableActions(Actor actor, Location location, String direction){
         ActionList actions = super.allowableActions(actor, location, direction);
@@ -30,6 +53,14 @@ public class TeleDoor extends Ground implements Teleportable, Igniter {
         return actions;
     }
 
+    /**
+     * Describe the Teleport behaviour for the actor
+     * It also sets the destination surroundings on fire after usage
+     *
+     * @param actor the {@link Actor} can teleport
+     * @param location the {@link Location} to be teleported to
+     * @return string representation of the teleportation
+     */
     @Override
     public String teleportBy(Actor actor, Location location) {
         igniteSurrounding(location);
@@ -47,6 +78,10 @@ public class TeleDoor extends Ground implements Teleportable, Igniter {
         return locations;
     }
 
+    /**
+     * Ignite all surroundings of the destination of teleportation
+     * @param location the {@link Location} to have its surrounding(s) ignited
+     */
     @Override
     public void igniteSurrounding(Location location) {
         List<Location> nearby = location.getNearbyLocations(1);
