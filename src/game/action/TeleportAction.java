@@ -3,16 +3,25 @@ package game.action;
 import edu.monash.fit2099.engine.actions.Action;
 import edu.monash.fit2099.engine.actors.Actor;
 import edu.monash.fit2099.engine.positions.GameMap;
+import edu.monash.fit2099.engine.positions.Location;
 import game.injector.ActionInjector;
 import game.interfaces.Teleportable;
 
+
+/**
+ *
+ *
+ * @author Tan Le Han
+ * Modified by:
+ * Tan Ying Bin
+ */
 public class TeleportAction extends Action {
     private final Teleportable teleportable;
-    private final int index;
+    private final Location location;
 
-    public TeleportAction(Teleportable teleportable,int order) {
+    public TeleportAction(Teleportable teleportable,Location location) {
         this.teleportable = teleportable;
-        this.index = order;
+        this.location = location;
     }
 
     /**
@@ -25,9 +34,7 @@ public class TeleportAction extends Action {
      */
     @Override
     public String execute(Actor actor, GameMap map) {
-        ActionInjector.getMoveActorAction(
-                (teleportable.getTeleportLocations()).get(index),
-                "by teleportation");
+        ActionInjector.getMoveActorAction(location, "by teleportation").execute(actor,map);
         return teleportable.teleportBy(actor);
     }
 
@@ -39,6 +46,6 @@ public class TeleportAction extends Action {
      */
     @Override
     public String menuDescription(Actor actor) {
-        return actor + " teleports to " + teleportable.getTeleportLocations().get(index);
+        return actor + " teleports to " + location;
     }
 }
