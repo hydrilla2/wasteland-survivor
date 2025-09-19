@@ -1,7 +1,7 @@
 package game.ground;
 
-import edu.monash.fit2099.demo.mars.capabilities.Burning;
-import edu.monash.fit2099.demo.mars.capabilities.Flammable;
+import game.status.Burning;
+import game.interfaces.Flammable;
 import edu.monash.fit2099.engine.positions.Ground;
 import edu.monash.fit2099.engine.positions.Location;
 
@@ -46,7 +46,6 @@ public class Fire extends Ground {
      */
     @Override
     public void tick(Location location) {
-        existTurn--;
         if (existTurn == 0) {
             location.setGround(new Dirt());
         }
@@ -54,8 +53,9 @@ public class Fire extends Ground {
         if (location.containsAnActor()) {
             Flammable flammable = location.getActorAs(Flammable.class);
             if(flammable != null){
-                location.getActor().addStatus(new Burning(flammable));
+                location.getActor().addStatus(new Burning(flammable,DAMAGE_TURN,DAMAGE));
             }
         }
+        existTurn--;
     }
 }
