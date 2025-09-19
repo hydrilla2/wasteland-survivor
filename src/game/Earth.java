@@ -42,11 +42,12 @@ public class Earth extends World {
         groundCreator.registerGround('Y', YewBerryTree::new);
 
         groundCreator.registerGround('#', TeleDoor::new);
+        groundCreator.registerGround('O', TeleCircle::new);
 
         List<String> map1 = Arrays.asList(
                 ".#....................T..........Y......",
                 "....T.A.Y..................A............",
-                "........................................",
+                ".O......................................",
                 "..............................T.........",
                 ".........T..............................",
                 "................................A.......",
@@ -100,6 +101,12 @@ public class Earth extends World {
         if (doorLocation1.getGround() instanceof TeleDoor teleDoor1) {
             teleDoor1.getTeleportLocations().add(gameMap2.at(5, 5));
         }
+
+        Location circleLocation1 = gameMap1.at(1,2);
+        if (circleLocation1.getGround() instanceof TeleCircle teleCircle1) {
+            teleCircle1.getTeleportLocations().add(gameMap1.at(5, 5));
+        }
+
     }
 
 }
