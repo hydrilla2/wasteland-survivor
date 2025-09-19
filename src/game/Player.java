@@ -3,18 +3,54 @@ package game;
 import edu.monash.fit2099.engine.actions.Action;
 import edu.monash.fit2099.engine.actions.ActionList;
 import edu.monash.fit2099.engine.actors.Actor;
+import edu.monash.fit2099.engine.actors.attributes.ActorAttributeOperation;
+import edu.monash.fit2099.engine.actors.attributes.BaseActorAttribute;
+import edu.monash.fit2099.engine.actors.attributes.BaseAttributes;
 import edu.monash.fit2099.engine.displays.Display;
 import edu.monash.fit2099.engine.positions.GameMap;
 import edu.monash.fit2099.engine.displays.Menu;
+import game.attribute.Attribute;
+import game.injector.AbilityInjector;
+import game.injector.ActionInjector;
+import game.item.Bedroll;
+import game.item.Bottle;
+import game.weapon.BareFist;
 
 /**
  * Class representing the Player.
  * @author Adrian Kristanto
+ * @modified Tan Ying Bin
+ * @version 1.0
+ * @since 2025-09-08
  */
 public class Player extends Actor {
+
+    /**
+     * The min value of the health of player
+     */
+    public static final int MIN_HEALTH = 0;
+    /**
+     * The min value of the hydration of player
+     */
+    public static final int MIN_HYDRATION = 0;
+    /**
+     * The min value of the warmth of player
+     */
+    public static final int MIN_WARMTH = 0;
+
     /**
      * Constructor.
-     *
+     * The player starts with:
+     * <ul>
+     *   <li>BareFist is an intrinsic weapon.</li>
+     *   <li>Hydration attribute which is 20.</li>
+     *   <li>Warmth attribute which is 30.</li>
+     *   <li>A Bedroll and Bottle in the inventory.</li>
+     *   <li>Has Ability to Attack</li>
+     *   <li>Has Ability to be Attacked</li>
+     *   <li>Has Ability to Tame</li>
+     * </ul>
+     * </p>
      * @param name        Name to call the player in the UI
      * @param displayChar Character to represent the player in the UI
      * @param hitPoints   Player's starting number of hitpoints
@@ -22,16 +58,85 @@ public class Player extends Actor {
     public Player(String name, char displayChar, int hitPoints) {
         super(name, displayChar, hitPoints);
         this.setIntrinsicWeapon(new BareFist());
+        this.enableAbility(AbilityInjector.getCanAttack());
+        this.enableAbility(AbilityInjector.getCanBeEaten());
+        this.enableAbility(AbilityInjector.getCanTame());
+        this.addNewStatistic(Attribute.HYDRATION,new BaseActorAttribute(20));
+        this.addNewStatistic(Attribute.WARMTH,new BaseActorAttribute(30));
+        this.addItemToInventory(new Bedroll());
+        this.addItemToInventory(new Bottle());
     }
 
+    /**
+     * Select and return an action to perform on the current turn.
+     *
+     * Each turn:
+     * <ul>
+     *   <li>Continues the last action if applicable.</li>
+     *   <li>Decreases hydration and warmth by 1.</li>
+     *   <li>Handles unconscious state if one of hydration or warmth reaches zero.</li>
+     *   <li>Displays the player's current information.</li>
+     *   <li>Returns a chosen action via {@link Menu}.</li>
+     * </ul>
+     *
+     *
+     * @param actions collection of possible Actions for this Actor
+     * @param lastAction The Action this Actor took last turn. Can do
+     * interesting things in conjunction with Action.getNextAction()
+     * @param map the map containing the Actor
+     * @param display the I/O object to which messages may be written
+     * @return the Action to be performed
+     */
     @Override
     public Action playTurn(ActionList actions, Action lastAction, GameMap map, Display display) {
+
         // Handle multi-turn Actions
         if (lastAction.getNextAction() != null)
             return lastAction.getNextAction();
 
         // return/print the console menu
         Menu menu = new Menu(actions);
+
+        this.modifyAttribute(Attribute.HYDRATION, ActorAttributeOperation.DECREASE,1);
+        this.modifyAttribute(Attribute.WARMTH, ActorAttributeOperation.DECREASE,1);
+
+        if (!this.isConscious()){
+            this.unconscious(map);
+            return ActionInjector.getDoNothingAction();
+        }
+
+        display.print(this.showInformation());
+
         return menu.showMenu(this, display);
     }
+
+    /**
+     * Concetenate the information of player
+     *
+     * @return A string value about the information of player
+     */
+    public String showInformation(){
+        String result = this + "\n";
+        result += "Hydration: " + this.getAttribute(Attribute.HYDRATION)+ "\n";
+        result += "Warmth: " + this.getAttribute(Attribute.WARMTH)+ "\n";
+        return result;
+    }
+
+    /**
+     * Determines whether the player is conscious.
+     *
+     * The player conscious if:
+     *
+     * BaseAttributes.HEALTH > MIN_HEALTH
+     * Attribute.HYDRATION > MIN_HYDRATION
+     * Attribute.WARMTH > MIN_WARMTH
+     *
+     * @return true if the player is conscious; false otherwise
+     */
+    @Override
+    public boolean isConscious(){
+        return this.getAttribute(BaseAttributes.HEALTH) > MIN_HEALTH && this.getAttribute(Attribute.HYDRATION) > MIN_HYDRATION && this.getAttribute(Attribute.WARMTH) > MIN_WARMTH;
+    }
+
+
 }

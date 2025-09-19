@@ -4,29 +4,61 @@ import edu.monash.fit2099.engine.displays.Display;
 import edu.monash.fit2099.engine.positions.DefaultGroundCreator;
 import edu.monash.fit2099.engine.positions.GameMap;
 import edu.monash.fit2099.engine.positions.World;
+import game.animal.Animal;
+import game.animal.Bear;
+import game.animal.Deer;
+import game.animal.Wolf;
+import game.ground.Snow;
+import game.plant.HazelnutTree;
+import game.plant.WildAppleTree;
+import game.plant.YewBerryTree;
 
 import java.util.Arrays;
 import java.util.List;
 
+/**
+ * Represents the game world, focus on the "Earth" environment where the
+ * player, animals, and plants exist.
+ *
+ * @author Adrian Kristanto
+ * @modified Tan Ying Bin
+ * @version 1.0
+ * @since 2025-09-10
+ */
 public class Earth extends World {
     public Earth(Display display) {
         super(display);
     }
 
+    /**
+     * Constructs and initializes the game world.
+     *
+     *
+     * Registering ground symbols with their respective ground types
+     * Creating the map layout
+     * Adding the player at a fixed location
+     * Initialising multiple animals across the map
+     *
+     *
+     * @throws Exception if there is an error happens
+     */
     public void constructWorld() throws Exception {
         DefaultGroundCreator groundCreator = new DefaultGroundCreator();
         groundCreator.registerGround('.', Snow::new);
+        groundCreator.registerGround('T', WildAppleTree::new);
+        groundCreator.registerGround('A', HazelnutTree::new);
+        groundCreator.registerGround('Y', YewBerryTree::new);
 
         List<String> map = Arrays.asList(
+                "......................T..........Y......",
+                "....T.A.Y..................A............",
                 "........................................",
-                "........................................",
-                "........................................",
-                "........................................",
-                "........................................",
-                "........................................",
-                "........................................",
-                "........................................",
-                "........................................",
+                "..............................T.........",
+                ".........T..............................",
+                "................................A.......",
+                ".............A................Y.........",
+                ".....T...........Y......................",
+                "..............A..........Y..............",
                 "........................................"
         );
 
@@ -35,5 +67,25 @@ public class Earth extends World {
 
         Player player = new Player("Explorer", 'ඞ', 100);
         this.addPlayer(player, gameMap.at(1, 1));
+
+
+        Animal deer = new Deer();
+        gameMap.at(2, 2).addActor(deer);
+        Animal wolf = new Wolf();
+        gameMap.at(8, 2).addActor(wolf);
+        Animal bear= new Bear();
+        gameMap.at(10, 2).addActor(bear);
+        Animal deer2 = new Deer();
+        gameMap.at(5, 3).addActor(deer2);
+        Animal wolf2 = new Wolf();
+        gameMap.at(18, 2).addActor(wolf2);
+        Animal bear2= new Bear();
+        gameMap.at(20, 5).addActor(bear2);
+        Animal deer3 = new Deer();
+        gameMap.at(35, 9).addActor(deer3);
+        Animal wolf3 = new Wolf();
+        gameMap.at(19, 8).addActor(wolf3);
+        Animal bear3= new Bear();
+        gameMap.at(30, 2).addActor(bear3);
     }
 }

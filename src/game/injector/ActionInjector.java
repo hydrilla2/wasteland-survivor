@@ -1,0 +1,128 @@
+package game.injector;
+
+import edu.monash.fit2099.engine.actions.Action;
+import edu.monash.fit2099.engine.actions.ActionList;
+import edu.monash.fit2099.engine.actions.DoNothingAction;
+import edu.monash.fit2099.engine.actions.MoveActorAction;
+import edu.monash.fit2099.engine.actors.Actor;
+import edu.monash.fit2099.engine.items.Item;
+import edu.monash.fit2099.engine.items.PickUpAction;
+import edu.monash.fit2099.engine.positions.Location;
+import game.action.*;
+import game.animal.Tameable;
+import game.interfaces.Consumable;
+import game.interfaces.Sleepable;
+
+/**
+ * Provides commonly used Actions via static factory methods.
+ *
+ *
+ * @author Tan Ying Bin
+ * @version 1.0
+ * @since 2025-09-12
+ */
+public final class ActionInjector {
+
+    /**
+     * Private constructor to prevent instantiation.
+     */
+    private ActionInjector() {
+
+    }
+
+    /**
+     * Creates an AttackAction targeting the given actor in the specified direction.
+     *
+     * @param target     the actor being attacked
+     * @param direction  the direction of the attack
+     * @return a new AttackAction
+     */
+    public static Action getAttackAction(Actor target, String direction) {
+        return new AttackAction(target, direction);
+    }
+
+    /**
+     * Creates a ConsumeAction for consuming a given Consumable.
+     *
+     * @param consumable the item that can be consumed
+     * @return a new ConsumeAction
+     */
+    public static Action getConsumeAction(Consumable consumable) {
+        return new ConsumeAction(consumable);
+    }
+
+    /**
+     * Creates a CollectAction from a list of possible sub-actions.
+     *
+     * @param actions the list of actions that can be collected
+     * @return a new CollectAction
+     */
+    public static Action getCollectAction(ActionList actions) {
+        return new CollectAction(actions);
+    }
+
+    /**
+     * Creates a DeliverAction for transferring items from a tamed animal to its owner.
+     *
+     * @param tamedAnimal the animal delivers items
+     * @param owner       the actor receives items
+     * @return a new DeliverAction
+     */
+    public static Action getDeliverAction(Actor tamedAnimal, Actor owner) {
+        return new DeliverAction(tamedAnimal, owner);
+    }
+
+    /**
+     * Creates a DoNothingAction, when no other actions are available.
+     *
+     * @return a new DoNothingAction
+     */
+    public static Action getDoNothingAction() {
+        return new DoNothingAction();
+    }
+
+    /**
+     * Creates a MoveActorAction for moving to a specific location.
+     *
+     * @param moveToLocation the destination location
+     * @param direction      the direction of the movement
+     * @return a new MoveActorAction
+     */
+    public static Action getMoveActorAction(Location moveToLocation, String direction) {
+        return new MoveActorAction(moveToLocation,direction);
+    }
+
+    /**
+     * Creates a PickUpAction for picking up an item from the ground.
+     *
+     * @param item the item to pick up
+     * @return a new PickUpAction
+     */
+    public static Action getPickUpAction(Item item) {
+        return new PickUpAction(item);
+    }
+
+    /**
+     * Creates a SleepAction for actors that can sleep.
+     *
+     * @param sleepable the object provides sleep behaviour
+     * @return a new SleepAction
+     */
+    public static Action getSleepAction(Sleepable sleepable) {
+        return new SleepAction(sleepable);
+    }
+
+    /**
+     * Creates a TameAction for taming a Tameable animal using a given item.
+     *
+     * @param tameable       the animal to tame
+     * @param item           the item used for taming
+     * @param consumeActions the list of consume actions available for the item
+     * @param direction      the direction of the tame attempt
+     * @return a new {@link TameAction}
+     */
+    public static Action getTameAction(Tameable tameable, Item item,
+                                       ActionList consumeActions, String direction) {
+        return new TameAction(tameable, item, consumeActions, direction);
+    }
+}

@@ -1,0 +1,67 @@
+package game.injector;
+
+import game.ability.Abilities;
+import game.ability.ItemAbility;
+import game.status.Status;
+
+/**
+ * Provides Abilities, ItemAbilities, and Status via static methods.
+ *
+ * @author Tan Ying Bin
+ * @version 1.0
+ * @since 2025-09-12
+ */
+public final class AbilityInjector {
+
+    /**
+     * Private constructor to prevent instantiation.
+     */
+    private AbilityInjector() {
+
+    }
+
+    /**
+     * Provides the ability for an actor to attack others.
+     *
+     * @return Abilities.CAN_ATTACK
+     */
+    public static Abilities getCanAttack() {
+        return Abilities.CAN_ATTACK;
+    }
+
+    /**
+     * Provides the ability for an actor to be attacked.
+     *
+     * @return Abilities.CAN_BE_ATTACKED
+     */
+    public static Abilities getCanBeAttacked() {
+        return Abilities.CAN_BE_ATTACKED;
+    }
+
+    /**
+     * Provides the ability for an actor to tame animals.
+     *
+     * @return Abilities.CAN_TAME
+     */
+    public static Abilities getCanTame() {
+        return Abilities.CAN_TAME;
+    }
+
+    /**
+     * Provides the status representing hostility towards the player.
+     *
+     * @return Status.HOSTILE_TO_PLAYER
+     */
+    public static Status getHostileToPlayer() {
+        return Status.HOSTILE_TO_PLAYER;
+    }
+
+    /**
+     * Provides the ability for an item to be consumed .
+     *
+     * @return ItemAbility.CAN_BE_EATEN
+     */
+    public static ItemAbility getCanBeEaten() {
+        return ItemAbility.CAN_BE_EATEN;
+    }
+}

@@ -1,0 +1,67 @@
+package game.injector;
+
+import edu.monash.fit2099.engine.actors.Actor;
+import edu.monash.fit2099.engine.actors.Behaviour;
+import game.behaviour.*;
+
+/**
+ * Utility class that provides factory methods to inject Behaviour instances.
+ *
+ * @author Tan Ying Bin
+ * @version 1.0
+ * @since 2025-09-12
+ */
+public final class BehaviourInjector {
+
+    /**
+     * Private constructor to prevent instantiation.
+     */
+    private BehaviourInjector() {
+
+    }
+
+    /**
+     * Returns a new AttackBehaviour.
+     *
+     * @return an instance of AttackBehaviour
+     */
+    public static Behaviour getAttackBehaviour(){
+        return new AttackBehaviour();
+    }
+
+    /**
+     * Returns a new WanderBehaviour.
+     *
+     * @return an instance of WanderBehaviour
+     */
+    public static Behaviour getWanderBehaviour(){
+        return new WanderBehaviour();
+    }
+
+    /**
+     * Returns a new FollowBehaviour.
+     * @param actor the actor to follow
+     * @return an instance of FollowBehaviour
+     */
+    public static Behaviour getFollowBehaviour(Actor actor){
+        return new FollowBehaviour(actor);
+    }
+
+    /**
+     * Returns a new GuardBehaviour.
+     *
+     * @return an instance of GuardBehaviour
+     */
+    public static Behaviour getGuardBehaviour() {
+        return new GuardBehaviour();
+    }
+
+    /**
+     * Returns a new CollectBehaviour.
+     *
+     * @return an instance of CollectBehaviour
+     */
+    public static Behaviour getCollectBehaviour() {
+        return new CollectBehaviour();
+    }
+}
