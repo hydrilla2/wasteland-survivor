@@ -17,12 +17,19 @@ import java.util.ArrayList;
  */
 public interface Teleportable {
 
-    public String teleportBy(Actor actor);
+    public String teleportBy(Actor actor, Location location);
 
     /**
      * Gets the teleportation locations.
      *
-     * @return the all possible locations of teleportation
+     * @return all possible locations of teleportation
      */
     public ArrayList<Location> getTeleportLocations();
+
+    /**
+     * Adds a teleportation location.
+     */
+    public default void addLocation(Location location) {
+        this.getTeleportLocations().add(location);
+    }
 }
