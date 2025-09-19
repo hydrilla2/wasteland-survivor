@@ -1,0 +1,61 @@
+package game.ground;
+
+import edu.monash.fit2099.demo.mars.capabilities.Burning;
+import edu.monash.fit2099.demo.mars.capabilities.Flammable;
+import edu.monash.fit2099.engine.positions.Ground;
+import edu.monash.fit2099.engine.positions.Location;
+
+/**
+ * A type of Ground that represents fire.
+ * Fire exits a limited turns before turning back into Dirt.
+ * While it exists, any Actor standing on it will be Flammable
+ * and gain Burning status effect.
+ *
+ * Most of the exit-checking logic were adapted from edu.monash.fit2099.demo.mars.grounds.Crater which the author is
+ * Adrian Kristanto
+ *
+ * @author Tan Ying Bin
+ * @since 19/9/2025
+ */
+public class Fire extends Ground {
+
+    /** Number of turns the fire exits on the map. */
+    private int existTurn = 3;
+
+    /** The damage value of fire. */
+    public static final int DAMAGE = 5;
+
+    /** The damage per turn while burning. */
+    public static final int DAMAGE_TURN = 5;
+
+    /**
+     * Constructor for Fire.
+     * Initializes with the display character '^' and name "Fire".
+     */
+    public Fire() {
+        super('^', "Fire");
+    }
+
+    /**
+     * Updates the state of this ground each turn.
+     * Decreases existTurn by 1. When existTurn reaches 0, the fire
+     * will be replaced with Dirt. If the location contains an actor that
+     * is Flammable, the actor will have the Burning status.
+     *
+     * @param location the current location of the ground
+     */
+    @Override
+    public void tick(Location location) {
+        existTurn--;
+        if (existTurn == 0) {
+            location.setGround(new Dirt());
+        }
+        // feature: burn the actor when they step on the crater.
+        if (location.containsAnActor()) {
+            Flammable flammable = location.getActorAs(Flammable.class);
+            if(flammable != null){
+                location.getActor().addStatus(new Burning(flammable));
+            }
+        }
+    }
+}
