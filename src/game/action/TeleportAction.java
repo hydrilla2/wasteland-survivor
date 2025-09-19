@@ -8,9 +8,11 @@ import game.interfaces.Teleportable;
 
 public class TeleportAction extends Action {
     private final Teleportable teleportable;
+    private final int index;
 
-    public TeleportAction(Teleportable teleportable) {
+    public TeleportAction(Teleportable teleportable,int order) {
         this.teleportable = teleportable;
+        this.index = order;
     }
 
     /**
@@ -23,7 +25,9 @@ public class TeleportAction extends Action {
      */
     @Override
     public String execute(Actor actor, GameMap map) {
-        ActionInjector.getMoveActorAction(teleportable.getTeleportLocation(), "by teleportation");
+        ActionInjector.getMoveActorAction(
+                (teleportable.getTeleportLocations()).get(index),
+                "by teleportation");
         return teleportable.teleportBy(actor);
     }
 
@@ -35,6 +39,6 @@ public class TeleportAction extends Action {
      */
     @Override
     public String menuDescription(Actor actor) {
-        return actor + " teleports to " + teleportable.getTeleportLocation();
+        return actor + " teleports to " + teleportable.getTeleportLocations().get(index);
     }
 }
