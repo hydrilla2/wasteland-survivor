@@ -2,15 +2,9 @@ package game;
 
 import edu.monash.fit2099.engine.displays.Display;
 import edu.monash.fit2099.engine.positions.*;
-import game.animal.Animal;
-import game.animal.Bear;
-import game.animal.Deer;
-import game.animal.Wolf;
-import game.ground.Snow;
-import game.ground.TeleDoor;
-import game.plant.HazelnutTree;
-import game.plant.WildAppleTree;
-import game.plant.YewBerryTree;
+import game.animal.*;
+import game.ground.*;
+import game.plant.*;
 
 import java.util.Arrays;
 import java.util.List;
@@ -69,24 +63,24 @@ public class Earth extends World {
         this.addPlayer(player, gameMap1.at(1, 1));
 
 
-        Animal deer = new Deer();
-        gameMap1.at(2, 2).addActor(deer);
-        Animal wolf = new Wolf();
-        gameMap1.at(8, 2).addActor(wolf);
-        Animal bear= new Bear();
-        gameMap1.at(10, 2).addActor(bear);
-        Animal deer2 = new Deer();
-        gameMap1.at(5, 3).addActor(deer2);
-        Animal wolf2 = new Wolf();
-        gameMap1.at(18, 2).addActor(wolf2);
-        Animal bear2= new Bear();
-        gameMap1.at(20, 5).addActor(bear2);
-        Animal deer3 = new Deer();
-        gameMap1.at(35, 9).addActor(deer3);
-        Animal wolf3 = new Wolf();
-        gameMap1.at(19, 8).addActor(wolf3);
-        Animal bear3= new Bear();
-        gameMap1.at(30, 2).addActor(bear3);
+//        Animal deer = new Deer();
+//        gameMap1.at(2, 2).addActor(deer);
+//        Animal wolf = new Wolf();
+//        gameMap1.at(8, 2).addActor(wolf);
+//        Animal bear= new Bear();
+//        gameMap1.at(10, 2).addActor(bear);
+//        Animal deer2 = new Deer();
+//        gameMap1.at(5, 3).addActor(deer2);
+//        Animal wolf2 = new Wolf();
+//        gameMap1.at(18, 2).addActor(wolf2);
+//        Animal bear2= new Bear();
+//        gameMap1.at(20, 5).addActor(bear2);
+//        Animal deer3 = new Deer();
+//        gameMap1.at(35, 9).addActor(deer3);
+//        Animal wolf3 = new Wolf();
+//        gameMap1.at(19, 8).addActor(wolf3);
+//        Animal bear3= new Bear();
+//        gameMap1.at(30, 2).addActor(bear3);
 
         List<String> map2 = Arrays.asList(
                 ".........................",
@@ -99,7 +93,7 @@ public class Earth extends World {
                 "........................."
         );
 
-        GameMap gameMap2 = new GameMap("Plains", groundCreator, map1);
+        GameMap gameMap2 = new GameMap("Plains", groundCreator, map2);
         this.addGameMap(gameMap2);
 
         Location doorLocation1 = gameMap1.at(1,0);
