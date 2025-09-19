@@ -44,10 +44,10 @@ public class TeleDoor extends Ground implements Teleportable, Igniter {
     @Override
     public ActionList allowableActions(Actor actor, Location location, String direction){
         ActionList actions = super.allowableActions(actor, location, direction);
-        for (Location teleportLocation : locations){
-            if (!teleportLocation.containsAnActor()) {
+        for (Location destination : locations){
+            if (!destination.containsAnActor()) {
                 actions.add(
-                        ActionInjector.getTeleportAction(this, teleportLocation));
+                        ActionInjector.getTeleportAction(this, location, destination));
             }
         }
         return actions;
@@ -58,13 +58,14 @@ public class TeleDoor extends Ground implements Teleportable, Igniter {
      * It also sets the destination surroundings on fire after usage
      *
      * @param actor the {@link Actor} can teleport
-     * @param location the {@link Location} to be teleported to
+     * @param source the {@link Location} to be teleported from
+     * @param destination the {@link Location} to be teleported to
      * @return string representation of the teleportation
      */
     @Override
-    public String teleportBy(Actor actor, Location location) {
-        igniteSurrounding(location);
-        return actor + " teleports to " + location +
+    public String teleportBy(Actor actor, Location source, Location destination) {
+        igniteSurrounding(destination);
+        return actor + " teleports to " + destination +
                 " using " + this;
     }
 
@@ -80,11 +81,11 @@ public class TeleDoor extends Ground implements Teleportable, Igniter {
 
     /**
      * Ignite all surroundings of the destination of teleportation
-     * @param location the {@link Location} to have its surrounding(s) ignited
+     * @param destination the {@link Location} to have its surrounding(s) ignited
      */
     @Override
-    public void igniteSurrounding(Location location) {
-        List<Location> nearby = location.getNearbyLocations(1);
+    public void igniteSurrounding(Location destination) {
+        List<Location> nearby = destination.getNearbyLocations(1);
         for (Location nearbyLocation: nearby) {
             //can print strings of fire being added if needed
             nearbyLocation.setGround(new Fire());

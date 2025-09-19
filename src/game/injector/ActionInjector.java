@@ -131,10 +131,11 @@ public final class ActionInjector {
      * Creates a TeleportAction for actors to teleport to a given location
      *
      * @param teleportable   the class that can be used to teleport
-     * @param location      the location where it will teleport to
+     * @param source         the location where it will teleport from
+     * @param destination    the location where it will teleport to
      * @return a new {@link TeleportAction}
      */
-    public static Action getTeleportAction(Teleportable teleportable, Location location) {
-        return new TeleportAction(teleportable, location);
+    public static Action getTeleportAction(Teleportable teleportable, Location source, Location destination) {
+        return new TeleportAction(teleportable, source, destination);
     }
 }

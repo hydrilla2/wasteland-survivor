@@ -21,10 +21,11 @@ public interface Teleportable {
      * Describe the teleport behavior for the actor on the location.
      *
      * @param actor the {@link Actor} can teleport
-     * @param location the {@link Location} to be teleported to
+     * @param source the {@link Location} to be teleported from
+     * @param destination the {@link Location} to be teleported to
      * @return a message describe the outcome of the teleport action
      */
-    public String teleportBy(Actor actor, Location location);
+    public String teleportBy(Actor actor, Location source, Location destination);
 
     /**
      * Gets the teleportation locations.

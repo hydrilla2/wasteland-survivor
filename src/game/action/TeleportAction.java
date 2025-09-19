@@ -17,11 +17,13 @@ import game.interfaces.Teleportable;
  */
 public class TeleportAction extends Action {
     private final Teleportable teleportable;
-    private final Location location;
+    private final Location source;
+    private final Location destination;
 
-    public TeleportAction(Teleportable teleportable,Location location) {
+    public TeleportAction(Teleportable teleportable,Location source, Location destination) {
         this.teleportable = teleportable;
-        this.location = location;
+        this.source = source;
+        this.destination = destination;
     }
 
     /**
@@ -35,9 +37,9 @@ public class TeleportAction extends Action {
     @Override
     public String execute(Actor actor, GameMap map) {
         System.out.println(ActionInjector.getMoveActorAction(
-                location, "by teleportation").
-                execute(actor,location.map()));
-        return teleportable.teleportBy(actor, location);
+                destination, "by teleportation").
+                execute(actor,destination.map()));
+        return teleportable.teleportBy(actor, source, destination);
     }
 
     /**
@@ -48,6 +50,6 @@ public class TeleportAction extends Action {
      */
     @Override
     public String menuDescription(Actor actor) {
-        return actor + " teleports to " + location;
+        return actor + " teleports to " + destination;
     }
 }
