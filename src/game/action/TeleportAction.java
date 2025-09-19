@@ -9,7 +9,7 @@ import game.interfaces.Teleportable;
 
 
 /**
- *
+ * An action that tries to teleport an actor to a location
  *
  * @author Tan Le Han
  * Modified by:

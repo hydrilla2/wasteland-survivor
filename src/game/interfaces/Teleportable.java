@@ -17,6 +17,13 @@ import java.util.ArrayList;
  */
 public interface Teleportable {
 
+    /**
+     * Describe the teleport behavior for the actor on the location.
+     *
+     * @param actor the {@link Actor} can teleport
+     * @param location the {@link Location} to be teleported to
+     * @return a message describe the outcome of the teleport action
+     */
     public String teleportBy(Actor actor, Location location);
 
     /**
