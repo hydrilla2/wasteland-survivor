@@ -35,7 +35,7 @@ public class TeleportAction extends Action {
     @Override
     public String execute(Actor actor, GameMap map) {
         ActionInjector.getMoveActorAction(location, "by teleportation").execute(actor,map);
-        return teleportable.teleportBy(actor);
+        return teleportable.teleportBy(actor, location);
     }
 
     /**
