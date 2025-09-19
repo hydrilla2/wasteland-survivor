@@ -12,6 +12,7 @@ import game.action.*;
 import game.animal.Tameable;
 import game.interfaces.Consumable;
 import game.interfaces.Sleepable;
+import game.interfaces.Teleportable;
 
 /**
  * Provides commonly used Actions via static factory methods.
@@ -124,5 +125,16 @@ public final class ActionInjector {
     public static Action getTameAction(Tameable tameable, Item item,
                                        ActionList consumeActions, String direction) {
         return new TameAction(tameable, item, consumeActions, direction);
+    }
+
+    /**
+     * Creates a TeleportAction for actors to teleport to a given location
+     *
+     * @param teleportable   the class that can be used to teleport
+     * @param location      the location where it will teleport to
+     * @return a new {@link TeleportAction}
+     */
+    public static Action getTeleportAction(Teleportable teleportable, Location location) {
+        return new TeleportAction(teleportable, location);
     }
 }
