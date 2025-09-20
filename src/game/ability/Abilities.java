@@ -20,6 +20,14 @@ public enum Abilities {
     /**
      * The actor can tame animal
      */
-    CAN_TAME
+    CAN_TAME,
+
+    CAN_SPAWN,
+
+    COLD_RESISTANT,
+
+    CONSUMER
+
+
 
 }

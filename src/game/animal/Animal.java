@@ -4,9 +4,14 @@ import edu.monash.fit2099.engine.actions.Action;
 import edu.monash.fit2099.engine.actions.ActionList;
 import edu.monash.fit2099.engine.actors.Actor;
 import edu.monash.fit2099.engine.actors.Behaviour;
+import edu.monash.fit2099.engine.actors.attributes.ActorAttributeOperation;
+import edu.monash.fit2099.engine.actors.attributes.BaseActorAttribute;
+import edu.monash.fit2099.engine.actors.attributes.BaseAttributes;
 import edu.monash.fit2099.engine.items.Item;
 import edu.monash.fit2099.engine.displays.Display;
 import edu.monash.fit2099.engine.positions.GameMap;
+import game.ability.Abilities;
+import game.attribute.Attribute;
 import game.injector.AbilityInjector;
 import game.injector.ActionInjector;
 
@@ -41,7 +46,12 @@ public abstract class Animal extends Actor implements Tameable {
     /**
      * the owner of the animal
      */
+
     private Actor owner = null;
+
+    public static final int MIN_HEALTH = 0;
+
+    public static final int MIN_WARMTH = 0;
 
     /**
      * Constructors
@@ -54,6 +64,7 @@ public abstract class Animal extends Actor implements Tameable {
     public Animal(String name, char displayChar, int hitPoints, double tameProbability) {
         super(name,displayChar,hitPoints);
         this.tameProbability = tameProbability;
+
     }
 
     /**
@@ -80,8 +91,11 @@ public abstract class Animal extends Actor implements Tameable {
      */
     @Override
     public Action playTurn(ActionList actions, Action lastAction, GameMap map, Display display) {
-        if (lastAction.getNextAction() != null)
-            return lastAction.getNextAction();
+
+
+        if (!this.hasAbility(Abilities.COLD_RESISTANT)){
+            this.modifyAttribute(Attribute.WARMTH, ActorAttributeOperation.DECREASE,1);
+        }
 
         for (Behaviour behaviour : behaviours.values()) {
             Action action = behaviour.generateAction(this, map);
@@ -179,5 +193,10 @@ public abstract class Animal extends Actor implements Tameable {
     @Override
     public boolean isOwner(Actor actor) {
         return this.owner == actor;
+    }
+
+    @Override
+    public boolean isConscious(){
+        return this.getAttribute(BaseAttributes.HEALTH) > MIN_HEALTH && this.getAttribute(Attribute.WARMTH) > MIN_WARMTH;
     }
 }

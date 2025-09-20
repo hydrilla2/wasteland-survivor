@@ -64,4 +64,8 @@ public final class AbilityInjector {
     public static ItemAbility getCanBeEaten() {
         return ItemAbility.CAN_BE_EATEN;
     }
+
+    public static Abilities getCanBeSpawn() {
+        return Abilities.CAN_SPAWN;
+    }
 }
