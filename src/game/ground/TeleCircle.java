@@ -15,7 +15,7 @@ public class TeleCircle extends Ground implements Teleportable, Igniter {
 
     /** Locations that it can teleport to */
     private final ArrayList<Location> locations = new ArrayList<>();
-    private static final double MALFUNCTION_CHANCE = 0;
+    private static final double MALFUNCTION_CHANCE = 1;
 
     /**
      * Constructor for TeleCircle.
@@ -37,9 +37,10 @@ public class TeleCircle extends Ground implements Teleportable, Igniter {
     public ActionList allowableActions(Actor actor, Location location, String direction){
         ActionList actions = super.allowableActions(actor, location, direction);
         for (Location destination : locations){
-            if (!destination.containsAnActor()) {
+            if (destination.canActorEnter(actor)) {
                 actions.add(
-                        ActionInjector.getTeleportAction(this, location,destination));
+                        ActionInjector.getTeleportAction(
+                                this, location,destination,MALFUNCTION_CHANCE));
             }
         }
         return actions;
