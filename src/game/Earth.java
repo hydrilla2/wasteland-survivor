@@ -3,12 +3,14 @@ package game;
 import edu.monash.fit2099.engine.displays.Display;
 import edu.monash.fit2099.engine.positions.DefaultGroundCreator;
 import edu.monash.fit2099.engine.positions.GameMap;
+import edu.monash.fit2099.engine.positions.Ground;
 import edu.monash.fit2099.engine.positions.World;
 import game.animal.Animal;
 import game.animal.Bear;
 import game.animal.Deer;
 import game.animal.Wolf;
 import game.ground.Snow;
+import game.ground.Tundra;
 import game.plant.HazelnutTree;
 import game.plant.WildAppleTree;
 import game.plant.YewBerryTree;
@@ -48,6 +50,8 @@ public class Earth extends World {
         groundCreator.registerGround('T', WildAppleTree::new);
         groundCreator.registerGround('A', HazelnutTree::new);
         groundCreator.registerGround('Y', YewBerryTree::new);
+        groundCreator.registerGround('_', Tundra::new);
+
 
         List<String> map = Arrays.asList(
                 "......................T..........Y......",
@@ -59,7 +63,7 @@ public class Earth extends World {
                 ".............A................Y.........",
                 ".....T...........Y......................",
                 "..............A..........Y..............",
-                "........................................"
+                ".._....................................."
         );
 
         GameMap gameMap = new GameMap("Forest", groundCreator, map);
@@ -87,5 +91,7 @@ public class Earth extends World {
         gameMap.at(19, 8).addActor(wolf3);
         Animal bear3= new Bear();
         gameMap.at(30, 2).addActor(bear3);
+
+
     }
 }

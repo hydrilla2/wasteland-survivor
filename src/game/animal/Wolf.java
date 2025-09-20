@@ -1,7 +1,9 @@
 package game.animal;
 
 import edu.monash.fit2099.engine.actors.Actor;
+import edu.monash.fit2099.engine.actors.attributes.BaseActorAttribute;
 import game.ability.Abilities;
+import game.attribute.Attribute;
 import game.behaviour.*;
 import game.injector.AbilityInjector;
 import game.injector.BehaviourInjector;
@@ -24,9 +26,12 @@ public class Wolf extends Animal {
         this.enableAbility(AbilityInjector.getCanAttack());
         this.enableAbility(AbilityInjector.getCanBeAttacked());
         this.enableAbility(AbilityInjector.getHostileToPlayer());
+        this.enableAbility(AbilityInjector.getCanBeSpawn());
         this.setIntrinsicWeapon(new Bite());
         this.addBehaviour(1, BehaviourInjector.getAttackBehaviour());
         this.addBehaviour(2,BehaviourInjector.getWanderBehaviour());
+        this.addNewStatistic(Attribute.WARMTH,new BaseActorAttribute(20));
+
     }
 
     /**

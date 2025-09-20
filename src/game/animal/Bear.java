@@ -1,6 +1,8 @@
 package game.animal;
 
 import edu.monash.fit2099.engine.actors.Actor;
+import edu.monash.fit2099.engine.actors.attributes.BaseActorAttribute;
+import game.attribute.Attribute;
 import game.injector.AbilityInjector;
 import game.injector.BehaviourInjector;
 import game.weapon.Claw;
@@ -18,14 +20,17 @@ public class Bear extends Animal{
      * Creates a Bear with default HP and attack and wander behaviours and hostile to the player with bite intrinsic weapon.
      */
     public Bear() {
-        super("Bear",'B',200,0.4);
+        super("Bear", 'B', 200, 0.4);
         this.enableAbility(AbilityInjector.getCanAttack());
         this.enableAbility(AbilityInjector.getCanBeAttacked());
         this.enableAbility(AbilityInjector.getHostileToPlayer());
+        this.enableAbility(AbilityInjector.getCanBeSpawn());
         this.setIntrinsicWeapon(new Claw());
         this.addBehaviour(1, BehaviourInjector.getAttackBehaviour());
-        this.addBehaviour(2,BehaviourInjector.getWanderBehaviour());
+        this.addBehaviour(2, BehaviourInjector.getWanderBehaviour());
+        this.addNewStatistic(Attribute.WARMTH, new BaseActorAttribute(50));
     }
+
 
     /**
      * Adds new behaviour to the animal based on the priority when be tamed.

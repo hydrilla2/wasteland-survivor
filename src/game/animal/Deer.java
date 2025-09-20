@@ -1,6 +1,8 @@
 package game.animal;
 
 import edu.monash.fit2099.engine.actors.Actor;
+import edu.monash.fit2099.engine.actors.attributes.BaseActorAttribute;
+import game.attribute.Attribute;
 import game.injector.AbilityInjector;
 import game.injector.BehaviourInjector;
 
@@ -19,7 +21,10 @@ public class Deer extends Animal {
     public Deer() {
         super("Deer", 'd', 50,0.8);
         this.enableAbility(AbilityInjector.getCanBeAttacked());
+        this.enableAbility(AbilityInjector.getCanBeSpawn());
         this.addBehaviour(1, BehaviourInjector.getWanderBehaviour());
+        this.addNewStatistic(Attribute.WARMTH,new BaseActorAttribute(10));
+
     }
 
     /**
