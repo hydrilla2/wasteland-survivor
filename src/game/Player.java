@@ -13,14 +13,13 @@ import game.attribute.Attribute;
 import game.injector.AbilityInjector;
 import game.injector.ActionInjector;
 import game.interfaces.Flammable;
-import game.item.Bedroll;
-import game.item.Bottle;
+import game.item.*;
 import game.weapon.BareFist;
 
 /**
  * Class representing the Player.
  * @author Adrian Kristanto
- * @modified Tan Ying Bin
+ * @modified Tan Ying Bin, Tan Le Han
  * @version 1.0
  * @since 2025-09-08
  */
@@ -66,6 +65,8 @@ public class Player extends Actor implements Flammable {
         this.addNewStatistic(Attribute.WARMTH,new BaseActorAttribute(30));
         this.addItemToInventory(new Bedroll());
         this.addItemToInventory(new Bottle());
+
+
     }
 
     /**

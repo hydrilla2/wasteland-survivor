@@ -17,14 +17,15 @@ import java.util.List;
  * After usage, it's destination surroundings will be caught on fire
  * due to how powerful it is
  *
- * @author Tan Le Bin
+ * @author Tan Le Han
  * @since 19/9/2025
  */
 public class TeleDoor extends Ground implements Teleportable, Igniter {
 
+    /** Chance of malfunction (0-1) */
+    private static final double MALFUNCTION_CHANCE = 0;
     /** Locations that it can teleport to */
     private final ArrayList<Location> locations = new ArrayList<>();
-    private static final double MALFUNCTION_CHANCE = 0;
 
     /**
      * Constructor for TeleDoor.

@@ -11,10 +11,20 @@ import game.interfaces.Teleportable;
 import java.util.ArrayList;
 import java.util.List;
 
+/**
+ * A type of ground representing a teleportation circle
+ * Such ground can be used by actor to teleport to other location(s)
+ * After usage, it's source location will be caught on fire
+ * as a side effect
+ *
+ * @author Tan Le Han
+ * @since 19/9/2025
+ */
 public class TeleCircle extends Ground implements Teleportable, Igniter {
 
     /** Locations that it can teleport to */
     private final ArrayList<Location> locations = new ArrayList<>();
+    /** Chance of malfunction (0-1) */
     private static final double MALFUNCTION_CHANCE = 1;
 
     /**
