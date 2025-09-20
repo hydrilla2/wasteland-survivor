@@ -28,16 +28,15 @@ public interface Teleportable {
     public String teleportBy(Actor actor, Location source, Location destination);
 
     /**
-     * Gets the teleportation locations.
-     *
-     * @return all possible locations of teleportation
+     * Adds a teleportation location.
+     * @param location to be added for teleportation
      */
-    public ArrayList<Location> getTeleportLocations();
+    public void addLocation(Location location);
 
     /**
-     * Adds a teleportation location.
+     * Returns the chance of Malfunction that teleport actor to
+     * random location instead
+     * @return chance of malfunction from 0-1
      */
-    public default void addLocation(Location location) {
-        this.getTeleportLocations().add(location);
-    }
+    public double getMalfunctionChance();
 }

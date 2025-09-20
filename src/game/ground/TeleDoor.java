@@ -24,6 +24,7 @@ public class TeleDoor extends Ground implements Teleportable, Igniter {
 
     /** Locations that it can teleport to */
     private final ArrayList<Location> locations = new ArrayList<>();
+    private static final double MALFUNCTION_CHANCE = 0;
 
     /**
      * Constructor for TeleDoor.
@@ -31,6 +32,16 @@ public class TeleDoor extends Ground implements Teleportable, Igniter {
      */
     public TeleDoor() {
         super('#', "Tele-door");
+    }
+
+    /**
+     * Returns the chance of Malfunction that teleport actor to
+     * random location instead
+     * @return chance of malfunction from 0-1
+     */
+    @Override
+    public double getMalfunctionChance() {
+        return MALFUNCTION_CHANCE;
     }
 
     /**
@@ -69,14 +80,13 @@ public class TeleDoor extends Ground implements Teleportable, Igniter {
                 " using " + this;
     }
 
-
     /**
-     * Returns an Arraylist of teleport locations
-     * @return locations that can be teleported by it
+     * Adds a teleportation location.
+     * @param location to be added for teleportation
      */
     @Override
-    public ArrayList<Location> getTeleportLocations() {
-        return locations;
+    public void addLocation(Location location) {
+        this.locations.add(location);
     }
 
     /**

@@ -19,6 +19,7 @@ public class TeleportAction extends Action {
     private final Teleportable teleportable;
     private final Location source;
     private final Location destination;
+    private final boolean malfunction;
 
     public TeleportAction(Teleportable teleportable,Location source, Location destination) {
         this.teleportable = teleportable;

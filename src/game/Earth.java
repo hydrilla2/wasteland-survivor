@@ -99,12 +99,12 @@ public class Earth extends World {
 
         Location doorLocation1 = gameMap1.at(1,0);
         if (doorLocation1.getGround() instanceof TeleDoor teleDoor1) {
-            teleDoor1.getTeleportLocations().add(gameMap2.at(5, 5));
+            teleDoor1.addLocation(gameMap2.at(5, 5));
         }
 
         Location circleLocation1 = gameMap1.at(1,2);
         if (circleLocation1.getGround() instanceof TeleCircle teleCircle1) {
-            teleCircle1.getTeleportLocations().add(gameMap1.at(5, 5));
+            teleCircle1.addLocation(gameMap1.at(5, 5));
         }
 
     }
