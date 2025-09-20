@@ -4,6 +4,7 @@ import edu.monash.fit2099.engine.displays.Display;
 import edu.monash.fit2099.engine.positions.*;
 import game.animal.*;
 import game.ground.*;
+import game.interfaces.Teleportable;
 import game.plant.*;
 
 import java.util.Arrays;
@@ -98,15 +99,14 @@ public class Earth extends World {
         this.addGameMap(gameMap2);
 
         Location doorLocation1 = gameMap1.at(1,0);
-        if (doorLocation1.getGround() instanceof TeleDoor teleDoor1) {
-            teleDoor1.addLocation(gameMap2.at(5, 5));
-        }
+        Teleportable teleDoor1 = doorLocation1.getGroundAs(Teleportable.class);
+        teleDoor1.addLocation(gameMap1.at(10, 9));
+        teleDoor1.addLocation(gameMap2.at(5, 5));
 
         Location circleLocation1 = gameMap1.at(1,2);
-        if (circleLocation1.getGround() instanceof TeleCircle teleCircle1) {
-            teleCircle1.addLocation(gameMap1.at(5, 5));
-        }
-
+        Teleportable teleCircle1 = circleLocation1.getGroundAs(Teleportable.class);
+        teleCircle1.addLocation(gameMap1.at(7, 7));
+        teleCircle1.addLocation(gameMap2.at(0,0));
     }
 
 }
