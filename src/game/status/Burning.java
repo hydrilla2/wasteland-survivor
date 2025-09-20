@@ -50,6 +50,7 @@ public class Burning implements Status {
     @Override
     public void tickStatus(GameEntity gameEntity, Location location) {
         if (flammable != null) {
+            System.out.println("burn");
             flammable.burn(this.damage);
             this.duration--;
         }
