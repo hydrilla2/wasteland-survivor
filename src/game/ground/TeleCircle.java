@@ -25,7 +25,7 @@ public class TeleCircle extends Ground implements Teleportable, Igniter {
     /** Locations that it can teleport to */
     private final ArrayList<Location> locations = new ArrayList<>();
     /** Chance of malfunction (0-1) */
-    private static final double MALFUNCTION_CHANCE = 1;
+    private static final double MALFUNCTION_CHANCE = 0;
 
     /**
      * Constructor for TeleCircle.
