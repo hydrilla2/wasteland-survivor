@@ -5,6 +5,7 @@ import edu.monash.fit2099.engine.positions.*;
 import game.animal.*;
 import game.ground.*;
 import game.interfaces.Teleportable;
+import game.item.TeleportCube;
 import game.plant.*;
 
 import java.util.Arrays;
@@ -107,6 +108,11 @@ public class Earth extends World {
         Teleportable teleCircle1 = circleLocation1.getGroundAs(Teleportable.class);
         teleCircle1.addLocation(gameMap1.at(7, 7));
         teleCircle1.addLocation(gameMap2.at(0,0));
+
+        TeleportCube teleportCube = new TeleportCube();
+        teleportCube.addLocation(gameMap1.at(10, 0));
+        teleportCube.addLocation(gameMap2.at(10, 0));
+        player.addItemToInventory(teleportCube);
     }
 
 }

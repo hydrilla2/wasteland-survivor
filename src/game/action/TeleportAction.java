@@ -82,11 +82,11 @@ public class TeleportAction extends Action {
         }
 
         else{
-            result = "\n" + ActionInjector.getMoveActorAction(
+            result += ("\n" + ActionInjector.getMoveActorAction(
                             malfunctionDestination, "by teleportation").
-                    execute(actor, malfunctionDestination.map());
-            return result + "\n" +
-                    teleportable.teleportBy(actor, source, malfunctionDestination);
+                    execute(actor, malfunctionDestination.map()));
+            return result + ("\n" +
+                    teleportable.teleportBy(actor, source, malfunctionDestination));
         }
     }
 
