@@ -135,7 +135,7 @@ public final class ActionInjector {
      * @param destination    the location where it will teleport to
      * @return a new {@link TeleportAction}
      */
-    public static Action getTeleportAction(Teleportable teleportable, Location source, Location destination) {
-        return new TeleportAction(teleportable, source, destination);
+    public static Action getTeleportAction(Teleportable teleportable, Location source, Location destination, double malfunctionChance) {
+        return new TeleportAction(teleportable, source, destination, malfunctionChance);
     }
 }
