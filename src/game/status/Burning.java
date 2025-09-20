@@ -51,18 +51,18 @@ public class Burning implements Status {
     public void tickStatus(GameEntity gameEntity, Location location) {
         if (flammable != null) {
             flammable.burn(this.damage);
-            duration--;
+            this.duration--;
         }
     }
 
     /**
      * Checks whether the burning effect has expired.
      *
-     * @return true if duration has reached zero, false otherwise
+     * @return true if duration is larger than zero, false otherwise
      */
     @Override
     public boolean isStatusActive() {
-        return duration == 0;
+        return this.duration > 0;
     }
 
     /**
