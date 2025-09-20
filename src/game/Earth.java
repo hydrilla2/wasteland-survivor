@@ -11,6 +11,7 @@ import game.animal.Deer;
 import game.animal.Wolf;
 import game.ground.Snow;
 import game.ground.Tundra;
+import game.ground.Cave;
 import game.plant.HazelnutTree;
 import game.plant.WildAppleTree;
 import game.plant.YewBerryTree;
@@ -51,6 +52,8 @@ public class Earth extends World {
         groundCreator.registerGround('A', HazelnutTree::new);
         groundCreator.registerGround('Y', YewBerryTree::new);
         groundCreator.registerGround('_', Tundra::new);
+        groundCreator.registerGround('C', Cave::new);
+
 
 
         List<String> map = Arrays.asList(
@@ -63,16 +66,17 @@ public class Earth extends World {
                 ".............A................Y.........",
                 ".....T...........Y......................",
                 "..............A..........Y..............",
-                ".._....................................."
+                ".._....C................................"
         );
 
         GameMap gameMap = new GameMap("Forest", groundCreator, map);
+        Cave.addCreature(new Bear());
         this.addGameMap(gameMap);
 
         Player player = new Player("Explorer", 'ඞ', 100);
         this.addPlayer(player, gameMap.at(1, 1));
 
-
+        /*
         Animal deer = new Deer();
         gameMap.at(2, 2).addActor(deer);
         Animal wolf = new Wolf();
@@ -91,7 +95,7 @@ public class Earth extends World {
         gameMap.at(19, 8).addActor(wolf3);
         Animal bear3= new Bear();
         gameMap.at(30, 2).addActor(bear3);
-
+        */
 
     }
 }

@@ -148,6 +148,8 @@ public abstract class Animal extends Actor implements Tameable {
         return actions;
     }
 
+    public abstract Animal copy();
+
     /**
      * Tame the animal based on the given actor.
      *

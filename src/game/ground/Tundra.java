@@ -1,9 +1,7 @@
 package game.ground;
 import edu.monash.fit2099.engine.actors.Actor;
-import edu.monash.fit2099.engine.positions.GameMap;
 import edu.monash.fit2099.engine.positions.Ground;
 import edu.monash.fit2099.engine.positions.Location;
-import game.CreatureSpawner;
 import game.TundraSpawner;
 import game.animal.Animal;
 import game.interfaces.Spawnable;
@@ -20,8 +18,12 @@ public class Tundra extends Ground implements Spawnable {
     public void tick(Location currentLocation){
 
         Actor spawnedAnimal = spawnAnimal();
+        if (spawnedAnimal == null) return; // nowhere to put it, skip this turn
+
         try {
             currentLocation.addActor(spawnedAnimal);
+            System.out.println(spawnedAnimal + " has been spawned at " + this.getClass().getSimpleName());
+
         } catch (edu.monash.fit2099.engine.GameEngineException e) {
             System.out.println("Can't spawn animals because the tundra is occupied!!");
         }

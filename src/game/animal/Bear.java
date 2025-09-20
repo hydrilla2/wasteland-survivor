@@ -45,4 +45,10 @@ public class Bear extends Animal{
         this.addBehaviour(3, BehaviourInjector.getFollowBehaviour(tamer));
         this.addBehaviour(4, BehaviourInjector.getWanderBehaviour());
     }
+
+    @Override
+    public Animal copy(){
+        return new Bear();
+    }
+
 }

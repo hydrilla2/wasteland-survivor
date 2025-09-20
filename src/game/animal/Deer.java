@@ -39,4 +39,9 @@ public class Deer extends Animal {
         this.addBehaviour(2, BehaviourInjector.getFollowBehaviour(tamer));
         this.addBehaviour(3, BehaviourInjector.getWanderBehaviour());
     }
+
+    @Override
+    public Animal copy(){
+        return new Deer();
+    }
 }

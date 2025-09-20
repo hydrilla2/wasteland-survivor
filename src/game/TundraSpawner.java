@@ -1,6 +1,5 @@
 package game;
 
-import edu.monash.fit2099.engine.actors.Actor;
 import edu.monash.fit2099.engine.actors.attributes.ActorAttributeOperation;
 import edu.monash.fit2099.engine.actors.attributes.BaseAttributes;
 import game.ability.Abilities;
@@ -8,7 +7,7 @@ import game.animal.Animal;
 import game.animal.Bear;
 import game.animal.Deer;
 import game.animal.Wolf;
-import game.attribute.Attribute;
+
 
 public class TundraSpawner extends CreatureSpawner{
 
@@ -32,7 +31,7 @@ public class TundraSpawner extends CreatureSpawner{
             return spawnedAnimal;
 
         }else{
-            return spawnableAnimal.get(0);
+            return null;
         }
 
     }
@@ -41,6 +40,6 @@ public class TundraSpawner extends CreatureSpawner{
     @Override
     protected Animal spawnCreature(double probabilityToBeSpawn, int turn){
         int randomNum = RNG.nextInt(spawnableAnimal.size());
-        return spawnableAnimal.get(randomNum);
+        return spawnableAnimal.get(randomNum).copy();
     }
 }
