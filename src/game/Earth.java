@@ -11,6 +11,7 @@ import game.animal.Deer;
 import game.animal.Wolf;
 import game.ground.Snow;
 import game.ground.Tundra;
+import game.ground.Meadow;
 import game.plant.HazelnutTree;
 import game.plant.WildAppleTree;
 import game.plant.YewBerryTree;
@@ -51,6 +52,7 @@ public class Earth extends World {
         groundCreator.registerGround('A', HazelnutTree::new);
         groundCreator.registerGround('Y', YewBerryTree::new);
         groundCreator.registerGround('_', Tundra::new);
+        groundCreator.registerGround('w', Meadow::new);
 
 
         List<String> map = Arrays.asList(
@@ -58,7 +60,7 @@ public class Earth extends World {
                 "....T.A.Y..................A............",
                 "........................................",
                 "..............................T.........",
-                ".........T..............................",
+                "...w.....T..............................",
                 "................................A.......",
                 ".............A................Y.........",
                 ".....T...........Y......................",
