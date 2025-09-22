@@ -1,9 +1,7 @@
 package game.ground;
 import edu.monash.fit2099.engine.actors.Actor;
-import edu.monash.fit2099.engine.positions.GameMap;
 import edu.monash.fit2099.engine.positions.Ground;
 import edu.monash.fit2099.engine.positions.Location;
-import game.CreatureSpawner;
 import game.TundraSpawner;
 import game.animal.Animal;
 import game.interfaces.Spawnable;
@@ -14,6 +12,11 @@ public class Tundra extends Ground implements Spawnable {
 
     public Tundra() {
         super('_', "Tundra");
+    }
+
+    @Override
+    public void addCreature(Animal spawnableAnimal){
+        tundraSpawner.addCreature(spawnableAnimal);
     }
 
     @Override

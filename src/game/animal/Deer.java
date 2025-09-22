@@ -26,6 +26,7 @@ public class Deer extends Animal {
         this.addBehaviour(2, BehaviourInjector.getWanderBehaviour());
         this.addNewStatistic(Attribute.WARMTH,new BaseActorAttribute(10));
         this.addNewStatistic(Attribute.HYDRATION, new BaseActorAttribute(30));
+        this.enableAbility(Abilities.CAN_SPAWN);
     }
 
     /**

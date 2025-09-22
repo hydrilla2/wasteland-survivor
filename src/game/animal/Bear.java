@@ -2,6 +2,7 @@ package game.animal;
 
 import edu.monash.fit2099.engine.actors.Actor;
 import edu.monash.fit2099.engine.actors.attributes.BaseActorAttribute;
+import game.ability.Abilities;
 import game.attribute.Attribute;
 import game.injector.AbilityInjector;
 import game.injector.BehaviourInjector;
@@ -30,6 +31,7 @@ public class Bear extends Animal{
         this.addBehaviour(3, BehaviourInjector.getWanderBehaviour());
         this.addNewStatistic(Attribute.WARMTH, new BaseActorAttribute(50));
         this.addNewStatistic(Attribute.HYDRATION, new BaseActorAttribute(30));
+        this.enableAbility(Abilities.CAN_SPAWN);
     }
 
 

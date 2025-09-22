@@ -30,8 +30,9 @@ public class Wolf extends Animal {
         this.setIntrinsicWeapon(new Bite());
         this.addBehaviour(2, BehaviourInjector.getAttackBehaviour());
         this.addBehaviour(3, BehaviourInjector.getWanderBehaviour());
-        this.addNewStatistic(Attribute.WARMTH,new BaseActorAttribute(20));
+        this.addNewStatistic(Attribute.WARMTH,new BaseActorAttribute(25));
         this.addNewStatistic(Attribute.HYDRATION, new BaseActorAttribute(30));
+        this.enableAbility(Abilities.CAN_SPAWN);
     }
 
     /**
