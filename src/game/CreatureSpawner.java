@@ -11,6 +11,8 @@ public abstract class CreatureSpawner {
     protected double probabilityToBeSpawn;
 
     protected int turn;
+
+    protected int counter;
     protected static final java.util.Random RNG = new java.util.Random();
 
     protected ArrayList<Animal> spawnableAnimal = new ArrayList<>();
@@ -20,7 +22,7 @@ public abstract class CreatureSpawner {
         this.turn = turn;
     }
 
-    protected void addCreature(Animal animal){
+    public void addCreature(Animal animal){
         if (animal.hasAbility(Abilities.CAN_SPAWN)){
             spawnableAnimal.add(animal);
         }
@@ -28,6 +30,8 @@ public abstract class CreatureSpawner {
 
     public abstract Actor animalToBeSpawned();
 
-    protected abstract Animal spawnCreature(double probabilityToBeSpawn, int turn);
+    protected abstract Animal spawnCreature();
+
+    public abstract void tick();
 
 }

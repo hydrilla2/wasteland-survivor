@@ -15,6 +15,11 @@ public class Tundra extends Ground implements Spawnable {
     }
 
     @Override
+    public void addCreature(Animal spawnableAnimal){
+        tundraSpawner.addCreature(spawnableAnimal);
+    }
+
+    @Override
     public void tick(Location currentLocation){
 
         Actor spawnedAnimal = spawnAnimal();

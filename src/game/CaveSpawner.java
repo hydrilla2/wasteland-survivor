@@ -12,21 +12,17 @@ import game.animal.Wolf;
 public class CaveSpawner extends CreatureSpawner{
 
     private final int INCREASE_MAX_HEALTH_POINT = 10;
+
+    private int counter;
     public CaveSpawner(){
-        super(5, 1);
-        addCreature(new Deer());
-        addCreature(new Bear());
-        addCreature(new Wolf());
-
+        super(5, 5);
+        this.counter = 0;
     }
-
 
     @Override
     public Animal animalToBeSpawned(){
-        if (RNG.nextInt(100) < probabilityToBeSpawn){
-            Animal spawnedAnimal =  this.spawnCreature(probabilityToBeSpawn, turn);
-            spawnedAnimal.enableAbility(Abilities.COLD_RESISTANT);
-            spawnedAnimal.modifyStatsMaximum(BaseAttributes.HEALTH, ActorAttributeOperation.UPDATE, spawnedAnimal.getMaximumAttribute(BaseAttributes.HEALTH)+INCREASE_MAX_HEALTH_POINT);
+        if (counter % turn == 0){
+            Animal spawnedAnimal =  this.spawnCreature();
 
             return spawnedAnimal;
 
@@ -38,8 +34,13 @@ public class CaveSpawner extends CreatureSpawner{
 
 
     @Override
-    protected Animal spawnCreature(double probabilityToBeSpawn, int turn){
+    protected Animal spawnCreature(){
         int randomNum = RNG.nextInt(spawnableAnimal.size());
         return spawnableAnimal.get(randomNum).copy();
+    }
+
+    @Override
+    public void tick(){
+        counter++;
     }
 }

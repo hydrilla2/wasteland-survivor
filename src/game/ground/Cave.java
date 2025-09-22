@@ -3,6 +3,7 @@ import edu.monash.fit2099.engine.actors.Actor;
 import edu.monash.fit2099.engine.positions.GameMap;
 import edu.monash.fit2099.engine.positions.Ground;
 import edu.monash.fit2099.engine.positions.Location;
+import game.CaveSpawner;
 import game.CreatureSpawner;
 import game.TundraSpawner;
 import game.animal.Animal;
@@ -10,15 +11,22 @@ import game.interfaces.Spawnable;
 
 public class Cave extends Ground implements Spawnable {
 
-    private final TundraSpawner tundraSpawner = new TundraSpawner();
+    private final CaveSpawner caveSpawner = new CaveSpawner();
 
     public Cave() {
         super('C', "Cave");
     }
 
     @Override
+    public void addCreature(Animal spawnableAnimal){
+        caveSpawner.addCreature(spawnableAnimal);
+    }
+
+
+    @Override
     public void tick(Location currentLocation){
 
+        caveSpawner.tick();
         Actor spawnedAnimal = spawnAnimal();
         if (spawnedAnimal == null) return; // nowhere to put it, skip this turn
 
@@ -35,6 +43,6 @@ public class Cave extends Ground implements Spawnable {
 
     @Override
     public Animal spawnAnimal(){
-        return tundraSpawner.animalToBeSpawned();
+        return caveSpawner.animalToBeSpawned();
     }
 }

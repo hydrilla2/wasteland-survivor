@@ -18,6 +18,8 @@ import game.injector.ActionInjector;
 import java.util.Map;
 import java.util.TreeMap;
 
+import static game.attribute.Attribute.WARMTH;
+
 /**
  * Abstract class for animals in the game.
  * <p>
@@ -92,9 +94,13 @@ public abstract class Animal extends Actor implements Tameable {
     @Override
     public Action playTurn(ActionList actions, Action lastAction, GameMap map, Display display) {
 
-
         if (!this.hasAbility(Abilities.COLD_RESISTANT)){
-            this.modifyAttribute(Attribute.WARMTH, ActorAttributeOperation.DECREASE,1);
+            this.modifyAttribute(WARMTH, ActorAttributeOperation.DECREASE,1);
+        }
+
+        if (!this.isConscious()){
+            this.unconscious(map);
+            return ActionInjector.getDoNothingAction();
         }
 
         for (Behaviour behaviour : behaviours.values()) {
@@ -199,6 +205,18 @@ public abstract class Animal extends Actor implements Tameable {
 
     @Override
     public boolean isConscious(){
-        return this.getAttribute(BaseAttributes.HEALTH) > MIN_HEALTH && this.getAttribute(Attribute.WARMTH) > MIN_WARMTH;
+        return this.getAttribute(BaseAttributes.HEALTH) > MIN_HEALTH && this.getAttribute(WARMTH) > MIN_WARMTH;
+    }
+
+    @Override
+    public String toString() {
+        return name + " ("
+                + this.getAttribute(BaseAttributes.HEALTH) + "/"
+                + this.getMaximumAttribute(BaseAttributes.HEALTH)
+                + ")"
+                + " WARMTH ("
+                + this.getAttribute(WARMTH) + "/"
+                + this.getMaximumAttribute(WARMTH)
+                + ")";
     }
 }

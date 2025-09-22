@@ -1,10 +1,7 @@
 package game;
 
 import edu.monash.fit2099.engine.displays.Display;
-import edu.monash.fit2099.engine.positions.DefaultGroundCreator;
-import edu.monash.fit2099.engine.positions.GameMap;
-import edu.monash.fit2099.engine.positions.Ground;
-import edu.monash.fit2099.engine.positions.World;
+import edu.monash.fit2099.engine.positions.*;
 import game.animal.Animal;
 import game.animal.Bear;
 import game.animal.Deer;
@@ -12,6 +9,7 @@ import game.animal.Wolf;
 import game.ground.Snow;
 import game.ground.Tundra;
 import game.ground.Cave;
+import game.interfaces.Spawnable;
 import game.plant.HazelnutTree;
 import game.plant.WildAppleTree;
 import game.plant.YewBerryTree;
@@ -70,7 +68,6 @@ public class Earth extends World {
         );
 
         GameMap gameMap = new GameMap("Forest", groundCreator, map);
-        Cave.addCreature(new Bear());
         this.addGameMap(gameMap);
 
         Player player = new Player("Explorer", 'ඞ', 100);
@@ -96,6 +93,19 @@ public class Earth extends World {
         Animal bear3= new Bear();
         gameMap.at(30, 2).addActor(bear3);
         */
+        Location locationOfTundraAtForest = gameMap.at(2,9);
+        Spawnable tundra = locationOfTundraAtForest.getGroundAs(Spawnable.class);
+        if (tundra != null){
+
+            tundra.addCreature(new Bear());
+        }
+
+        Location locationOfCaveAtForest = gameMap.at(7,9);
+        Spawnable cave = locationOfCaveAtForest.getGroundAs(Spawnable.class);
+        if (cave != null){
+
+            cave.addCreature(new Bear());
+        }
 
     }
 }
