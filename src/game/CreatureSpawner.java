@@ -20,10 +20,8 @@ public abstract class CreatureSpawner {
         this.turn = turn;
     }
 
-    protected void addCreature(Animal animal){
-        if (animal.hasAbility(Abilities.CAN_SPAWN)){
-            spawnableAnimal.add(animal);
-        }
+    public void addCreature(Animal animal){
+        spawnableAnimal.add(animal);
     }
 
     public abstract Actor animalToBeSpawned();

@@ -13,14 +13,13 @@ import game.attribute.Attribute;
 public class TundraSpawner extends CreatureSpawner{
 
     private final int INCREASE_MAX_HEALTH_POINT = 10;
+
     public TundraSpawner(){
         super(5, 1);
         addCreature(new Deer());
         addCreature(new Bear());
         addCreature(new Wolf());
-
     }
-
 
     @Override
     public Animal animalToBeSpawned(){
@@ -32,7 +31,7 @@ public class TundraSpawner extends CreatureSpawner{
             return spawnedAnimal;
 
         }else{
-            return spawnableAnimal.get(0);
+            return null;
         }
 
     }
@@ -41,6 +40,6 @@ public class TundraSpawner extends CreatureSpawner{
     @Override
     protected Animal spawnCreature(double probabilityToBeSpawn, int turn){
         int randomNum = RNG.nextInt(spawnableAnimal.size());
-        return spawnableAnimal.get(randomNum);
+        return spawnableAnimal.get(randomNum).copy();
     }
 }

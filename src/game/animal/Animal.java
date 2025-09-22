@@ -53,6 +53,8 @@ public abstract class Animal extends Actor implements Tameable {
 
     public static final int MIN_WARMTH = 0;
 
+    public static final int MIN_HYDRATION = 0;
+
     /**
      * Constructors
      *
@@ -92,9 +94,15 @@ public abstract class Animal extends Actor implements Tameable {
     @Override
     public Action playTurn(ActionList actions, Action lastAction, GameMap map, Display display) {
 
-
         if (!this.hasAbility(Abilities.COLD_RESISTANT)){
             this.modifyAttribute(Attribute.WARMTH, ActorAttributeOperation.DECREASE,1);
+        }
+
+        this.modifyAttribute(Attribute.HYDRATION, ActorAttributeOperation.DECREASE,1);
+
+        if (!this.isConscious()){
+            this.unconscious(map);
+            return ActionInjector.getDoNothingAction();
         }
 
         for (Behaviour behaviour : behaviours.values()) {
@@ -148,6 +156,8 @@ public abstract class Animal extends Actor implements Tameable {
         return actions;
     }
 
+    public abstract Animal copy();
+
     /**
      * Tame the animal based on the given actor.
      *
@@ -197,6 +207,16 @@ public abstract class Animal extends Actor implements Tameable {
 
     @Override
     public boolean isConscious(){
-        return this.getAttribute(BaseAttributes.HEALTH) > MIN_HEALTH && this.getAttribute(Attribute.WARMTH) > MIN_WARMTH;
+        return this.getAttribute(BaseAttributes.HEALTH) > MIN_HEALTH &&
+                this.getAttribute(Attribute.HYDRATION) > MIN_HYDRATION &&
+                this.getAttribute(Attribute.WARMTH) > MIN_WARMTH;
+    }
+
+    @Override
+    public String toString() {
+        return super.toString() + " with Warmth ("
+                + this.getAttribute(Attribute.WARMTH) + "/" + this.getMaximumAttribute(Attribute.WARMTH) + ")"
+                + " Hydration ("
+                + this.getAttribute(Attribute.HYDRATION) + "/" + this.getMaximumAttribute(Attribute.HYDRATION) + ")";
     }
 }

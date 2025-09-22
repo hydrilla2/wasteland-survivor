@@ -20,8 +20,12 @@ public class Tundra extends Ground implements Spawnable {
     public void tick(Location currentLocation){
 
         Actor spawnedAnimal = spawnAnimal();
+        if (spawnedAnimal == null) return; // nowhere to put it, skip this turn
+
         try {
             currentLocation.addActor(spawnedAnimal);
+            System.out.println(spawnedAnimal + " has been spawned at " + this.getClass().getSimpleName());
+
         } catch (edu.monash.fit2099.engine.GameEngineException e) {
             System.out.println("Can't spawn animals because the tundra is occupied!!");
         }
@@ -32,5 +36,10 @@ public class Tundra extends Ground implements Spawnable {
     @Override
     public Animal spawnAnimal(){
         return tundraSpawner.animalToBeSpawned();
+    }
+
+    @Override
+    public void addCreature(Animal spawnableAnimal){
+        tundraSpawner.addCreature(spawnableAnimal);
     }
 }
