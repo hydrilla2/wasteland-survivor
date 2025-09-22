@@ -64,4 +64,8 @@ public final class BehaviourInjector {
     public static Behaviour getCollectBehaviour() {
         return new CollectBehaviour();
     }
+
+    public static Behaviour getConsumeBehaviour() {
+        return new ConsumeBehaviour();
+    }
 }

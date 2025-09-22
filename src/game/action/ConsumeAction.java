@@ -2,8 +2,10 @@ package game.action;
 
 import edu.monash.fit2099.engine.actions.Action;
 import edu.monash.fit2099.engine.actors.Actor;
+import edu.monash.fit2099.engine.actors.attributes.BaseAttributes;
 import edu.monash.fit2099.engine.items.Item;
 import edu.monash.fit2099.engine.positions.GameMap;
+import edu.monash.fit2099.engine.positions.Location;
 import game.interfaces.Consumable;
 
 /**
@@ -40,8 +42,15 @@ public class ConsumeAction extends Action {
     @Override
     public String execute(Actor actor, GameMap map) {
         String result = consumable.consumedBy(actor);
+        Location here = map.locationOf(actor);
+
         if(consumable.isDisappear()){
-            actor.removeItemFromInventory((Item) consumable);
+            if (actor.getItemInventory().contains((Item) consumable)) {
+                actor.removeItemFromInventory((Item) consumable);
+            }
+            else if (here.getItems().contains((Item) consumable)){
+                here.removeItem((Item) consumable);
+            }
         }
         if (!actor.isConscious())
             result += "\n" + actor.unconscious(map);
