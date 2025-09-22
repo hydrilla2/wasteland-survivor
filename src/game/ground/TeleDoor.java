@@ -60,7 +60,7 @@ public class TeleDoor extends Ground implements Teleportable, Igniter {
             if (destination.canActorEnter(actor)) {
                 actions.add(
                         ActionInjector.getTeleportAction(
-                                this, location, destination, MALFUNCTION_CHANCE));
+                                this, location, destination, this.getMalfunctionChance()));
             }
         }
         return actions;
