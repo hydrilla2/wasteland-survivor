@@ -28,10 +28,10 @@ public class Wolf extends Animal {
         this.enableAbility(AbilityInjector.getHostileToPlayer());
         this.enableAbility(AbilityInjector.getCanBeSpawn());
         this.setIntrinsicWeapon(new Bite());
-        this.addBehaviour(1, BehaviourInjector.getAttackBehaviour());
-        this.addBehaviour(2,BehaviourInjector.getWanderBehaviour());
+        this.addBehaviour(2, BehaviourInjector.getAttackBehaviour());
+        this.addBehaviour(3, BehaviourInjector.getWanderBehaviour());
         this.addNewStatistic(Attribute.WARMTH,new BaseActorAttribute(20));
-
+        this.addNewStatistic(Attribute.HYDRATION, new BaseActorAttribute(30));
     }
 
     /**
@@ -46,5 +46,10 @@ public class Wolf extends Animal {
         this.addBehaviour(2, BehaviourInjector.getCollectBehaviour());
         this.addBehaviour(3, BehaviourInjector.getFollowBehaviour(tamer));
         this.addBehaviour(4, BehaviourInjector.getWanderBehaviour());
+    }
+
+    @Override
+    public Animal copy(){
+        return new Wolf();
     }
 }

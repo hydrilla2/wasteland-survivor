@@ -2,6 +2,7 @@ package game.animal;
 
 import edu.monash.fit2099.engine.actors.Actor;
 import edu.monash.fit2099.engine.actors.attributes.BaseActorAttribute;
+import game.ability.Abilities;
 import game.attribute.Attribute;
 import game.injector.AbilityInjector;
 import game.injector.BehaviourInjector;
@@ -22,9 +23,9 @@ public class Deer extends Animal {
         super("Deer", 'd', 50,0.8);
         this.enableAbility(AbilityInjector.getCanBeAttacked());
         this.enableAbility(AbilityInjector.getCanBeSpawn());
-        this.addBehaviour(1, BehaviourInjector.getWanderBehaviour());
+        this.addBehaviour(2, BehaviourInjector.getWanderBehaviour());
         this.addNewStatistic(Attribute.WARMTH,new BaseActorAttribute(10));
-
+        this.addNewStatistic(Attribute.HYDRATION, new BaseActorAttribute(30));
     }
 
     /**
@@ -38,5 +39,10 @@ public class Deer extends Animal {
         this.addBehaviour(1, BehaviourInjector.getCollectBehaviour());
         this.addBehaviour(2, BehaviourInjector.getFollowBehaviour(tamer));
         this.addBehaviour(3, BehaviourInjector.getWanderBehaviour());
+    }
+
+    @Override
+    public Animal copy(){
+        return new Deer();
     }
 }
