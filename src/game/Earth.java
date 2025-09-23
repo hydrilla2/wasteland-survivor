@@ -91,13 +91,13 @@ public class Earth extends World {
 //        gameMap1.at(30, 2).addActor(bear3);
 
         List<String> map2 = Arrays.asList(
+                ".................T.......",
+                "..C......................",
+                ".......A..........w......",
                 ".........................",
+                "...................Y.....",
                 ".........................",
-                ".........................",
-                ".........................",
-                ".........................",
-                ".........................",
-                ".........................",
+                "..._.....................",
                 "........................."
         );
 
@@ -118,30 +118,51 @@ public class Earth extends World {
         teleportCube.addLocation(gameMap1.at(10, 0));
         teleportCube.addLocation(gameMap2.at(10, 0));
         player.addItemToInventory(teleportCube);
-    }
 
-    Location locationOfTundraAtForest = gameMap.at(2,9);
-    Spawnable tundra = locationOfTundraAtForest.getGroundAs(Spawnable.class);
-        if (tundra != null){
+        //Initialize Animal for each spawnable place in Forest
+        Location locationOfTundraAtForest = gameMap1.at(2,9);
+        Spawnable tundra1 =
+                locationOfTundraAtForest.getGroundAs(Spawnable.class);
+        if (tundra1 != null){
+            tundra1.addCreature(new Bear());
+        }
 
-        tundra.addCreature(new Bear());
-    }
+        Location locationOfCaveAtForest = gameMap1.at(7,9);
+        Spawnable cave1 = locationOfCaveAtForest.getGroundAs(Spawnable.class);
+        if (cave1 != null){
+            cave1.addCreature(new Bear());
+            cave1.addCreature(new Deer());
+            cave1.addCreature(new Wolf());
+        }
 
-    Location locationOfCaveAtForest = gameMap.at(7,9);
-    Spawnable cave = locationOfCaveAtForest.getGroundAs(Spawnable.class);
-        if (cave != null){
+        Location locationOfMeadowAtForest = gameMap1.at(3,4);
+        Spawnable meadow1 =
+                locationOfMeadowAtForest.getGroundAs(Spawnable.class);
+        if (meadow1 != null){
+            meadow1.addCreature(new Deer());
+        }
 
-        cave.addCreature(new Bear());
-        cave.addCreature(new Deer());
-        cave.addCreature(new Wolf());
-    }
+        //Initialize Animal for each spawnable place in Plains
+        Location locationOfTundraAtPlains = gameMap2.at(3,6);
+        Spawnable tundra2 =
+                locationOfTundraAtPlains.getGroundAs(Spawnable.class);
+        if (tundra2 != null){
+            tundra2.addCreature(new Wolf());
+        }
 
+        Location locationOfCaveAtPlains = gameMap2.at(2,1);
+        Spawnable cave2 = locationOfCaveAtPlains.getGroundAs(Spawnable.class);
+        if (cave2 != null){
+            cave2.addCreature(new Bear());
+            cave2.addCreature(new Wolf());
+        }
 
-    Location locationOfMeadowAtForest = gameMap.at(3,4);
-    Spawnable meadow =
-            locationOfMeadowAtForest.getGroundAs(Spawnable.class);
-        if (meadow != null){
-
-        meadow.addCreature(new Deer());
+        Location locationOfMeadowAtPlains = gameMap2.at(18,2);
+        Spawnable meadow2 =
+                locationOfMeadowAtPlains.getGroundAs(Spawnable.class);
+        if (meadow2 != null){
+            meadow2.addCreature(new Deer());
+            meadow2.addCreature(new Bear());
+        }
     }
 }
