@@ -51,7 +51,7 @@ public class Bedroll extends Item implements Sleepable {
     @Override
     public String sleepBy(Actor actor) {
         sleepTime --;
-        return actor + "sleep for " + sleepTime + " turns";
+        return actor + " sleep for " + sleepTime + " turns";
     }
 
     /**

@@ -12,18 +12,18 @@ import edu.monash.fit2099.engine.displays.Menu;
 import game.attribute.Attribute;
 import game.injector.AbilityInjector;
 import game.injector.ActionInjector;
-import game.item.Bedroll;
-import game.item.Bottle;
+import game.interfaces.Flammable;
+import game.item.*;
 import game.weapon.BareFist;
 
 /**
  * Class representing the Player.
  * @author Adrian Kristanto
- * @modified Tan Ying Bin
+ * @modified Tan Ying Bin, Tan Le Han
  * @version 1.0
  * @since 2025-09-08
  */
-public class Player extends Actor {
+public class Player extends Actor implements Flammable {
 
     /**
      * The min value of the health of player
@@ -66,6 +66,8 @@ public class Player extends Actor {
         this.addNewStatistic(Attribute.WARMTH,new BaseActorAttribute(30));
         this.addItemToInventory(new Bedroll());
         this.addItemToInventory(new Bottle());
+
+
     }
 
     /**
@@ -139,5 +141,14 @@ public class Player extends Actor {
         return this.getAttribute(BaseAttributes.HEALTH) > MIN_HEALTH && this.getAttribute(Attribute.HYDRATION) > MIN_HYDRATION && this.getAttribute(Attribute.WARMTH) > MIN_WARMTH;
     }
 
+    /**
+     * Applies burn damage to the Player.
+     *
+     * @param damage the amount of damage to be applied
+     */
+    @Override
+    public void burn(int damage){
+        this.hurt(damage);
+    }
 
 }
