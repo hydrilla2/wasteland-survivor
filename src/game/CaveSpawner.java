@@ -11,17 +11,16 @@ import game.animal.Wolf;
 
 public class CaveSpawner extends CreatureSpawner{
 
-    private final int INCREASE_MAX_HEALTH_POINT = 10;
-
     private int counter;
+
     public CaveSpawner(){
-        super(5, 5);
+        super(100, 5);
         this.counter = 0;
     }
 
     @Override
     public Animal animalToBeSpawned(){
-        if (counter % turn == 0){
+        if (counter > 0 && counter % turn == 0){
             Animal spawnedAnimal =  this.spawnCreature();
 
             return spawnedAnimal;
@@ -29,9 +28,7 @@ public class CaveSpawner extends CreatureSpawner{
         }else{
             return null;
         }
-
     }
-
 
     @Override
     protected Animal spawnCreature(){

@@ -28,9 +28,7 @@ public class TundraSpawner extends CreatureSpawner{
         }else{
             return null;
         }
-
     }
-
 
     @Override
     protected Animal spawnCreature(){

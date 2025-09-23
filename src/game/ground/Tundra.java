@@ -40,9 +40,4 @@ public class Tundra extends Ground implements Spawnable {
     public Animal spawnAnimal(){
         return tundraSpawner.animalToBeSpawned();
     }
-
-    @Override
-    public void addCreature(Animal spawnableAnimal){
-        tundraSpawner.addCreature(spawnableAnimal);
-    }
 }

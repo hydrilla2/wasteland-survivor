@@ -74,7 +74,6 @@ public class Earth extends World {
         Player player = new Player("Explorer", 'ඞ', 100);
         this.addPlayer(player, gameMap.at(1, 1));
 
-
         Animal deer = new Deer();
         gameMap.at(2, 2).addActor(deer);
         Animal wolf = new Wolf();
@@ -106,6 +105,17 @@ public class Earth extends World {
         if (cave != null){
 
             cave.addCreature(new Bear());
+            cave.addCreature(new Deer());
+            cave.addCreature(new Wolf());
+        }
+
+
+        Location locationOfMeadowAtForest = gameMap.at(3,4);
+        Spawnable meadow =
+                locationOfMeadowAtForest.getGroundAs(Spawnable.class);
+        if (meadow != null){
+
+            meadow.addCreature(new Deer());
         }
 
     }
