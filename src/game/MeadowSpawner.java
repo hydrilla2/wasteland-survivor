@@ -11,35 +11,34 @@ import game.injector.BehaviourInjector;
 
 public class MeadowSpawner extends CreatureSpawner{
 
-    private int counter = 0;
+    private int counter;
 
     public MeadowSpawner(){
         super(50, 7);
-        addCreature(new Deer());
-        addCreature(new Bear());
-        addCreature(new Wolf());
+        this.counter = 0;
     }
 
     @Override
     public Animal animalToBeSpawned(){
-        counter += 1;
-        if (counter == turn && RNG.nextInt(100) < probabilityToBeSpawn){
-            counter = 0;
-
-            Animal spawnedAnimal =  this.spawnCreature(probabilityToBeSpawn, turn);
+        if (counter > 0 && counter % turn == 0 && RNG.nextInt(100) < probabilityToBeSpawn){
+            Animal spawnedAnimal =  this.spawnCreature();
             spawnedAnimal.enableAbility(Abilities.CONSUMER);
             spawnedAnimal.addBehaviour(1, BehaviourInjector.getConsumeBehaviour());
             return spawnedAnimal;
+
         }else{
             return null;
         }
-
     }
 
-
     @Override
-    protected Animal spawnCreature(double probabilityToBeSpawn, int turn){
+    protected Animal spawnCreature(){
         int randomNum = RNG.nextInt(spawnableAnimal.size());
         return spawnableAnimal.get(randomNum).copy();
+    }
+
+    @Override
+    public void tick(){
+        counter++;
     }
 }

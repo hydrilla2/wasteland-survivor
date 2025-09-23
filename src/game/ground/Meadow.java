@@ -16,6 +16,11 @@ public class Meadow extends Ground implements Spawnable {
     }
 
     @Override
+    public void addCreature(Animal spawnableAnimal){
+        meadowSpawner.addCreature(spawnableAnimal);
+    }
+
+    @Override
     public void tick(Location currentLocation){
 
         Actor spawnedAnimal = spawnAnimal();
@@ -36,10 +41,5 @@ public class Meadow extends Ground implements Spawnable {
     @Override
     public Animal spawnAnimal(){
         return meadowSpawner.animalToBeSpawned();
-    }
-
-    @Override
-    public void addCreature(Animal spawnableAnimal){
-        meadowSpawner.addCreature(spawnableAnimal);
     }
 }
