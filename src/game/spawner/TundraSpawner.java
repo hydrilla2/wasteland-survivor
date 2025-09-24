@@ -1,27 +1,24 @@
-package game;
+package game.spawner;
 
 import edu.monash.fit2099.engine.actors.attributes.ActorAttributeOperation;
 import edu.monash.fit2099.engine.actors.attributes.BaseAttributes;
 import game.ability.Abilities;
 import game.animal.Animal;
-import game.animal.Bear;
-import game.animal.Deer;
-import game.animal.Wolf;
 
+public class TundraSpawner extends CreatureSpawner{
 
-public class CaveSpawner extends CreatureSpawner{
+    private final int INCREASE_MAX_HEALTH_POINT = 10;
 
-    private int counter;
-
-    public CaveSpawner(){
-        super(100, 5);
-        this.counter = 0;
+    public TundraSpawner(){
+        super(5, 1);
     }
 
     @Override
     public Animal animalToBeSpawned(){
-        if (counter > 0 && counter % turn == 0){
+        if (RNG.nextInt(100) < probabilityToBeSpawn){
             Animal spawnedAnimal =  this.spawnCreature();
+            spawnedAnimal.enableAbility(Abilities.COLD_RESISTANT);
+            spawnedAnimal.modifyStatsMaximum(BaseAttributes.HEALTH, ActorAttributeOperation.UPDATE, spawnedAnimal.getMaximumAttribute(BaseAttributes.HEALTH)+INCREASE_MAX_HEALTH_POINT);
 
             return spawnedAnimal;
 
@@ -40,4 +37,5 @@ public class CaveSpawner extends CreatureSpawner{
     public void tick(){
         counter++;
     }
+
 }

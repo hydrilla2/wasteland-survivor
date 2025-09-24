@@ -1,12 +1,7 @@
-package game;
+package game.spawner;
 
-import edu.monash.fit2099.engine.actors.attributes.ActorAttributeOperation;
-import edu.monash.fit2099.engine.actors.attributes.BaseAttributes;
 import game.ability.Abilities;
 import game.animal.Animal;
-import game.animal.Bear;
-import game.animal.Deer;
-import game.animal.Wolf;
 import game.injector.BehaviourInjector;
 
 public class MeadowSpawner extends CreatureSpawner{
