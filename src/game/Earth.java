@@ -10,7 +10,9 @@ import game.item.TeleportCube;
 import game.plant.*;
 
 import java.util.Arrays;
+import java.util.HashMap;
 import java.util.List;
+import java.util.Map;
 
 /**
  * Represents the game world, focus on the "Earth" environment where the
@@ -22,6 +24,9 @@ import java.util.List;
  * @since 2025-09-10
  */
 public class Earth extends World {
+
+    private static final Map<GameMap, String> mapNames = new HashMap<>();
+
     public Earth(Display display) {
         super(display);
     }
@@ -66,6 +71,7 @@ public class Earth extends World {
 
         GameMap gameMap1 = new GameMap("Forest", groundCreator, map1);
         this.addGameMap(gameMap1);
+        mapNames.put(gameMap1, "Forest");
 
         Player player = new Player("Explorer", 'ඞ', 100);
         this.addPlayer(player, gameMap1.at(1, 1));
@@ -103,6 +109,7 @@ public class Earth extends World {
 
         GameMap gameMap2 = new GameMap("Plains", groundCreator, map2);
         this.addGameMap(gameMap2);
+        mapNames.put(gameMap2, "Plains");
 
         Location doorLocation1 = gameMap1.at(1,0);
         Teleportable teleDoor1 = doorLocation1.getGroundAs(Teleportable.class);

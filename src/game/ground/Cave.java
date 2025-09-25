@@ -30,7 +30,7 @@ public class Cave extends Ground implements Spawnable {
 
         try {
             currentLocation.addActor(spawnedAnimal);
-            System.out.println(spawnedAnimal + " has been spawned at " + this.getClass().getSimpleName());
+            System.out.println(spawnedAnimal + " has been spawned at " + this.getClass().getSimpleName() + " in " + currentLocation);
 
         } catch (edu.monash.fit2099.engine.GameEngineException e) {
             System.out.println("Can't spawn animals because the Cave is occupied!!");

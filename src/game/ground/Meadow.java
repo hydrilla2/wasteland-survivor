@@ -23,18 +23,18 @@ public class Meadow extends Ground implements Spawnable {
     public void tick(Location currentLocation){
 
         Actor spawnedAnimal = spawnAnimal();
-        if (spawnedAnimal == null) return; // nowhere to put it, skip this turn
+        if (spawnedAnimal != null) {
 
-        try {
-            currentLocation.addActor(spawnedAnimal);
-            System.out.println(spawnedAnimal + " has been spawned at " + this.getClass().getSimpleName());
+            try {
+                currentLocation.addActor(spawnedAnimal);
+                System.out.println(spawnedAnimal + " has been spawned at " + this.getClass().getSimpleName() + " in " + currentLocation);
 
-        } catch (edu.monash.fit2099.engine.GameEngineException e) {
-            System.out.println("Can't spawn animals because the meadow is " +
-                    "occupied!!");
+            } catch (edu.monash.fit2099.engine.GameEngineException e) {
+                System.out.println("Can't spawn animals because the meadow is " +
+                        "occupied!!");
+            }
+            super.tick(currentLocation);
         }
-        super.tick(currentLocation);
-
     }
 
     @Override
