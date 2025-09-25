@@ -35,8 +35,6 @@ public class Cave extends Ground implements Spawnable {
         } catch (edu.monash.fit2099.engine.GameEngineException e) {
             System.out.println("Can't spawn animals because the Cave is occupied!!");
         }
-        super.tick(currentLocation);
-
     }
 
     @Override

@@ -33,7 +33,6 @@ public class Meadow extends Ground implements Spawnable {
                 System.out.println("Can't spawn animals because the meadow is " +
                         "occupied!!");
             }
-            super.tick(currentLocation);
         }
     }
 
