@@ -65,6 +65,11 @@ public final class AbilityInjector {
         return ItemAbility.CAN_BE_EATEN;
     }
 
+    /**
+     * Provides the ability for an ANIMAL to be spawned .
+     *
+     * @return Abilities.CAN_SPAWN
+     */
     public static Abilities getCanBeSpawn() {
         return Abilities.CAN_SPAWN;
     }

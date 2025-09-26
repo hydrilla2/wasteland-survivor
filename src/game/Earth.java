@@ -115,7 +115,7 @@ public class Earth extends World {
         Teleportable teleDoor1 = doorLocation1.getGroundAs(Teleportable.class);
         teleDoor1.addLocation(gameMap1.at(10, 9));
         teleDoor1.addLocation(gameMap2.at(5, 5));
-
+        
         Location circleLocation1 = gameMap1.at(1,2);
         Teleportable teleCircle1 = circleLocation1.getGroundAs(Teleportable.class);
         teleCircle1.addLocation(gameMap1.at(7, 7));
