@@ -65,6 +65,11 @@ public final class BehaviourInjector {
         return new CollectBehaviour();
     }
 
+    /**
+     * Returns a new ConsumeBehaviour.
+     *
+     * @return  an instance of ConsumeBehaviour
+     */
     public static Behaviour getConsumeBehaviour() {
         return new ConsumeBehaviour();
     }
