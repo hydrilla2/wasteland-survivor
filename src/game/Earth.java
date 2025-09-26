@@ -2,10 +2,9 @@ package game;
 
 import edu.monash.fit2099.engine.displays.Display;
 import edu.monash.fit2099.engine.positions.*;
-import game.animal.*;
+import game.GameFactory;
 import game.ground.*;
 import game.interfaces.Teleportable;
-import game.item.TeleportCube;
 import game.plant.*;
 
 import java.util.Arrays;
@@ -59,31 +58,8 @@ public class Earth extends World {
                 "........................................"
         );
 
-        GameMap gameMap1 = new GameMap("Forest", groundCreator, map1);
-        this.addGameMap(gameMap1);
-
-        Player player = new Player("Explorer", 'ඞ', 100);
-        this.addPlayer(player, gameMap1.at(1, 1));
-
-
-//        Animal deer = new Deer();
-//        gameMap1.at(2, 2).addActor(deer);
-//        Animal wolf = new Wolf();
-//        gameMap1.at(8, 2).addActor(wolf);
-//        Animal bear= new Bear();
-//        gameMap1.at(10, 2).addActor(bear);
-//        Animal deer2 = new Deer();
-//        gameMap1.at(5, 3).addActor(deer2);
-//        Animal wolf2 = new Wolf();
-//        gameMap1.at(18, 2).addActor(wolf2);
-//        Animal bear2= new Bear();
-//        gameMap1.at(20, 5).addActor(bear2);
-//        Animal deer3 = new Deer();
-//        gameMap1.at(35, 9).addActor(deer3);
-//        Animal wolf3 = new Wolf();
-//        gameMap1.at(19, 8).addActor(wolf3);
-//        Animal bear3= new Bear();
-//        gameMap1.at(30, 2).addActor(bear3);
+        GameMap forest = new GameMap("Forest", groundCreator, map1);
+        this.addGameMap(forest);
 
         List<String> map2 = Arrays.asList(
                 ".........................",
@@ -96,23 +72,15 @@ public class Earth extends World {
                 "........................."
         );
 
-        GameMap gameMap2 = new GameMap("Plains", groundCreator, map2);
-        this.addGameMap(gameMap2);
+        GameMap plains = new GameMap("Plains", groundCreator, map2);
+        this.addGameMap(plains);
 
-        Location doorLocation1 = gameMap1.at(1,0);
-        Teleportable teleDoor1 = doorLocation1.getGroundAs(Teleportable.class);
-        teleDoor1.addLocation(gameMap1.at(10, 9));
-        teleDoor1.addLocation(gameMap2.at(5, 5));
+        Player player = GameFactory.createPlayerWithStarterItems(forest, plains);
+        this.addPlayer(player, forest.at(1, 1));
 
-        Location circleLocation1 = gameMap1.at(1,2);
-        Teleportable teleCircle1 = circleLocation1.getGroundAs(Teleportable.class);
-        teleCircle1.addLocation(gameMap1.at(7, 7));
-        teleCircle1.addLocation(gameMap2.at(0,0));
+//        GameFactory.placeAnimals(forest);
 
-        TeleportCube teleportCube = new TeleportCube();
-        teleportCube.addLocation(gameMap1.at(10, 0));
-        teleportCube.addLocation(gameMap2.at(10, 0));
-        player.addItemToInventory(teleportCube);
+        GameFactory.registerTeleportLocations(forest, plains);
     }
 
 }
