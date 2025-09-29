@@ -14,7 +14,6 @@ import game.status.Burning;
 /**
  * Torch weapon that deals 10 damage with a 50% chance to hit.
  * <p>
- * According to Assignment 2 REQ3:
  * <ul>
  *   <li><b>Base Damage:</b> 10</li>
  *   <li><b>Hit Chance:</b> 50%</li>
