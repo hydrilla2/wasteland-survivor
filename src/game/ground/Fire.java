@@ -46,6 +46,7 @@ public class Fire extends Ground {
      */
     @Override
     public void tick(Location location) {
+        // When fire has expired, replace the ground with Dirt
         if (existTurn == 0) {
             location.setGround(new Dirt());
         }
@@ -56,6 +57,7 @@ public class Fire extends Ground {
                 location.getActor().addStatus(new Burning(flammable,DAMAGE_TURN,DAMAGE));
             }
         }
+        // Decrease fire's remaining lifespan
         existTurn--;
     }
 }

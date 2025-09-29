@@ -23,9 +23,6 @@ import java.util.Random;
  * <p>
  * This weapon prioritises strong damage with a chance of applying a bleed effect.
  *
- *
- * @version 1.0
- * @since 1.0
  */
 public class Axe extends GameWeaponItem {
 

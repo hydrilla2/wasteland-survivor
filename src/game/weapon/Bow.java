@@ -21,9 +21,6 @@ import java.util.List;
  * <p>
  * This weapon trades higher accuracy and damage for the ability to strike safely at a distance.
  *
- *
- * @version 1.0
- * @since 1.0
  */
 public class Bow extends GameWeaponItem {
 

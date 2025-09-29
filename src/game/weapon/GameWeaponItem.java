@@ -22,9 +22,6 @@ import edu.monash.fit2099.engine.weapons.Weapon;
  *
  * Subclasses (e.g., Axe, Torch, Bow) define specific effects on hit.
  *
- *
- * @version 1.0
- * @since 1.0
  */
 public abstract class GameWeaponItem extends Item implements Weapon {
 
