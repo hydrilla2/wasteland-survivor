@@ -47,10 +47,13 @@ public class AxeAttackAction extends Action {
     @Override
     public String execute(Actor actor, GameMap map) {
         GameWeaponItem gameWeapon = (GameWeaponItem) weapon;
+
+        // Attack roll: check if the hit succeeds
         if (!(rand.nextInt(100) <= gameWeapon.chanceToHit())) {
             return actor + " attacks " + target + " with " + weapon + " but misses";
         }
 
+        // Apply base damage
         int damage = gameWeapon.damage();
         target.hurt(damage);
         String result = actor + " attacks " + target + " with " + weapon + " for " + damage + " damage";
@@ -61,6 +64,7 @@ public class AxeAttackAction extends Action {
             result += "\n" + target + " is bleeding! (10 damage per turn for 2 turns)";
         }
 
+        // Handle unconscious target
         if (!target.isConscious()) {
             result += "\n" + target + " falls unconscious!";
             map.removeActor(target);
