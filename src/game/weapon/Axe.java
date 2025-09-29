@@ -9,12 +9,37 @@ import game.status.BleedingStatus;
 
 import java.util.Random;
 
+/**
+ * Axe — a melee weapon defined in Assignment 2 REQ3.
+ * <p>
+ * Characteristics:
+ * <ul>
+ *   <li><b>Base Damage:</b> 15</li>
+ *   <li><b>Hit Chance:</b> 75%</li>
+ *   <li><b>Bleed Effect:</b> 50% chance to inflict {@link BleedingStatus},
+ *       causing 10 damage per turn for 2 turns (stackable)</li>
+ *   <li>Can only target adjacent actors</li>
+ * </ul>
+ * <p>
+ * This weapon prioritises strong damage with a chance of applying a bleed effect.
+ *
+ *
+ * @version 1.0
+ * @since 1.0
+ */
 public class Axe extends GameWeaponItem {
 
     public Axe() {
         super("Axe", 'p', 15, "chops", 75);
     }
 
+    /**
+     * Provides melee attack actions against adjacent actors.
+     *
+     * @param owner the actor holding the axe
+     * @param map   the current map
+     * @return a list of allowable attack actions
+     */
     @Override
     public ActionList allowableActions(Actor owner, GameMap map) {
         ActionList actions = super.allowableActions(owner, map);
@@ -28,6 +53,14 @@ public class Axe extends GameWeaponItem {
         return actions;
     }
 
+    /**
+     * Executes an axe attack, with a chance to cause bleeding.
+     *
+     * @param attacker the actor performing the attack
+     * @param target   the actor being attacked
+     * @param map      the map context
+     * @return a description of the result of the attack
+     */
     @Override
     public String attack(Actor attacker, Actor target, GameMap map) {
         Random rand = new Random();
