@@ -4,9 +4,9 @@ import edu.monash.fit2099.engine.actors.Actor;
 import edu.monash.fit2099.engine.actors.attributes.BaseActorAttribute;
 import game.ability.Abilities;
 import game.attribute.Attribute;
-import game.behaviour.*;
 import game.injector.AbilityInjector;
 import game.injector.BehaviourInjector;
+import game.interfaces.Flammable;
 import game.weapon.Bite;
 
 /**
@@ -16,13 +16,13 @@ import game.weapon.Bite;
  * @version 1.0
  * @since 2025-09-10
  */
-public class Wolf extends Animal {
+public class Wolf extends Animal implements Flammable {
 
     /**
      * Creates a Wolf with default HP and attack and wander behaviours and hostile to the player with bite intrinsic weapon.
      */
     public Wolf() {
-        super("Wolf", 'e', 100,0.5);
+        super("Wolf", 'e', 100, 0.5);
         this.enableAbility(AbilityInjector.getCanAttack());
         this.enableAbility(AbilityInjector.getCanBeAttacked());
         this.enableAbility(AbilityInjector.getHostileToPlayer());
@@ -30,16 +30,16 @@ public class Wolf extends Animal {
         this.setIntrinsicWeapon(new Bite());
         this.addBehaviour(2, BehaviourInjector.getAttackBehaviour());
         this.addBehaviour(3, BehaviourInjector.getWanderBehaviour());
-        this.addNewStatistic(Attribute.WARMTH,new BaseActorAttribute(25));
+        this.addNewStatistic(Attribute.WARMTH, new BaseActorAttribute(25));
         this.addNewStatistic(Attribute.HYDRATION, new BaseActorAttribute(30));
         this.enableAbility(Abilities.CAN_SPAWN);
     }
 
     /**
      * Adds new behaviour to the animal based on the priority when be tamed.
-     * Wolf can guard,collect,follow and wander
+     * Wolf can guard, collect, follow and wander.
      *
-     * @param tamer the actor that tame the animal successfully
+     * @param tamer the actor that tames the animal successfully
      */
     @Override
     public void addNewBehaviour(Actor tamer) {
@@ -50,7 +50,18 @@ public class Wolf extends Animal {
     }
 
     @Override
-    public Animal copy(){
+    public Animal copy() {
         return new Wolf();
+    }
+
+    /**
+     * Applies burn damage to the Wolf.
+     *
+     * @param damage the amount of damage to be applied
+     */
+    @Override
+    public void burn(int damage) {
+        this.hurt(damage);
+        System.out.println(this + " takes " + damage + " burn damage!");
     }
 }

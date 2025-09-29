@@ -6,6 +6,7 @@ import game.ability.Abilities;
 import game.attribute.Attribute;
 import game.injector.AbilityInjector;
 import game.injector.BehaviourInjector;
+import game.interfaces.Flammable;
 import game.weapon.Claw;
 
 /**
@@ -15,7 +16,7 @@ import game.weapon.Claw;
  * @version 1.0
  * @since 2025-09-10
  */
-public class Bear extends Animal{
+public class Bear extends Animal implements Flammable {
 
     /**
      * Creates a Bear with default HP and attack and wander behaviours and hostile to the player with bite intrinsic weapon.
@@ -33,7 +34,6 @@ public class Bear extends Animal{
         this.addNewStatistic(Attribute.HYDRATION, new BaseActorAttribute(30));
         this.enableAbility(Abilities.CAN_SPAWN);
     }
-
 
     /**
      * Adds new behaviour to the animal based on the priority when be tamed.
@@ -54,4 +54,14 @@ public class Bear extends Animal{
         return new Bear();
     }
 
+    /**
+     * Applies burn damage to the Bear.
+     *
+     * @param damage the amount of damage to be applied
+     */
+    @Override
+    public void burn(int damage) {
+        this.hurt(damage);
+        System.out.println(this + " takes " + damage + " burn damage!");
+    }
 }

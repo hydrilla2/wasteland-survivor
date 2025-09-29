@@ -8,11 +8,15 @@ import game.interfaces.Spawnable;
 import game.interfaces.Teleportable;
 import game.item.TeleportCube;
 import game.plant.*;
+import game.weapon.Axe;
+import game.weapon.Torch;
+import game.weapon.Bow;
 
 import java.util.Arrays;
 import java.util.HashMap;
 import java.util.List;
 import java.util.Map;
+import java.util.Random;
 
 /**
  * Represents the game world, focus on the "Earth" environment where the
@@ -29,6 +33,49 @@ public class Earth extends World {
 
     public Earth(Display display) {
         super(display);
+    }
+
+    /**
+     * Spawns weapons on the map at random locations
+     *
+     * @param gameMap the map to spawn weapons on
+     */
+    private void spawnWeapons(GameMap gameMap) {
+        // Spawn some Axes (display char 'p')
+        for (int i = 0; i < 3; i++) {
+            Location randomLocation = getRandomGroundLocation(gameMap);
+            randomLocation.addItem(new game.weapon.Axe());
+        }
+
+        // Spawn some Torches (display char 'y')
+        for (int i = 0; i < 3; i++) {
+            Location randomLocation = getRandomGroundLocation(gameMap);
+            randomLocation.addItem(new game.weapon.Torch());
+        }
+
+        // Spawn some Bows (display char 'c')
+        for (int i = 0; i < 3; i++) {
+            Location randomLocation = getRandomGroundLocation(gameMap);
+            randomLocation.addItem(new game.weapon.Bow());
+        }
+    }
+
+    /**
+     * Gets a random passable ground location on the map
+     *
+     * @param gameMap the map to get a location from
+     * @return a random location with passable ground
+     */
+    private Location getRandomGroundLocation(GameMap gameMap) {
+        Random random = new Random();
+        Location location;
+        do {
+            int x = random.nextInt(gameMap.getXRange().max());
+            int y = random.nextInt(gameMap.getYRange().max());
+            location = gameMap.at(x, y);
+        } while (!location.getGround().canActorEnter(null) || !location.getItems().isEmpty());
+
+        return location;
     }
 
     /**
@@ -51,10 +98,10 @@ public class Earth extends World {
         groundCreator.registerGround('_', Tundra::new);
         groundCreator.registerGround('C', Cave::new);
         groundCreator.registerGround('w', Meadow::new);
-
-
         groundCreator.registerGround('#', TeleDoor::new);
         groundCreator.registerGround('O', TeleCircle::new);
+        groundCreator.registerGround('^', Fire::new);
+        groundCreator.registerGround('+', Dirt::new);
 
         List<String> map1 = Arrays.asList(
                 ".#....................T..........Y......",
@@ -76,26 +123,43 @@ public class Earth extends World {
         Player player = new Player("Explorer", 'ඞ', 100);
         this.addPlayer(player, gameMap1.at(1, 1));
 
+        // REQ3: Add enemies and weapons
+        System.out.println("DEBUG: Setting up REQ3 weapons and enemies...");
 
-//        Animal deer = new Deer();
-//        gameMap1.at(2, 2).addActor(deer);
-//        Animal wolf = new Wolf();
-//        gameMap1.at(8, 2).addActor(wolf);
-//        Animal bear= new Bear();
-//        gameMap1.at(10, 2).addActor(bear);
-//        Animal deer2 = new Deer();
-//        gameMap1.at(5, 3).addActor(deer2);
-//        Animal wolf2 = new Wolf();
-//        gameMap1.at(18, 2).addActor(wolf2);
-//        Animal bear2= new Bear();
-//        gameMap1.at(20, 5).addActor(bear2);
-//        Animal deer3 = new Deer();
-//        gameMap1.at(35, 9).addActor(deer3);
-//        Animal wolf3 = new Wolf();
-//        gameMap1.at(19, 8).addActor(wolf3);
-//        Animal bear3= new Bear();
-//        gameMap1.at(30, 2).addActor(bear3);
+        // Add enemies at correct positions
+        gameMap1.at(0, 1).addActor(new Bear());
+        System.out.println("DEBUG: Added Bear at (0,1)");
 
+        gameMap1.at(3, 1).addActor(new Wolf());
+        System.out.println("DEBUG: Added Wolf at (3,1)");
+
+        // Add weapons as items to locations
+        try {
+            Axe axe = new Axe();
+            gameMap1.at(4, 1).addItem(axe);
+            System.out.println("DEBUG: Added Axe at (4,1)");
+
+            Torch torch = new Torch();
+            gameMap1.at(5, 1).addItem(torch);
+            System.out.println("DEBUG: Added Torch at (5,1)");
+
+            Bow bow = new Bow();
+            gameMap1.at(6, 1).addItem(bow);
+            System.out.println("DEBUG: Added Bow at (6,1)");
+
+            // Check if items were actually added
+            System.out.println("DEBUG: Items at (4,1): " + gameMap1.at(4,1).getItems().size());
+            System.out.println("DEBUG: Items at (5,1): " + gameMap1.at(5,1).getItems().size());
+            System.out.println("DEBUG: Items at (6,1): " + gameMap1.at(6,1).getItems().size());
+
+        } catch (Exception e) {
+            System.out.println("ERROR adding weapons: " + e.getMessage());
+            e.printStackTrace();
+        }
+
+        System.out.println("DEBUG: REQ3 setup complete!");
+
+        // Plains map setup
         List<String> map2 = Arrays.asList(
                 ".................T.......",
                 "..C......................",
@@ -111,11 +175,12 @@ public class Earth extends World {
         this.addGameMap(gameMap2);
         mapNames.put(gameMap2, "Plains");
 
+        // REQ1: TELEPORTATION SETUP
         Location doorLocation1 = gameMap1.at(1,0);
         Teleportable teleDoor1 = doorLocation1.getGroundAs(Teleportable.class);
         teleDoor1.addLocation(gameMap1.at(10, 9));
         teleDoor1.addLocation(gameMap2.at(5, 5));
-        
+
         Location circleLocation1 = gameMap1.at(1,2);
         Teleportable teleCircle1 = circleLocation1.getGroundAs(Teleportable.class);
         teleCircle1.addLocation(gameMap1.at(7, 7));
@@ -126,10 +191,9 @@ public class Earth extends World {
         teleportCube.addLocation(gameMap2.at(10, 0));
         player.addItemToInventory(teleportCube);
 
-        //Initialize Animal for each spawnable place in Forest
+        // REQ2: ANIMAL SPAWNER INITIALIZATION
         Location locationOfTundraAtForest = gameMap1.at(2,9);
-        Spawnable tundra1 =
-                locationOfTundraAtForest.getGroundAs(Spawnable.class);
+        Spawnable tundra1 = locationOfTundraAtForest.getGroundAs(Spawnable.class);
         if (tundra1 != null){
             tundra1.addCreature(new Bear());
         }
@@ -143,16 +207,13 @@ public class Earth extends World {
         }
 
         Location locationOfMeadowAtForest = gameMap1.at(3,4);
-        Spawnable meadow1 =
-                locationOfMeadowAtForest.getGroundAs(Spawnable.class);
+        Spawnable meadow1 = locationOfMeadowAtForest.getGroundAs(Spawnable.class);
         if (meadow1 != null){
             meadow1.addCreature(new Deer());
         }
 
-        //Initialize Animal for each spawnable place in Plains
         Location locationOfTundraAtPlains = gameMap2.at(3,6);
-        Spawnable tundra2 =
-                locationOfTundraAtPlains.getGroundAs(Spawnable.class);
+        Spawnable tundra2 = locationOfTundraAtPlains.getGroundAs(Spawnable.class);
         if (tundra2 != null){
             tundra2.addCreature(new Wolf());
         }
@@ -165,8 +226,7 @@ public class Earth extends World {
         }
 
         Location locationOfMeadowAtPlains = gameMap2.at(18,2);
-        Spawnable meadow2 =
-                locationOfMeadowAtPlains.getGroundAs(Spawnable.class);
+        Spawnable meadow2 = locationOfMeadowAtPlains.getGroundAs(Spawnable.class);
         if (meadow2 != null){
             meadow2.addCreature(new Deer());
             meadow2.addCreature(new Bear());
