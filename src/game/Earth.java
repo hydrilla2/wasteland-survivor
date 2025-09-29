@@ -19,18 +19,36 @@ import java.util.Map;
 import java.util.Random;
 
 /**
- * Represents the game world, focus on the "Earth" environment where the
- * player, animals, and plants exist.
+ * Represents and builds the Earth-themed world where the player, animals, and plants interact.
+ * <p>
+ * Responsibilities include:
+ * <ul>
+ *   <li>Registering ground symbols to their concrete ground types</li>
+ *   <li>Constructing one or more maps from ASCII layouts</li>
+ *   <li>Placing the player, enemies, and items</li>
+ *   <li>Initializing teleportation endpoints and creature spawners</li>
+ * </ul>
+ * This class is a concrete World configured for the Earth environment.
  *
- * @author Adrian Kristanto
- * @modified Tan Ying Bin, Tan Le Han
+ * <h2>Usage</h2>
+ * Invoke {@code constructWorld()} once from the application entry point, then run the world loop.
+ *
+ * @author Adrian Kristanto, Tan Ying Bin, Tan Le Han
  * @version 1.0
  * @since 2025-09-10
  */
 public class Earth extends World {
 
+    /**
+     * Human-readable names for each map, useful for debugging and UI.
+     */
     private static final Map<GameMap, String> mapNames = new HashMap<>();
 
+    /**
+     * Creates an Earth world bound to the given display.
+     *
+     * @param display the display used for rendering output
+     */
     public Earth(Display display) {
         super(display);
     }
@@ -122,6 +140,12 @@ public class Earth extends World {
 
         Player player = new Player("Explorer", 'ඞ', 100);
         this.addPlayer(player, gameMap1.at(1, 1));
+
+        // Give player weapons to test REQ3 mechanics
+        player.addItemToInventory(new Axe());
+        player.addItemToInventory(new Torch());
+        player.addItemToInventory(new Bow());
+        System.out.println("DEBUG: Added all weapons to player inventory for testing");
 
         // REQ3: Add enemies and weapons
         System.out.println("DEBUG: Setting up REQ3 weapons and enemies...");
