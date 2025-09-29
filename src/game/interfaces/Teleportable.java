@@ -3,8 +3,6 @@ package game.interfaces;
 import edu.monash.fit2099.engine.actors.Actor;
 import edu.monash.fit2099.engine.positions.Location;
 
-import java.util.ArrayList;
-
 /**
  * An interface for teleportable that can be used to teleport by {@link Actor}.
  *

@@ -58,7 +58,7 @@ public class TeleportCube extends Item implements Teleportable {
                 actions.add(
                         ActionInjector.getTeleportAction(
                                 this, map.locationOf(owner),
-                                destination, MALFUNCTION_CHANCE));
+                                destination, this.getMalfunctionChance()));
             }
         }
         return actions;

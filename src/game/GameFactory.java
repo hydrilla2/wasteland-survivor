@@ -1,0 +1,143 @@
+package game;
+
+import edu.monash.fit2099.engine.positions.*;
+import game.ground.*;
+import game.animal.*;
+import game.item.Bedroll;
+import game.item.Bottle;
+import game.item.TeleportCube;
+import game.interfaces.Teleportable;
+
+/**
+ * Factory helper for creating and wiring common game objects used by the
+ * {@link game.Earth} world.
+ *
+ * <p>
+ * This class provides a small set of focused static helpers that centralise
+ * the creation of the player with starter items,
+ * the wiring of teleport locations,
+ * and placement of animals on a map.
+ * It is intentionally lightweight and acts as a facade
+ * over lower-level construction logic.
+ * </p>
+ *
+ * @author Tan Le Han
+ * @version 1.0
+ * @since 2025-09-26
+ */
+public final class GameFactory {
+
+    private GameFactory() {}
+
+//    public static DefaultGroundCreator createDefaultGroundCreator() {
+//        DefaultGroundCreator gc = new DefaultGroundCreator();
+//        // centralise registrations
+//        gc.registerGround('.', Snow::new);
+//        gc.registerGround('T', WildAppleTree::new);
+//        gc.registerGround('A', HazelnutTree::new);
+//        gc.registerGround('Y', YewBerryTree::new);
+//        gc.registerGround('#', TeleDoor::new);
+//        gc.registerGround('O', TeleCircle::new);
+//        return gc;
+//    }
+
+//    public static GameMap createMap(String name, DefaultGroundCreator gc, List<String> layout) throws Exception {
+//        return new GameMap(name, gc, layout);
+//    }
+
+    /**
+     * Create a {@link Player} instance with a default starter inventory.
+     *
+     * <p>
+     * The created player will be given:
+     * <ul>
+     *   <li>a {@link Bedroll}</li>
+     *   <li>a {@link Bottle}</li>
+     *   <li>a {@link TeleportCube} already preconfigured with the provided
+     *       forest and plains locations</li>
+     * </ul>
+     * </p>
+     *
+     * @param forest the forest {@link GameMap} whose coordinates will be used
+     *               to configure the player's teleport cube
+     * @param plains the plains {@link GameMap} whose coordinates will be used
+     *               to configure the player's teleport cube
+     * @return a fully initialised {@link Player} ready to be added to a map
+     */
+    public static Player createPlayerWithStarterItems(GameMap forest, GameMap plains) {
+        Player player = new Player("Explorer", 'ඞ', 100);
+        player.addItemToInventory(new Bedroll());
+        player.addItemToInventory(new Bottle());
+
+        TeleportCube teleportCube = new TeleportCube();
+        teleportCube.addLocation(forest.at(10, 0));
+        teleportCube.addLocation(plains.at(10, 0));
+        player.addItemToInventory(teleportCube);
+
+        return player;
+    }
+
+    /**
+     * Register teleport destinations for the teleport-capable ground tiles
+     * present on the provided maps.
+     *
+     * <p>
+     * The method locates teleport-capable ground instances at fixed
+     * coordinates (currently hard-coded) and registers additional destination
+     * locations for them. If the ground at the expected coordinate does not
+     * implement {@link Teleportable}, a {@link ClassCastException} will be
+     * thrown at runtime.
+     * </p>
+     *
+     * @param forest the forest {@link GameMap} containing source teleport tiles
+     * @param plains the plains {@link GameMap} containing potential destinations
+     * @throws NullPointerException if either {@code forest} or {@code plains} is null
+     */
+    public static void registerTeleportLocations(GameMap forest, GameMap plains) {
+        Location doorLocation1 = forest.at(1,0);
+        Teleportable teleDoor1 = doorLocation1.getGroundAs(Teleportable.class);
+        teleDoor1.addLocation(forest.at(10, 9));
+        teleDoor1.addLocation(plains.at(5, 5));
+
+        Location circleLocation1 = forest.at(1,2);
+        Teleportable teleCircle1 = circleLocation1.getGroundAs(Teleportable.class);
+        teleCircle1.addLocation(forest.at(7, 7));
+        teleCircle1.addLocation(plains.at(0,0));
+    }
+
+    /**
+     * Place a set of animals on the provided forest map at pre-defined
+     * coordinates.
+     *
+     * <p>
+     * This helper populates the {@code forest} map with several {@link Animal}
+     * instances such as {@link Deer}, {@link Wolf}, and {@link Bear}. This is
+     * primarily intended as a convenience for world construction and tests.
+     * </p>
+     *
+     * @param forest the {@link GameMap} to populate with animals
+     * @throws Exception if adding any of the actors fails (propagates exceptions
+     *                   thrown by {@link GameMap#addActor})
+     * @throws NullPointerException if {@code forest} is null
+     */
+    public static void placeAnimals(GameMap forest) throws Exception {
+        Animal deer = new Deer();
+        forest.at(2, 2).addActor(deer);
+        Animal wolf = new Wolf();
+        forest.at(8, 2).addActor(wolf);
+        Animal bear= new Bear();
+        forest.at(10, 2).addActor(bear);
+        Animal deer2 = new Deer();
+        forest.at(5, 3).addActor(deer2);
+        Animal wolf2 = new Wolf();
+        forest.at(18, 2).addActor(wolf2);
+        Animal bear2= new Bear();
+        forest.at(20, 5).addActor(bear2);
+        Animal deer3 = new Deer();
+        forest.at(35, 9).addActor(deer3);
+        Animal wolf3 = new Wolf();
+        forest.at(19, 8).addActor(wolf3);
+        Animal bear3= new Bear();
+        forest.at(30, 2).addActor(bear3);
+    }
+}

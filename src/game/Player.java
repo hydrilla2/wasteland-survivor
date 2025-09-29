@@ -13,7 +13,6 @@ import game.attribute.Attribute;
 import game.injector.AbilityInjector;
 import game.injector.ActionInjector;
 import game.interfaces.Flammable;
-import game.item.*;
 import game.weapon.BareFist;
 
 /**
@@ -64,10 +63,6 @@ public class Player extends Actor implements Flammable {
         this.enableAbility(AbilityInjector.getCanTame());
         this.addNewStatistic(Attribute.HYDRATION,new BaseActorAttribute(20));
         this.addNewStatistic(Attribute.WARMTH,new BaseActorAttribute(30));
-        this.addItemToInventory(new Bedroll());
-        this.addItemToInventory(new Bottle());
-
-
     }
 
     /**
