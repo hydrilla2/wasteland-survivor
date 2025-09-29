@@ -22,7 +22,7 @@ import edu.monash.fit2099.engine.weapons.Weapon;
  *
  * Subclasses (e.g., Axe, Torch, Bow) define specific effects on hit.
  *
- * @author (your name / team)
+ *
  * @version 1.0
  * @since 1.0
  */
