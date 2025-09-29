@@ -12,9 +12,23 @@ import game.interfaces.Flammable;
 import game.status.Burning;
 
 /**
- * Torch — 10 dmg, 50% hit.
- * On-hit: applies Burning (3 dmg/turn, 0 instant) if target is Flammable.
- * Also ignites all adjacent tiles around the attacker.
+ * Torch weapon that deals 10 damage with a 50% chance to hit.
+ * <p>
+ * According to Assignment 2 REQ3:
+ * <ul>
+ *   <li><b>Base Damage:</b> 10</li>
+ *   <li><b>Hit Chance:</b> 50%</li>
+ *   <li><b>Burn Effect:</b> On hit, target burns for 7 turns, 3 damage per turn (stackable)</li>
+ *   <li><b>Fire Spread:</b> Attacking with a torch spawns fire on surrounding tiles
+ *       of the attacker for 5 turns. Fire deals 5 damage per turn for 5 turns to
+ *       actors that move through it. Ground where fire spawns turns into Dirt.</li>
+ * </ul>
+ * <p>
+ * This weapon prioritises utility and area denial over raw damage.
+ *
+ * @author Tan Ying Bin
+ * @version 1.0
+ * @since 1.0
  */
 public class Torch extends GameWeaponItem {
     private static final int DAMAGE = 10;
