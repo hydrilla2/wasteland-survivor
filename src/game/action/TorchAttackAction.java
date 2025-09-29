@@ -1,105 +1,68 @@
-package game.weapon;
+package game.action;
 
+import edu.monash.fit2099.engine.actions.Action;
 import edu.monash.fit2099.engine.actors.Actor;
-import edu.monash.fit2099.engine.items.Item;
 import edu.monash.fit2099.engine.positions.Exit;
 import edu.monash.fit2099.engine.positions.GameMap;
 import edu.monash.fit2099.engine.positions.Location;
 import edu.monash.fit2099.engine.weapons.Weapon;
-
-import game.ground.Fire;
-import game.interfaces.Flammable;
-
-import java.util.Random;
-
-package game.weapon;
-
-import edu.monash.fit2099.engine.actions.ActionList;
-import edu.monash.fit2099.engine.actors.Actor;
-import edu.monash.fit2099.engine.items.Item;
-import edu.monash.fit2099.engine.positions.Exit;
-import edu.monash.fit2099.engine.positions.GameMap;
-import edu.monash.fit2099.engine.positions.Location;
-import java.util.Random;
 import game.ground.Fire;
 import game.interfaces.Flammable;
 import game.status.Burning;
+import game.weapon.GameWeaponItem;
 
-package game.weapon;
-
-import edu.monash.fit2099.engine.actions.ActionList;
-import edu.monash.fit2099.engine.actors.Actor;
-import edu.monash.fit2099.engine.positions.Exit;
-import edu.monash.fit2099.engine.positions.GameMap;
-import edu.monash.fit2099.engine.positions.Location;
 import java.util.Random;
-import game.action.TorchAttackAction;
-import game.ground.Fire;
-import game.interfaces.Flammable;
-import game.status.Burning;
 
-/**
- * Torch — 10 dmg, 50% hit.
- * On-hit: applies Burning (3 dmg/turn, 0 instant) if target is Flammable.
- * Also ignites all adjacent tiles around the attacker.
- */
-public class Torch extends GameWeaponItem {
-    private static final int DAMAGE = 10;
-    private static final int HIT_PERCENT = 50;
+public class TorchAttackAction extends Action {
 
-    private static final int ON_HIT_DPT = 3;
-    private static final int ON_HIT_DURATION = 3;
+    private final Actor target;
+    private final String direction;
+    private final Weapon weapon;
+    private final Random rand = new Random();
+    private static final int TARGET_BURN_DURATION = 7;
+    private static final int TARGET_BURN_DAMAGE = 3;
 
-    private final Random rng = new Random();
-
-    public Torch() {
-        super("Torch", 'y', DAMAGE, "burns", HIT_PERCENT);
+    public TorchAttackAction(Actor target, String direction, Weapon weapon) {
+        this.target = target;
+        this.direction = direction;
+        this.weapon = weapon;
     }
 
-    // helpers for custom attack flow
-    public int damage() { return DAMAGE; }
-    public String verb() { return "burns"; }
-    public int chanceToHit() { return HIT_PERCENT; }
-
-    public String attack(Actor attacker, Actor target, GameMap map) {
-        if (rng.nextInt(100) >= HIT_PERCENT) {
-            return attacker + " " + verb() + " at " + target + " but misses.";
+    @Override
+    public String execute(Actor actor, GameMap map) {
+        GameWeaponItem gameWeapon = (GameWeaponItem) weapon;
+        if (!(rand.nextInt(100) <= gameWeapon.chanceToHit())) {
+            return actor + " attacks " + target + " with " + weapon + " but misses";
         }
 
-        // base damage
-        target.hurt(DAMAGE);
+        int damage = gameWeapon.damage();
+        target.hurt(damage);
+        String result = actor + " attacks " + target + " with " + weapon + " for " + damage + " damage";
 
-        // add status only if target supports Flammable
-        if (target instanceof Flammable) {
-            target.addStatus(new Burning((Flammable) target, ON_HIT_DURATION, ON_HIT_DPT));
+        if (target instanceof Flammable flammable) {
+            target.addStatus(new Burning(flammable, TARGET_BURN_DURATION, TARGET_BURN_DAMAGE));
+            result += "\n" + target + " is burning! (3 damage per turn for 7 turns)";
         }
 
-        // ignite all adjacent tiles around the attacker
-        Location center = map.locationOf(attacker);
-        for (Exit e : center.getExits()) {
+        Location here = map.locationOf(actor);
+        for (Exit e : here.getExits()) {
             Location adj = e.getDestination();
             if (!(adj.getGround() instanceof Fire)) {
                 adj.setGround(new Fire());
             }
         }
+        result += "\nFire ignites around " + actor + "!";
 
-        String result = attacker + " " + verb() + " " + target + " for " + DAMAGE + " damage.";
         if (!target.isConscious()) {
-            result += "\n" + target.unconscious(map);
+            result += "\n" + target + " falls unconscious!";
+            map.removeActor(target);
         }
+
         return result;
     }
 
     @Override
-    public ActionList allowableActions(Actor owner, GameMap map) {
-        ActionList actions = new ActionList();
-        Location here = map.locationOf(owner);
-        for (Exit exit : here.getExits()) {
-            Actor target = exit.getDestination().getActor();
-            if (target != null && target != owner) {
-                actions.add(new TorchAttackAction(target, exit.getName(), this));
-            }
-        }
-        return actions;
+    public String menuDescription(Actor actor) {
+        return actor + " attacks " + target + " with Torch";
     }
 }
