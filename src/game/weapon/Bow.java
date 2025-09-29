@@ -8,6 +8,23 @@ import game.action.BowAttackAction;
 
 import java.util.List;
 
+/**
+ * Bow — a ranged weapon defined in Assignment 2 REQ3.
+ * <p>
+ * Characteristics:
+ * <ul>
+ *   <li><b>Base Damage:</b> 5</li>
+ *   <li><b>Hit Chance:</b> 25%</li>
+ *   <li><b>Range:</b> up to 3 tiles</li>
+ *   <li>Allows the wielder to attack actors within range using a custom ranged action.</li>
+ * </ul>
+ * <p>
+ * This weapon trades higher accuracy and damage for the ability to strike safely at a distance.
+ *
+ *
+ * @version 1.0
+ * @since 1.0
+ */
 public class Bow extends GameWeaponItem {
 
     private static final int RANGE = 3;
@@ -16,6 +33,13 @@ public class Bow extends GameWeaponItem {
         super("Bow", 'c', 5, "shoots", 25);
     }
 
+    /**
+     * Provides ranged attack actions for valid targets within the bow's effective range.
+     *
+     * @param owner the actor holding the bow
+     * @param map   the map used to compute nearby targets
+     * @return a list of actions for ranged attacks
+     */
     @Override
     public ActionList allowableActions(Actor owner, GameMap map) {
         ActionList actions = super.allowableActions(owner, map);
