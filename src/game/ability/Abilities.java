@@ -32,8 +32,10 @@ public enum Abilities {
     /**
      * The actor can consume items
      */
-    CONSUMER
+    CONSUMER,
 
+    POISON,
 
+    FROSTBITE
 
 }
