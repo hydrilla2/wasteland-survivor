@@ -1,4 +1,4 @@
-package game.behaviour;
+package game.interfaces;
 
 import game.ability.Abilities;
 
