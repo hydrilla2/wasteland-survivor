@@ -2,10 +2,16 @@ package game.weapon;
 
 import edu.monash.fit2099.engine.actions.ActionList;
 import edu.monash.fit2099.engine.actors.Actor;
+import edu.monash.fit2099.engine.items.Item;
 import edu.monash.fit2099.engine.positions.GameMap;
 import edu.monash.fit2099.engine.positions.Location;
+import game.ability.Abilities;
 import game.action.BowAttackAction;
+import game.action.CoatingAction;
+import game.coating.Coating;
+import game.interfaces.Coatable;
 
+import java.util.ArrayList;
 import java.util.List;
 
 /**
@@ -22,12 +28,17 @@ import java.util.List;
  * This weapon trades higher accuracy and damage for the ability to strike safely at a distance.
  *
  */
-public class Bow extends GameWeaponItem {
+public class Bow extends GameWeaponItem implements Coatable {
 
     private static final int RANGE = 3;
 
     public Bow() {
         super("Bow", 'c', 5, "shoots", 25);
+    }
+
+    @Override
+    public void addAbility(Abilities ability){
+        this.enableAbility(ability);
     }
 
     /**
@@ -47,6 +58,10 @@ public class Bow extends GameWeaponItem {
             if (target != null && target != owner) {
                 actions.add(new BowAttackAction(target, "at range", this, RANGE));
             }
+        }
+        List<Coating> coatingItems = owner.getItemInventoryAs(Coating.class);
+        for(Coating coatingItem: coatingItems){
+            actions.add(new CoatingAction(this,coatingItem,coatingItem.getItem()));
         }
         return actions;
     }
