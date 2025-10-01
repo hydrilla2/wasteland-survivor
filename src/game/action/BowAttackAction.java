@@ -3,7 +3,11 @@ package game.action;
 import edu.monash.fit2099.engine.actions.Action;
 import edu.monash.fit2099.engine.actors.Actor;
 import edu.monash.fit2099.engine.positions.GameMap;
+import edu.monash.fit2099.engine.positions.Location;
 import edu.monash.fit2099.engine.weapons.Weapon;
+import game.ability.Abilities;
+import game.interfaces.Poissonable;
+import game.status.Poissonate;
 import game.weapon.GameWeaponItem;
 import java.util.Random;
 
@@ -67,13 +71,18 @@ public class BowAttackAction extends Action {
     @Override
     public String execute(Actor actor, GameMap map) {
         GameWeaponItem bow = (GameWeaponItem) weapon;
-
         // Attack roll: check if the shot hits
         if (!(rand.nextInt(100) <= bow.chanceToHit())) {
             return actor + " shoots but misses " + target;
         }
 
-        // Apply base damage
+        if(bow.hasAbility(Abilities.POISON)){
+
+            Location locationOfTarget = map.locationOf(target);
+            Poissonable PoissonableTarget = locationOfTarget.getActorAs(Poissonable.class);
+            actor.addStatus(new Poissonate(PoissonableTarget,3,10));
+        }
+            // Apply base damage
         target.hurt(bow.damage());
         String result = actor + " shoots " + target + " with " + weapon + " for " + bow.damage() + " damage";
 
