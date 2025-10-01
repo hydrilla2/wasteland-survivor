@@ -8,6 +8,7 @@ import edu.monash.fit2099.engine.weapons.Weapon;
 import game.Frostbite;
 import game.ability.Abilities;
 import game.ability.ItemAbility;
+import game.interfaces.Frostable;
 import game.weapon.GameWeaponItem;
 import java.util.Random;
 
@@ -82,9 +83,10 @@ public class BowAttackAction extends Action {
         String result = actor + " shoots " + target + " with " + weapon + " for " + bow.damage() + " damage";
 
         if (bow.hasAbility(ItemAbility.FROSTBITE) && !target.hasAbility(Abilities.COLD_RESISTANT)){
-            target.addStatus(new Frostbite(3));
-            result += "\n" + target + " is frostbiting! (Warmth " +
-                    "level decreases by 1 per turn for 3 turns)";
+            Location locationOfTarget = map.locationOf(target);
+            Frostable FrostableTarget =
+                    locationOfTarget.getActorAs(Frostable.class);
+            target.addStatus(new Frostbite(FrostableTarget,3,1));
         }
 
         // Handle unconscious target
