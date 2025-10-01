@@ -43,9 +43,8 @@ public final class ActionInjector {
         return new AttackAction(target, direction);
     }
 
-    public static Action getCoatingAction(Item weapon, Coating coating,
-                                          Item coatingItem) {
-        return new CoatingAction(weapon, coating, coatingItem);
+    public static Action getCoatingAction(Item weapon, Coating coating) {
+        return new CoatingAction(weapon, coating);
     }
     /**
      * Creates a ConsumeAction for consuming a given Consumable.

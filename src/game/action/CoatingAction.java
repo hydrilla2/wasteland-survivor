@@ -10,12 +10,10 @@ import game.interfaces.Coating;
 public class CoatingAction extends Action {
     private final Item weapon;
     private final Coating coating;
-    private final Item coatingItem;
 
-    public CoatingAction(Item weapon, Coating coating, Item coatingItem){
+    public CoatingAction(Item weapon, Coating coating){
         this.weapon = weapon;
         this.coating = coating;
-        this.coatingItem = coatingItem;
     }
 
     public String execute(Actor actor, GameMap map){
@@ -25,12 +23,14 @@ public class CoatingAction extends Action {
 
         weapon.enableAbility(coating.getAbility());
 
-        actor.removeItemFromInventory(coatingItem);
+        if (actor.getItemInventory().contains((Item) coating)) {
+            actor.removeItemFromInventory((Item) coating);
+        }
 
-        return actor + " coats " + weapon + " with " + coatingItem;
+        return actor + " coats " + weapon + " with " + coating.getClass().getSimpleName();
     }
 
     public String menuDescription(Actor actor){
-        return actor + " coats " + weapon + " with " + coatingItem;
+        return actor + " coats " + weapon + " with " + coating.getClass().getSimpleName();
     }
 }
