@@ -77,8 +77,8 @@ public class BowAttackAction extends Action {
             return actor + " shoots but misses " + target;
         }
 
-        if (bow.hasAbility(ItemAbility.FROSTBITE)){
-            actor.addStatus(new Frostbite(3));
+        if (bow.hasAbility(ItemAbility.FROSTBITE) && !target.hasAbility(Abilities.COLD_RESISTANT)){
+            target.addStatus(new Frostbite(3));
         }
 
         // Apply base damage

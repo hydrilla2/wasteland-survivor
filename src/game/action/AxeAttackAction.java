@@ -6,6 +6,7 @@ import edu.monash.fit2099.engine.actors.attributes.BaseAttributes;
 import edu.monash.fit2099.engine.positions.GameMap;
 import edu.monash.fit2099.engine.weapons.Weapon;
 import game.Frostbite;
+import game.ability.Abilities;
 import game.ability.ItemAbility;
 import game.status.BleedingStatus;
 import game.weapon.GameWeaponItem;
@@ -55,8 +56,8 @@ public class AxeAttackAction extends Action {
             return actor + " attacks " + target + " with " + weapon + " but misses";
         }
 
-        if (gameWeapon.hasAbility(ItemAbility.FROSTBITE)){
-            actor.addStatus(new Frostbite(3));
+        if (gameWeapon.hasAbility(ItemAbility.FROSTBITE) && !target.hasAbility(Abilities.COLD_RESISTANT)){
+            target.addStatus(new Frostbite(3));
         }
 
         // Apply base damage
