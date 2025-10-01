@@ -1,12 +1,15 @@
 package game.animal;
 
 import edu.monash.fit2099.engine.actors.Actor;
+import edu.monash.fit2099.engine.actors.attributes.ActorAttributeOperation;
 import edu.monash.fit2099.engine.actors.attributes.BaseActorAttribute;
+import game.Frostbite;
 import game.ability.Abilities;
 import game.attribute.Attribute;
 import game.injector.AbilityInjector;
 import game.injector.BehaviourInjector;
 import game.interfaces.Flammable;
+import game.interfaces.Frostable;
 import game.weapon.Claw;
 
 /**
@@ -16,7 +19,7 @@ import game.weapon.Claw;
  * @version 1.0
  * @since 2025-09-10
  */
-public class Bear extends Animal implements Flammable {
+public class Bear extends Animal implements Flammable, Frostable {
 
     /**
      * Creates a Bear with default HP and attack and wander behaviours and hostile to the player with bite intrinsic weapon.
@@ -63,5 +66,11 @@ public class Bear extends Animal implements Flammable {
     public void burn(int damage) {
         this.hurt(damage);
         System.out.println(this + " takes " + damage + " burn damage!");
+    }
+
+    public void frostbitten(int damage) {
+        this.modifyAttribute(Attribute.WARMTH,
+                ActorAttributeOperation.DECREASE,damage);
+        System.out.println(this + " decreases " + damage + " warmth level!");
     }
 }
