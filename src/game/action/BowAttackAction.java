@@ -103,6 +103,6 @@ public class BowAttackAction extends Action {
      */
     @Override
     public String menuDescription(Actor actor) {
-        return "Shoot Bow at " + target + " (range " + range + ")";
+        return actor + " shoot " + target + " with " + weapon.toString() + " (range " + range + ")";
     }
 }

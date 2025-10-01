@@ -95,6 +95,6 @@ public class AxeAttackAction extends Action {
      */
     @Override
     public String menuDescription(Actor actor) {
-        return actor + " attacks " + target + " at " + direction + " with Axe";
+        return actor + " attacks " + target + " at " + direction + " with " + weapon.toString();
     }
 }

@@ -86,4 +86,11 @@ public class Bow extends GameWeaponItem implements Coatable {
     public void setCurrentCoating(Coating coating) {
         this.currentCoating = coating;
     }
+
+    public String toString() {
+        if (currentCoating != null) {
+            return super.toString() + " (coated with" + currentCoating.getAbility() + ")";
+        }
+        return super.toString();
+    }
 }
