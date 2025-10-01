@@ -7,6 +7,7 @@ import edu.monash.fit2099.engine.positions.GameMap;
 import edu.monash.fit2099.engine.positions.Location;
 import game.ability.Abilities;
 import game.action.CoatingAction;
+import game.injector.ActionInjector;
 import game.interfaces.Coatable;
 import game.interfaces.Coating;
 import game.status.BleedingStatus;
@@ -59,8 +60,12 @@ public class Axe extends GameWeaponItem implements Coatable{
 
         List<Coating> coatingItems = owner.getItemInventoryAs(Coating.class);
         for(Coating coatingItem: coatingItems){
-            actions.add(new CoatingAction(this, coatingItem,
-                    coatingItem.getItem()));
+            actions.add(ActionInjector.getCoatingAction(this, coatingItem));
+        }
+
+        Coating groundSrc = map.locationOf(owner).getGroundAs(Coating.class);
+        if (groundSrc != null) {
+            actions.add(ActionInjector.getCoatingAction(this, groundSrc));
         }
 
         return actions;
