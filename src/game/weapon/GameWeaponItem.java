@@ -25,7 +25,7 @@ import game.interfaces.Coatable;
  * Subclasses (e.g., Axe, Torch, Bow) define specific effects on hit.
  *
  */
-public abstract class GameWeaponItem extends Item implements Weapon, Coatable {
+public abstract class GameWeaponItem extends Item implements Weapon {
 
     private final int damage;
     private final String verb;
@@ -90,8 +90,6 @@ public abstract class GameWeaponItem extends Item implements Weapon, Coatable {
         target.hurt(this.damage);
         return String.format("%s %s %s for %d damage", attacker, this.verb, target, this.damage);
     }
-
-    public abstract void addAbility(Abilities ability);
 
     /** @return base damage of this weapon */
     public int damage() { return this.damage; }

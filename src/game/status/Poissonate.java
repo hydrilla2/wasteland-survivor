@@ -35,10 +35,9 @@ public class Poissonate implements Status {
         if (this.duration <= 0) {
             return;
         }
-        System.out.println(poissonable);
         if (poissonable != null) {
-            System.out.println("asdasd////////////////////////////////////");
             poissonable.poissonate(this.damage);
+            System.out.println(this);
             this.duration--;
         }
     }

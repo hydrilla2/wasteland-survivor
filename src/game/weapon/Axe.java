@@ -32,10 +32,6 @@ public class Axe extends GameWeaponItem {
         super("Axe", 'p', 15, "chops", 75);
     }
 
-    @Override
-    public void addAbility(Abilities ability){
-        this.enableAbility(ability);
-    }
 
     /**
      * Provides melee attack actions against adjacent actors.
