@@ -3,7 +3,7 @@ package game.state;
 import game.StatefulCreature;
 
 public abstract class State {
-    private final StatefulCreature stateOwner;
+    protected final StatefulCreature stateOwner;
 
     public State(StatefulCreature stateOwner){
         this.stateOwner = stateOwner;
