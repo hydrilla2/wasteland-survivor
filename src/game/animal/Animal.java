@@ -75,7 +75,7 @@ public abstract class Animal extends NonPlayerActor implements Tameable {
      */
     @Override
     public ActionList allowableActions(Actor otherActor, String direction, GameMap map) {
-        ActionList actions = new ActionList();
+        ActionList actions = super.allowableActions(otherActor, direction, map);
         if (!this.isTamed()){
             if (otherActor.hasAbility(AbilityInjector.getCanTame()) && otherActor.hasAbility(AbilityInjector.getCanBeEaten())){
                 for(Item item: otherActor.getItemInventory()){
