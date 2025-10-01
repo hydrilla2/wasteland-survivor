@@ -1,17 +1,12 @@
 package game.animal;
 
-import edu.monash.fit2099.engine.actions.Action;
 import edu.monash.fit2099.engine.actions.ActionList;
 import edu.monash.fit2099.engine.actors.Actor;
-import edu.monash.fit2099.engine.actors.Behaviour;
 import edu.monash.fit2099.engine.items.Item;
-import edu.monash.fit2099.engine.displays.Display;
 import edu.monash.fit2099.engine.positions.GameMap;
 import game.injector.AbilityInjector;
 import game.injector.ActionInjector;
 
-import java.util.Map;
-import java.util.TreeMap;
 
 /**
  * Abstract class for animals in the game.
@@ -24,12 +19,9 @@ import java.util.TreeMap;
  * @version 1.0
  * @since 2025-09-10
  */
-public abstract class Animal extends Actor implements Tameable {
+public abstract class Animal extends NonPlayerActor implements Tameable {
 
-    /**
-     * the behaviour based on the priority
-     */
-    private Map<Integer, Behaviour> behaviours = new TreeMap<>();
+
     /**
      * Check if tame or not
      */
@@ -57,39 +49,12 @@ public abstract class Animal extends Actor implements Tameable {
     }
 
     /**
-     * Adds a behaviour to the animal based on the priority.
-     *
-     * @param priority   the level of priority
-     * @param behaviour  the added behaviour
-     */
-    public void addBehaviour(int priority, Behaviour behaviour) {
-        this.behaviours.put(priority, behaviour);
-    }
-
-    /**
      * Adds new behaviour to the animal based on the priority when be tamed.
      *
      * @param tamer the actor that tame the animal successfully
      */
     public abstract void addNewBehaviour(Actor tamer);
 
-    /**
-     * Executes the highest-priority behaviour or does nothing if none apply.
-     *
-     * @return the action that will be done by the animal
-     */
-    @Override
-    public Action playTurn(ActionList actions, Action lastAction, GameMap map, Display display) {
-        if (lastAction.getNextAction() != null)
-            return lastAction.getNextAction();
-
-        for (Behaviour behaviour : behaviours.values()) {
-            Action action = behaviour.generateAction(this, map);
-            if (action != null)
-                return action;
-        }
-        return ActionInjector.getDoNothingAction();
-    }
 
     /**
      * Returns a list of actions that another actor （player） can perform on this actor.
@@ -149,7 +114,7 @@ public abstract class Animal extends Actor implements Tameable {
             this.owner = tamer;
 
             // reset behaviours
-            this.behaviours.clear();
+            this.getBehaviours().clear();
             this.disableAbility(AbilityInjector.getHostileToPlayer());
 
             // new "tamed" behaviours

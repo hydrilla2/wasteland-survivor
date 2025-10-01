@@ -1,8 +1,35 @@
 package game.animal;
 
+import edu.monash.fit2099.engine.actions.Action;
+import edu.monash.fit2099.engine.actions.ActionList;
 import edu.monash.fit2099.engine.actors.Actor;
+import edu.monash.fit2099.engine.actors.Behaviour;
+import edu.monash.fit2099.engine.displays.Display;
+import edu.monash.fit2099.engine.positions.GameMap;
+import game.injector.ActionInjector;
 
+import java.util.Map;
+import java.util.TreeMap;
+
+/**
+ * Abstract class for NonPlayerActors in the game.
+ * <p>
+ * NonPlayerActors are NPC of the game where they can
+ * use behaviours to generate the actions in each turn.
+ *
+ *
+ * @author Tan Le Han
+ * @version 1.0
+ * @since 2025-10-01
+ */
 public abstract class NonPlayerActor extends Actor {
+
+    /**
+     * the behaviour based on the priority
+     */
+    private Map<Integer, Behaviour> behaviours = new TreeMap<>();
+
+
 
     /**
      * The constructor of the NonPlayerActor class.
@@ -16,5 +43,41 @@ public abstract class NonPlayerActor extends Actor {
         super(name, displayChar, hitPoints);
     }
 
+    /**
+     * Gets the behaviours of the class
+     *
+     * @return the behaviours of the class
+     */
+    protected Map<Integer, Behaviour> getBehaviours() {
+        return behaviours;
+    }
+
+    /**
+     * Adds a behaviour to the animal based on the priority.
+     *
+     * @param priority   the level of priority
+     * @param behaviour  the added behaviour
+     */
+    public void addBehaviour(int priority, Behaviour behaviour) {
+        this.getBehaviours().put(priority, behaviour);
+    }
+
+    /**
+     * Executes the highest-priority behaviour or does nothing if none apply.
+     *
+     * @return the action that will be done by the animal
+     */
+    @Override
+    public Action playTurn(ActionList actions, Action lastAction, GameMap map, Display display) {
+        if (lastAction.getNextAction() != null)
+            return lastAction.getNextAction();
+
+        for (Behaviour behaviour : getBehaviours().values()) {
+            Action action = behaviour.generateAction(this, map);
+            if (action != null)
+                return action;
+        }
+        return ActionInjector.getDoNothingAction();
+    }
 
 }
