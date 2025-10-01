@@ -15,16 +15,8 @@ import game.interfaces.Coating;
  */
 public class Snow extends Ground implements Coating {
 
-    private static final int DURATION = 3;
-
     public Snow() {
         super('.', "Snow");
-    }
-
-    public void applyEffect(Actor attacker, Actor target){
-        if (!target.hasAbility(Abilities.COLD_RESISTANT)){
-            target.addStatus(new Frostbite(DURATION));
-        }
     }
 
     @Override
@@ -32,7 +24,4 @@ public class Snow extends Ground implements Coating {
         return ItemAbility.FROSTBITE;
     }
 
-    public Item getItem(){
-        return this;
-    }
 }
