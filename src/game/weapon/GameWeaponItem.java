@@ -6,6 +6,8 @@ import edu.monash.fit2099.engine.items.Item;
 import edu.monash.fit2099.engine.positions.GameMap;
 import edu.monash.fit2099.engine.positions.Location;
 import edu.monash.fit2099.engine.weapons.Weapon;
+import game.ability.Abilities;
+import game.interfaces.Coatable;
 
 /**
  * Base class for all custom weapon items in the game.
@@ -23,7 +25,7 @@ import edu.monash.fit2099.engine.weapons.Weapon;
  * Subclasses (e.g., Axe, Torch, Bow) define specific effects on hit.
  *
  */
-public abstract class GameWeaponItem extends Item implements Weapon {
+public abstract class GameWeaponItem extends Item implements Weapon, Coatable {
 
     private final int damage;
     private final String verb;
@@ -88,6 +90,8 @@ public abstract class GameWeaponItem extends Item implements Weapon {
         target.hurt(this.damage);
         return String.format("%s %s %s for %d damage", attacker, this.verb, target, this.damage);
     }
+
+    public abstract void addAbility(Abilities ability);
 
     /** @return base damage of this weapon */
     public int damage() { return this.damage; }

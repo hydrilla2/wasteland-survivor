@@ -62,8 +62,10 @@ public class Player extends Actor implements Flammable {
         this.enableAbility(AbilityInjector.getCanBeAttacked());
         this.enableAbility(AbilityInjector.getCanBeEaten());
         this.enableAbility(AbilityInjector.getCanTame());
-        this.addNewStatistic(Attribute.HYDRATION,new BaseActorAttribute(20));
-        this.addNewStatistic(Attribute.WARMTH,new BaseActorAttribute(30));
+        //hydration = 20
+        this.addNewStatistic(Attribute.HYDRATION,new BaseActorAttribute(50));
+        //warmth = 30
+        this.addNewStatistic(Attribute.WARMTH,new BaseActorAttribute(50));
         this.addItemToInventory(new Bedroll());
         this.addItemToInventory(new Bottle());
 

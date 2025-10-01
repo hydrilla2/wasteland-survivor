@@ -138,7 +138,8 @@ public class Earth extends World {
         this.addGameMap(gameMap1);
         mapNames.put(gameMap1, "Forest");
 
-        Player player = new Player("Explorer", 'ඞ', 100);
+        Player player = new Player("Explorer", 'ඞ', 10002
+        );
         this.addPlayer(player, gameMap1.at(1, 1));
 
         // Give player weapons to test REQ3 mechanics
