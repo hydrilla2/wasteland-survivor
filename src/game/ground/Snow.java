@@ -19,9 +19,12 @@ public class Snow extends Ground implements Coating {
         super('.', "Snow");
     }
 
+    public void coated(Actor actor) {
+        //Optional: flip to Dirt
+    }
+
     @Override
     public ItemAbility getAbility() {
         return ItemAbility.FROSTBITE;
     }
-
 }

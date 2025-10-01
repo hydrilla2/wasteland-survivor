@@ -24,9 +24,7 @@ public class CoatingAction extends Action {
         weapon.addAbility(coating.getAbility());
         weapon.setCurrentCoating(coating);
 
-        //if (actor.getItemInventory().contains((Item) coating)) {
-        //    actor.removeItemFromInventory((Item) coating);
-        //}
+        coating.coated(actor);
 
         return actor + " coats " + weapon + " with " + coating.getClass().getSimpleName();
     }

@@ -20,6 +20,10 @@ public class YewBerry extends Fruit {
         super("Yew Berry",'x',true,1);
     }
 
+    public void coated(Actor actor) {
+        actor.removeItemFromInventory(this);
+    }
+
     /**
      * Consumes the yew berry that kills the actor immediately.
      *
