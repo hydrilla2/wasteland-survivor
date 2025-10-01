@@ -1,6 +1,6 @@
 package game.ground;
 
-import game.status.Burning;
+import game.injector.StatusInjector;
 import game.interfaces.Flammable;
 import edu.monash.fit2099.engine.positions.Ground;
 import edu.monash.fit2099.engine.positions.Location;
@@ -53,7 +53,7 @@ public class Fire extends Ground {
         if (location.containsAnActor()) {
             Flammable flammable = location.getActorAs(Flammable.class);
             if(flammable != null){
-                location.getActor().addStatus(new Burning(flammable,DAMAGE_TURN,DAMAGE));
+                location.getActor().addStatus(StatusInjector.getBurningStatus(flammable,DAMAGE_TURN,DAMAGE));
             }
         }
         existTurn--;
