@@ -2,30 +2,31 @@ package game.action;
 
 import edu.monash.fit2099.engine.actions.Action;
 import edu.monash.fit2099.engine.actors.Actor;
-import edu.monash.fit2099.engine.items.Item;
 import edu.monash.fit2099.engine.positions.GameMap;
-import game.ability.ItemAbility;
+import game.interfaces.Coatable;
 import game.interfaces.Coating;
 
 public class CoatingAction extends Action {
-    private final Item weapon;
+    private final Coatable weapon;
     private final Coating coating;
 
-    public CoatingAction(Item weapon, Coating coating){
+    public CoatingAction(Coatable weapon, Coating coating){
         this.weapon = weapon;
         this.coating = coating;
     }
 
     public String execute(Actor actor, GameMap map){
-        // replace existing coating
-        weapon.disableAbility(ItemAbility.POISON);
-        weapon.disableAbility(ItemAbility.FROSTBITE);
 
-        weapon.enableAbility(coating.getAbility());
-
-        if (actor.getItemInventory().contains((Item) coating)) {
-            actor.removeItemFromInventory((Item) coating);
+        if (weapon.getCurrentCoating() != null) {
+            weapon.removeAbility(weapon.getCurrentCoating().getAbility());
         }
+
+        weapon.addAbility(coating.getAbility());
+        weapon.setCurrentCoating(coating);
+
+        //if (actor.getItemInventory().contains((Item) coating)) {
+        //    actor.removeItemFromInventory((Item) coating);
+        //}
 
         return actor + " coats " + weapon + " with " + coating.getClass().getSimpleName();
     }

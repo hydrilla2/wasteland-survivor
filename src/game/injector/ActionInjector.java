@@ -10,10 +10,7 @@ import edu.monash.fit2099.engine.items.PickUpAction;
 import edu.monash.fit2099.engine.positions.Location;
 import game.action.*;
 import game.animal.Tameable;
-import game.interfaces.Coating;
-import game.interfaces.Consumable;
-import game.interfaces.Sleepable;
-import game.interfaces.Teleportable;
+import game.interfaces.*;
 
 /**
  * Provides commonly used Actions via static factory methods.
@@ -43,7 +40,7 @@ public final class ActionInjector {
         return new AttackAction(target, direction);
     }
 
-    public static Action getCoatingAction(Item weapon, Coating coating) {
+    public static Action getCoatingAction(Coatable weapon, Coating coating) {
         return new CoatingAction(weapon, coating);
     }
     /**
