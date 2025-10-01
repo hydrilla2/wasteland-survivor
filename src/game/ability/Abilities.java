@@ -34,8 +34,4 @@ public enum Abilities {
      */
     CONSUMER,
 
-    POISON,
-
-    FROSTBITE
-
 }

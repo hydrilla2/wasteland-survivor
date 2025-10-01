@@ -5,8 +5,13 @@ import edu.monash.fit2099.engine.actors.Actor;
 import edu.monash.fit2099.engine.positions.Exit;
 import edu.monash.fit2099.engine.positions.GameMap;
 import edu.monash.fit2099.engine.positions.Location;
+import game.ability.Abilities;
+import game.action.CoatingAction;
+import game.interfaces.Coatable;
+import game.interfaces.Coating;
 import game.status.BleedingStatus;
 
+import java.util.List;
 import java.util.Random;
 
 /**
@@ -24,10 +29,14 @@ import java.util.Random;
  * This weapon prioritises strong damage with a chance of applying a bleed effect.
  *
  */
-public class Axe extends GameWeaponItem {
+public class Axe extends GameWeaponItem implements Coatable{
 
     public Axe() {
         super("Axe", 'p', 15, "chops", 75);
+    }
+
+    public void addAbility(Abilities ability){
+        this.enableAbility(ability);
     }
 
     /**
@@ -47,6 +56,13 @@ public class Axe extends GameWeaponItem {
                 actions.add(new game.action.AxeAttackAction(target, exit.getName(), this));
             }
         }
+
+        List<Coating> coatingItems = owner.getItemInventoryAs(Coating.class);
+        for(Coating coatingItem: coatingItems){
+            actions.add(new CoatingAction(this, coatingItem,
+                    coatingItem.getItem()));
+        }
+
         return actions;
     }
 

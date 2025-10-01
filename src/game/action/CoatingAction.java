@@ -4,8 +4,8 @@ import edu.monash.fit2099.engine.actions.Action;
 import edu.monash.fit2099.engine.actors.Actor;
 import edu.monash.fit2099.engine.items.Item;
 import edu.monash.fit2099.engine.positions.GameMap;
-import game.ability.Abilities;
-import game.coating.Coating;
+import game.ability.ItemAbility;
+import game.interfaces.Coating;
 
 public class CoatingAction extends Action {
     private final Item weapon;
@@ -20,8 +20,8 @@ public class CoatingAction extends Action {
 
     public String execute(Actor actor, GameMap map){
         // replace existing coating
-        weapon.disableAbility(Abilities.POISON);
-        weapon.disableAbility(Abilities.FROSTBITE);
+        weapon.disableAbility(ItemAbility.POISON);
+        weapon.disableAbility(ItemAbility.FROSTBITE);
 
         weapon.enableAbility(coating.getAbility());
 

@@ -3,7 +3,11 @@ package game.action;
 import edu.monash.fit2099.engine.actions.Action;
 import edu.monash.fit2099.engine.actors.Actor;
 import edu.monash.fit2099.engine.positions.GameMap;
+import edu.monash.fit2099.engine.positions.Location;
 import edu.monash.fit2099.engine.weapons.Weapon;
+import game.Frostbite;
+import game.ability.Abilities;
+import game.ability.ItemAbility;
 import game.weapon.GameWeaponItem;
 import java.util.Random;
 
@@ -71,6 +75,10 @@ public class BowAttackAction extends Action {
         // Attack roll: check if the shot hits
         if (!(rand.nextInt(100) <= bow.chanceToHit())) {
             return actor + " shoots but misses " + target;
+        }
+
+        if (bow.hasAbility(ItemAbility.FROSTBITE)){
+            actor.addStatus(new Frostbite(3));
         }
 
         // Apply base damage

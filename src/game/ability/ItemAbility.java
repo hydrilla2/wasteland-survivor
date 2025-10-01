@@ -12,5 +12,9 @@ public enum ItemAbility {
     /**
      * The item that can be eaten by the actor such as fruit
      */
-    CAN_BE_EATEN
+    CAN_BE_EATEN,
+
+    POISON,
+
+    FROSTBITE
 }

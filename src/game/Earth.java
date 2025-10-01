@@ -147,16 +147,6 @@ public class Earth extends World {
         player.addItemToInventory(new Bow());
         System.out.println("DEBUG: Added all weapons to player inventory for testing");
 
-        // REQ3: Add enemies and weapons
-        System.out.println("DEBUG: Setting up REQ3 weapons and enemies...");
-
-        // Add enemies at correct positions
-        gameMap1.at(0, 1).addActor(new Bear());
-        System.out.println("DEBUG: Added Bear at (0,1)");
-
-        gameMap1.at(3, 1).addActor(new Wolf());
-        System.out.println("DEBUG: Added Wolf at (3,1)");
-
         // Add weapons as items to locations
         try {
             Axe axe = new Axe();

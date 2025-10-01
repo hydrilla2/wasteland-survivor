@@ -10,6 +10,7 @@ import edu.monash.fit2099.engine.items.PickUpAction;
 import edu.monash.fit2099.engine.positions.Location;
 import game.action.*;
 import game.animal.Tameable;
+import game.interfaces.Coating;
 import game.interfaces.Consumable;
 import game.interfaces.Sleepable;
 import game.interfaces.Teleportable;
@@ -42,6 +43,10 @@ public final class ActionInjector {
         return new AttackAction(target, direction);
     }
 
+    public static Action getCoatingAction(Item weapon, Coating coating,
+                                          Item coatingItem) {
+        return new CoatingAction(weapon, coating, coatingItem);
+    }
     /**
      * Creates a ConsumeAction for consuming a given Consumable.
      *
