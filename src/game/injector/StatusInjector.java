@@ -1,8 +1,10 @@
 package game.injector;
 
 import edu.monash.fit2099.engine.capabilities.Status;
+import game.StatefulCreature;
 import game.interfaces.Flammable;
 import game.status.Burning;
+import game.status.StateStatus;
 
 /**
  * Utility class that provides factory methods to inject Status instances.
@@ -31,5 +33,16 @@ public final class StatusInjector {
      */
     public static Status getBurningStatus(Flammable flammable, int duration, int damage){
         return new Burning(flammable, duration, damage);
+    }
+
+    /**
+     * Returns a new StateStatus object.
+     *
+     * @param creature the object that can be handled by the StateStatus to control which turn to change state
+     *
+     * @return an instance of StateStatus
+     */
+    public static Status getStateStatus(StatefulCreature creature){
+        return new StateStatus(creature);
     }
 }
