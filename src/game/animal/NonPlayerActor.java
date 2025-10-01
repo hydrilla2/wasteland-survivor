@@ -69,8 +69,10 @@ public abstract class NonPlayerActor extends Actor {
      */
     @Override
     public Action playTurn(ActionList actions, Action lastAction, GameMap map, Display display) {
-        if (lastAction.getNextAction() != null)
-            return lastAction.getNextAction();
+        if (lastAction != null){
+            if (lastAction.getNextAction() != null)
+                return lastAction.getNextAction();
+        }
 
         for (Behaviour behaviour : getBehaviours().values()) {
             Action action = behaviour.generateAction(this, map);
