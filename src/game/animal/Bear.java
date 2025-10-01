@@ -7,6 +7,7 @@ import game.attribute.Attribute;
 import game.injector.AbilityInjector;
 import game.injector.BehaviourInjector;
 import game.interfaces.Flammable;
+import game.interfaces.Poissonable;
 import game.weapon.Claw;
 
 /**
@@ -16,7 +17,7 @@ import game.weapon.Claw;
  * @version 1.0
  * @since 2025-09-10
  */
-public class Bear extends Animal implements Flammable {
+public class Bear extends Animal implements Flammable, Poissonable {
 
     /**
      * Creates a Bear with default HP and attack and wander behaviours and hostile to the player with bite intrinsic weapon.
@@ -63,5 +64,11 @@ public class Bear extends Animal implements Flammable {
     public void burn(int damage) {
         this.hurt(damage);
         System.out.println(this + " takes " + damage + " burn damage!");
+    }
+
+    @Override
+    public void poissonate(int damage){
+        this.hurt(damage);
+        System.out.println(this + " takes " + damage + " poisson damage!");
     }
 }

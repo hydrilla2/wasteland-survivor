@@ -6,6 +6,7 @@ import game.ability.Abilities;
 import game.attribute.Attribute;
 import game.injector.AbilityInjector;
 import game.injector.BehaviourInjector;
+import game.interfaces.Poissonable;
 
 /**
  * A deer can be attacked and wanders around.
@@ -14,7 +15,7 @@ import game.injector.BehaviourInjector;
  * @version 1.0
  * @since 2025-09-10
  */
-public class Deer extends Animal {
+public class Deer extends Animal implements Poissonable {
 
     /**
      * Creates a Deer with default HP and wandering behaviour.
@@ -45,5 +46,11 @@ public class Deer extends Animal {
     @Override
     public Animal copy(){
         return new Deer();
+    }
+
+    @Override
+    public void poissonate(int damage){
+        this.hurt(damage);
+        System.out.println(this + " takes " + damage + " poisson damage!");
     }
 }

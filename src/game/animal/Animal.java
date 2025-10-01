@@ -14,6 +14,7 @@ import game.ability.Abilities;
 import game.attribute.Attribute;
 import game.injector.AbilityInjector;
 import game.injector.ActionInjector;
+import game.interfaces.Poissonable;
 
 import java.util.Map;
 import java.util.TreeMap;
@@ -157,6 +158,8 @@ public abstract class Animal extends Actor implements Tameable {
     }
 
     public abstract Animal copy();
+
+
 
     /**
      * Tame the animal based on the given actor.

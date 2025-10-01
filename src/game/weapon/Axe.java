@@ -5,6 +5,8 @@ import edu.monash.fit2099.engine.actors.Actor;
 import edu.monash.fit2099.engine.positions.Exit;
 import edu.monash.fit2099.engine.positions.GameMap;
 import edu.monash.fit2099.engine.positions.Location;
+import game.ability.Abilities;
+import game.interfaces.Coatable;
 import game.status.BleedingStatus;
 
 import java.util.Random;
@@ -28,6 +30,11 @@ public class Axe extends GameWeaponItem {
 
     public Axe() {
         super("Axe", 'p', 15, "chops", 75);
+    }
+
+    @Override
+    public void addAbility(Abilities ability){
+        this.enableAbility(ability);
     }
 
     /**
