@@ -59,7 +59,7 @@ public abstract class NonPlayerActor extends Actor {
      * @param behaviour  the added behaviour
      */
     public void addBehaviour(int priority, Behaviour behaviour) {
-        this.getBehaviours().put(priority, behaviour);
+        this.behaviours.put(priority, behaviour);
     }
 
     /**
