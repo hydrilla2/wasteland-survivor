@@ -77,13 +77,15 @@ public class BowAttackAction extends Action {
             return actor + " shoots but misses " + target;
         }
 
-        if (bow.hasAbility(ItemAbility.FROSTBITE) && !target.hasAbility(Abilities.COLD_RESISTANT)){
-            target.addStatus(new Frostbite(3));
-        }
-
         // Apply base damage
         target.hurt(bow.damage());
         String result = actor + " shoots " + target + " with " + weapon + " for " + bow.damage() + " damage";
+
+        if (bow.hasAbility(ItemAbility.FROSTBITE) && !target.hasAbility(Abilities.COLD_RESISTANT)){
+            target.addStatus(new Frostbite(3));
+            result += "\n" + target + " is frostbiting! (Warmth " +
+                    "level decreases by 1 per turn for 3 turns)";
+        }
 
         // Handle unconscious target
         if (!target.isConscious()) {

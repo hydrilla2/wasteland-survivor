@@ -35,7 +35,7 @@ public class Bow extends GameWeaponItem implements Coatable {
     private Coating currentCoating;
 
     public Bow() {
-        super("Bow", 'c', 5, "shoots", 100);
+        super("Bow", 'c', 5, "shoots", 25);
         this.currentCoating = null;
     }
 

@@ -56,10 +56,6 @@ public class AxeAttackAction extends Action {
             return actor + " attacks " + target + " with " + weapon + " but misses";
         }
 
-        if (gameWeapon.hasAbility(ItemAbility.FROSTBITE) && !target.hasAbility(Abilities.COLD_RESISTANT)){
-            target.addStatus(new Frostbite(3));
-        }
-
         // Apply base damage
         int damage = gameWeapon.damage();
         target.hurt(damage);
@@ -69,6 +65,12 @@ public class AxeAttackAction extends Action {
         if (target.isConscious() && rand.nextDouble() <= BLEED_CHANCE) {
             target.addStatus(new BleedingStatus());
             result += "\n" + target + " is bleeding! (10 damage per turn for 2 turns)";
+        }
+
+        if (gameWeapon.hasAbility(ItemAbility.FROSTBITE) && !target.hasAbility(Abilities.COLD_RESISTANT)){
+            target.addStatus(new Frostbite(3));
+            result += "\n" + target + " is frostbiting! (Warmth " +
+                    "level decreases by 1 per turn for 3 turns)";
         }
 
         // Handle unconscious target
