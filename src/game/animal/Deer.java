@@ -52,6 +52,7 @@ public class Deer extends Animal implements Frostable {
     public void frostbitten(int damage) {
         this.modifyAttribute(Attribute.WARMTH,
                 ActorAttributeOperation.DECREASE,damage);
-        System.out.println(this + " decreases " + damage + " warmth level!");
+        System.out.println(this + " is frostbiting, decreases warmth level " +
+                "by " + damage + "!");
     }
 }
