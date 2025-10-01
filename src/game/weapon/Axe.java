@@ -2,10 +2,12 @@ package game.weapon;
 
 import edu.monash.fit2099.engine.actions.ActionList;
 import edu.monash.fit2099.engine.actors.Actor;
+import edu.monash.fit2099.engine.items.Item;
 import edu.monash.fit2099.engine.positions.Exit;
 import edu.monash.fit2099.engine.positions.GameMap;
 import edu.monash.fit2099.engine.positions.Location;
 import game.ability.Abilities;
+import game.ability.ItemAbility;
 import game.action.CoatingAction;
 import game.injector.ActionInjector;
 import game.interfaces.Coatable;
@@ -32,11 +34,14 @@ import java.util.Random;
  */
 public class Axe extends GameWeaponItem implements Coatable{
 
+    private Coating currentCoating;
+
     public Axe() {
         super("Axe", 'p', 15, "chops", 75);
+        this.currentCoating = null;
     }
 
-    public void addAbility(Abilities ability){
+    public void addAbility(ItemAbility ability){
         this.enableAbility(ability);
     }
 
@@ -96,5 +101,18 @@ public class Axe extends GameWeaponItem implements Coatable{
         }
 
         return String.format("%s %s %s for %d damage with %s", attacker, verb(), target, damage, this);
+    }
+
+    public Coating getCurrentCoating() {
+        return currentCoating;
+    }
+
+    @Override
+    public void removeAbility(ItemAbility ability) {
+        this.disableAbility(ability);
+    }
+
+    public void setCurrentCoating(Coating coating) {
+        this.currentCoating = coating;
     }
 }

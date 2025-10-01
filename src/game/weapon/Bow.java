@@ -5,6 +5,7 @@ import edu.monash.fit2099.engine.actors.Actor;
 import edu.monash.fit2099.engine.positions.GameMap;
 import edu.monash.fit2099.engine.positions.Location;
 import game.ability.Abilities;
+import game.ability.ItemAbility;
 import game.action.BowAttackAction;
 import game.action.CoatingAction;
 import game.injector.ActionInjector;
@@ -31,11 +32,14 @@ public class Bow extends GameWeaponItem implements Coatable {
 
     private static final int RANGE = 3;
 
+    private Coating currentCoating;
+
     public Bow() {
-        super("Bow", 'c', 5, "shoots", 25);
+        super("Bow", 'c', 5, "shoots", 100);
+        this.currentCoating = null;
     }
 
-    public void addAbility(Abilities ability){
+    public void addAbility(ItemAbility ability){
         this.enableAbility(ability);
     }
 
@@ -68,5 +72,18 @@ public class Bow extends GameWeaponItem implements Coatable {
         }
 
         return actions;
+    }
+
+    public Coating getCurrentCoating() {
+        return currentCoating;
+    }
+
+    @Override
+    public void removeAbility(ItemAbility ability) {
+        this.disableAbility(ability);
+    }
+
+    public void setCurrentCoating(Coating coating) {
+        this.currentCoating = coating;
     }
 }
