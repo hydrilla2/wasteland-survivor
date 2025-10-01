@@ -118,7 +118,7 @@ public class Axe extends GameWeaponItem implements Coatable{
 
     public String toString() {
         if (currentCoating != null) {
-            return super.toString() + " (coated with " + currentCoating.getAbility() +
+            return super.toString() + " ( " +currentCoating.getAbility() + " effect"+
                     ")";
         }
         return super.toString();
