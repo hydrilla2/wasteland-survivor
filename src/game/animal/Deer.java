@@ -1,11 +1,13 @@
 package game.animal;
 
 import edu.monash.fit2099.engine.actors.Actor;
+import edu.monash.fit2099.engine.actors.attributes.ActorAttributeOperation;
 import edu.monash.fit2099.engine.actors.attributes.BaseActorAttribute;
 import game.ability.Abilities;
 import game.attribute.Attribute;
 import game.injector.AbilityInjector;
 import game.injector.BehaviourInjector;
+import game.interfaces.Frostable;
 import game.interfaces.Poissonable;
 
 /**
@@ -15,7 +17,7 @@ import game.interfaces.Poissonable;
  * @version 1.0
  * @since 2025-09-10
  */
-public class Deer extends Animal implements Poissonable {
+public class Deer extends Animal implements Frostable, Poissonable {
 
     /**
      * Creates a Deer with default HP and wandering behaviour.
@@ -46,6 +48,13 @@ public class Deer extends Animal implements Poissonable {
     @Override
     public Animal copy(){
         return new Deer();
+    }
+
+    public void frostbitten(int damage) {
+        this.modifyAttribute(Attribute.WARMTH,
+                ActorAttributeOperation.DECREASE,damage);
+        System.out.println(this + " is frostbitten, decreasing warmth level " +
+                "by " + damage + "!");
     }
 
     @Override

@@ -2,35 +2,34 @@ package game.action;
 
 import edu.monash.fit2099.engine.actions.Action;
 import edu.monash.fit2099.engine.actors.Actor;
-import edu.monash.fit2099.engine.items.Item;
 import edu.monash.fit2099.engine.positions.GameMap;
-import game.ability.Abilities;
-import game.coating.Coating;
+import game.interfaces.Coatable;
+import game.interfaces.Coating;
 
 public class CoatingAction extends Action {
-    private final Item weapon;
+    private final Coatable weapon;
     private final Coating coating;
 
-    private final Item coatingItem;
-
-    public CoatingAction(Item weapon, Coating coating, Item item){
+    public CoatingAction(Coatable weapon, Coating coating){
         this.weapon = weapon;
         this.coating = coating;
-        this.coatingItem = item;
     }
 
     public String execute(Actor actor, GameMap map){
-        // replace existing coating
-        weapon.enableAbility(coating.getAbility());
-        //weapon.addAbility(coating.getAbility());
 
-        actor.removeItemFromInventory(coatingItem);
+        if (weapon.getCurrentCoating() != null) {
+            weapon.removeAbility(weapon.getCurrentCoating().getAbility());
+        }
 
+        weapon.addAbility(coating.getAbility());
+        weapon.setCurrentCoating(coating);
 
-        return actor + " coats " + weapon + " with " + coatingItem + " and has poisson on it.";
+        coating.coated(actor);
+
+        return actor + " coats " + weapon + " with " + coating.getClass().getSimpleName();
     }
 
     public String menuDescription(Actor actor){
-        return actor + " coats " + weapon + " with " + coatingItem;
+        return actor + " coats " + weapon + " with " + coating.getClass().getSimpleName();
     }
 }

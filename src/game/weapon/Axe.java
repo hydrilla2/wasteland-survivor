@@ -2,13 +2,21 @@ package game.weapon;
 
 import edu.monash.fit2099.engine.actions.ActionList;
 import edu.monash.fit2099.engine.actors.Actor;
+import edu.monash.fit2099.engine.items.Item;
 import edu.monash.fit2099.engine.positions.Exit;
 import edu.monash.fit2099.engine.positions.GameMap;
 import edu.monash.fit2099.engine.positions.Location;
 import game.ability.Abilities;
 import game.interfaces.Coatable;
+import game.ability.Abilities;
+import game.ability.ItemAbility;
+import game.action.CoatingAction;
+import game.injector.ActionInjector;
+import game.interfaces.Coatable;
+import game.interfaces.Coating;
 import game.status.BleedingStatus;
 
+import java.util.List;
 import java.util.Random;
 
 /**
@@ -26,12 +34,18 @@ import java.util.Random;
  * This weapon prioritises strong damage with a chance of applying a bleed effect.
  *
  */
-public class Axe extends GameWeaponItem {
+public class Axe extends GameWeaponItem implements Coatable{
+
+    private Coating currentCoating;
 
     public Axe() {
         super("Axe", 'p', 15, "chops", 75);
+        this.currentCoating = null;
     }
 
+    public void addAbility(ItemAbility ability){
+        this.enableAbility(ability);
+    }
 
     /**
      * Provides melee attack actions against adjacent actors.
@@ -50,6 +64,17 @@ public class Axe extends GameWeaponItem {
                 actions.add(new game.action.AxeAttackAction(target, exit.getName(), this));
             }
         }
+
+        List<Coating> coatingItems = owner.getItemInventoryAs(Coating.class);
+        for(Coating coatingItem: coatingItems){
+            actions.add(ActionInjector.getCoatingAction(this, coatingItem));
+        }
+
+        Coating groundSrc = map.locationOf(owner).getGroundAs(Coating.class);
+        if (groundSrc != null) {
+            actions.add(ActionInjector.getCoatingAction(this, groundSrc));
+        }
+
         return actions;
     }
 
@@ -78,5 +103,26 @@ public class Axe extends GameWeaponItem {
         }
 
         return String.format("%s %s %s for %d damage with %s", attacker, verb(), target, damage, this);
+    }
+
+    public Coating getCurrentCoating() {
+        return currentCoating;
+    }
+
+    @Override
+    public void removeAbility(ItemAbility ability) {
+        this.disableAbility(ability);
+    }
+
+    public void setCurrentCoating(Coating coating) {
+        this.currentCoating = coating;
+    }
+
+    public String toString() {
+        if (currentCoating != null) {
+            return super.toString() + " ( " +currentCoating.getAbility() + " effect"+
+                    ")";
+        }
+        return super.toString();
     }
 }

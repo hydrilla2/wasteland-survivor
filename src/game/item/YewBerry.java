@@ -20,7 +20,7 @@ import static game.ability.Abilities.POISON;
  * @version 1.0
  * @since 2025-09-11
  */
-public class YewBerry extends Fruit implements Coating {
+public class YewBerry extends Fruit {
 
     /**
      * Constructor
@@ -30,11 +30,9 @@ public class YewBerry extends Fruit implements Coating {
         super("Yew Berry",'x',true,1);
     }
 
-    @Override
-    public ActionList allowableActions(Actor owner, GameMap map) {
-        return new ActionList(new ConsumeAction(this));
+    public void coated(Actor actor) {
+        actor.removeItemFromInventory(this);
     }
-
 
     /**
      * Consumes the yew berry that kills the actor immediately.
@@ -48,16 +46,6 @@ public class YewBerry extends Fruit implements Coating {
         if(actor.hasStatistic(BaseAttributes.HEALTH))
             actor.modifyAttribute(BaseAttributes.HEALTH, ActorAttributeOperation.UPDATE, 0);
         return actor + " eats " + this + " and fell unconscious";
-    }
-
-    @Override
-    public Abilities getAbility(){
-        return ability;
-    }
-
-    @Override
-    public Item getItem(){
-        return this;
     }
 
 }

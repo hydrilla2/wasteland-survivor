@@ -44,6 +44,7 @@ public class BleedingStatus implements Status {
             ((Actor) gameEntity).hurt(damagePerTick);
         }
         remainingTurns--;
+        System.out.println(this);
     }
 
     @Override

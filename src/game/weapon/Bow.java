@@ -6,10 +6,16 @@ import edu.monash.fit2099.engine.items.Item;
 import edu.monash.fit2099.engine.positions.GameMap;
 import edu.monash.fit2099.engine.positions.Location;
 import game.ability.Abilities;
+import game.ability.Abilities;
+import game.ability.ItemAbility;
 import game.action.BowAttackAction;
 import game.action.CoatingAction;
 import game.coating.Coating;
 import game.interfaces.Coatable;
+import game.action.CoatingAction;
+import game.injector.ActionInjector;
+import game.interfaces.Coatable;
+import game.interfaces.Coating;
 
 import java.util.ArrayList;
 import java.util.List;
@@ -32,12 +38,15 @@ public class Bow extends GameWeaponItem implements Coatable {
 
     private static final int RANGE = 3;
 
+    private Coating currentCoating;
+
     public Bow() {
         super("Bow", 'c', 5, "shoots", 25);
+        this.currentCoating = null;
     }
 
     @Override
-    public void addAbility(Abilities ability){
+    public void addAbility(ItemAbility ability){
         this.enableAbility(ability);
     }
 
@@ -61,8 +70,34 @@ public class Bow extends GameWeaponItem implements Coatable {
         }
         List<Coating> coatingItems = owner.getItemInventoryAs(Coating.class);
         for(Coating coatingItem: coatingItems){
-            actions.add(new CoatingAction(this,coatingItem,coatingItem.getItem()));
+            actions.add(ActionInjector.getCoatingAction(this, coatingItem));
         }
+
+        Coating groundSrc = map.locationOf(owner).getGroundAs(Coating.class);
+        if (groundSrc != null) {
+            actions.add(ActionInjector.getCoatingAction(this, groundSrc));
+        }
+
         return actions;
+    }
+
+    public Coating getCurrentCoating() {
+        return currentCoating;
+    }
+
+    @Override
+    public void removeAbility(ItemAbility ability) {
+        this.disableAbility(ability);
+    }
+
+    public void setCurrentCoating(Coating coating) {
+        this.currentCoating = coating;
+    }
+
+    public String toString() {
+        if (currentCoating != null) {
+            return super.toString() + " (" + currentCoating.getAbility() + " effect" +")";
+        }
+        return super.toString();
     }
 }

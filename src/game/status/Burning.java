@@ -55,6 +55,7 @@ public class Burning implements Status {
         if (flammable != null) {
             flammable.burn(this.damage);
             this.duration--;
+            System.out.println(this);
         }
     }
 

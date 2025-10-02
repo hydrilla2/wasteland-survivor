@@ -5,6 +5,10 @@ import edu.monash.fit2099.engine.actors.Actor;
 import edu.monash.fit2099.engine.positions.GameMap;
 import edu.monash.fit2099.engine.positions.Location;
 import edu.monash.fit2099.engine.weapons.Weapon;
+import game.status.Frostbite;
+import game.ability.Abilities;
+import game.ability.ItemAbility;
+import game.interfaces.Frostable;
 import game.ability.Abilities;
 import game.interfaces.Poissonable;
 import game.status.Poissonate;
@@ -71,6 +75,7 @@ public class BowAttackAction extends Action {
     @Override
     public String execute(Actor actor, GameMap map) {
         GameWeaponItem bow = (GameWeaponItem) weapon;
+
         // Attack roll: check if the shot hits
         if (!(rand.nextInt(100) <= bow.chanceToHit())) {
             return actor + " shoots but misses " + target;
@@ -86,6 +91,13 @@ public class BowAttackAction extends Action {
         target.hurt(bow.damage());
         String result = actor + " shoots " + target + " with " + weapon + " for " + bow.damage() + " damage";
 
+        if (bow.hasAbility(ItemAbility.FROSTBITE) && !target.hasAbility(Abilities.COLD_RESISTANT)){
+            Location locationOfTarget = map.locationOf(target);
+            Frostable FrostableTarget =
+                    locationOfTarget.getActorAs(Frostable.class);
+            target.addStatus(new Frostbite(FrostableTarget,3,1));
+        }
+
         // Handle unconscious target
         if (!target.isConscious()) {
             result += "\n" + target.unconscious(actor, map);
@@ -100,6 +112,6 @@ public class BowAttackAction extends Action {
      */
     @Override
     public String menuDescription(Actor actor) {
-        return "Shoot Bow at " + target + " (range " + range + ")";
+        return actor + " shoot " + target + " with " + weapon.toString() + " (range " + range + ")";
     }
 }
