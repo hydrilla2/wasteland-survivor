@@ -20,6 +20,10 @@ public enum Abilities {
     /**
      * The actor can tame animal
      */
-    CAN_TAME
+    CAN_TAME,
+    /**
+     * The actor can ignite surrounding
+     */
+    CAN_IGNITE_SURROUNDING
 
 }
