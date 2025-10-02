@@ -1,4 +1,4 @@
-package game;
+package game.statefulCreature;
 
 import game.animal.NonPlayerActor;
 import game.injector.StatusInjector;
@@ -22,7 +22,7 @@ public abstract class StatefulCreature extends NonPlayerActor {
      */
     public StatefulCreature(String name, char displayChar, int hitPoints,State state) {
         super(name, displayChar, hitPoints);
-        this.currentState = state;
+        this.setState(state);
         this.addStatus(StatusInjector.getStateStatus(this));
     }
 
@@ -41,7 +41,16 @@ public abstract class StatefulCreature extends NonPlayerActor {
      */
     public void switchState(State newState){
         this.currentState.removeEffect();
-        this.currentState = newState;
+        this.setState(newState);
+    }
+
+    /**
+     * Set to a new state and apply the effect
+     *
+     * @param state the new state to be set
+     */
+    private void setState(State state){
+        this.currentState = state;
         this.currentState.applyEffect();
     }
 

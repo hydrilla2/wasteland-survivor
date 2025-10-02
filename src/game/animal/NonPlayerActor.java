@@ -63,6 +63,16 @@ public abstract class NonPlayerActor extends Actor {
     }
 
     /**
+     * Removes a behaviour to the animal based on the priority.
+     *
+     * @param priority   the level of priority
+     * @param behaviour  the removed behaviour
+     */
+    public void removeBehaviour(int priority, Behaviour behaviour) {
+        this.behaviours.remove(priority,behaviour);
+    }
+
+    /**
      * Executes the highest-priority behaviour or does nothing if none apply.
      *
      * @return the action that will be done by the animal
