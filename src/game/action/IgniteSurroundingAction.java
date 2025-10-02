@@ -3,6 +3,10 @@ package game.action;
 import edu.monash.fit2099.engine.actions.Action;
 import edu.monash.fit2099.engine.actors.Actor;
 import edu.monash.fit2099.engine.positions.GameMap;
+import edu.monash.fit2099.engine.positions.Location;
+import game.ground.Fire;
+
+import java.util.List;
 
 /**
  * Allowing Actor to ignite the surroundings on Fire
@@ -22,7 +26,12 @@ public class IgniteSurroundingAction extends Action {
      */
     @Override
     public String execute(Actor actor, GameMap map) {
-        return "";
+        List<Location> nearby = map.locationOf(actor).getNearbyLocations(1);
+        for (Location nearbyLocation: nearby) {
+            //can print strings of fire being added if needed
+            nearbyLocation.setGround(new Fire());
+        }
+        return actor + " ignited their surroundings on fire.";
     }
 
     /**
