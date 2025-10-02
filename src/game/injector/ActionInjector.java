@@ -138,4 +138,6 @@ public final class ActionInjector {
     public static Action getTeleportAction(Teleportable teleportable, Location source, Location destination, double malfunctionChance) {
         return new TeleportAction(teleportable, source, destination, malfunctionChance);
     }
+
+    public static Action getIgniteSurroundingAction() {return new IgniteSurroundingAction();}
 }
