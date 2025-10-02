@@ -141,47 +141,8 @@ public class Earth extends World {
         Player player = new Player("Explorer", 'ඞ', 100);
         this.addPlayer(player, gameMap1.at(1, 1));
 
-        // Give player weapons to test REQ3 mechanics
-        player.addItemToInventory(new Axe());
-        player.addItemToInventory(new Torch());
-        player.addItemToInventory(new Bow());
-        System.out.println("DEBUG: Added all weapons to player inventory for testing");
-
-        // REQ3: Add enemies and weapons
-        System.out.println("DEBUG: Setting up REQ3 weapons and enemies...");
-
-        // Add enemies at correct positions
-        gameMap1.at(0, 1).addActor(new Bear());
-        System.out.println("DEBUG: Added Bear at (0,1)");
-
-        gameMap1.at(3, 1).addActor(new Wolf());
-        System.out.println("DEBUG: Added Wolf at (3,1)");
-
-        // Add weapons as items to locations
-        try {
-            Axe axe = new Axe();
-            gameMap1.at(4, 1).addItem(axe);
-            System.out.println("DEBUG: Added Axe at (4,1)");
-
-            Torch torch = new Torch();
-            gameMap1.at(5, 1).addItem(torch);
-            System.out.println("DEBUG: Added Torch at (5,1)");
-
-            Bow bow = new Bow();
-            gameMap1.at(6, 1).addItem(bow);
-            System.out.println("DEBUG: Added Bow at (6,1)");
-
-            // Check if items were actually added
-            System.out.println("DEBUG: Items at (4,1): " + gameMap1.at(4,1).getItems().size());
-            System.out.println("DEBUG: Items at (5,1): " + gameMap1.at(5,1).getItems().size());
-            System.out.println("DEBUG: Items at (6,1): " + gameMap1.at(6,1).getItems().size());
-
-        } catch (Exception e) {
-            System.out.println("ERROR adding weapons: " + e.getMessage());
-            e.printStackTrace();
-        }
-
-        System.out.println("DEBUG: REQ3 setup complete!");
+        // REQ3: Spawn weapons randomly on the map
+        spawnWeapons(gameMap1);
 
         // Plains map setup
         List<String> map2 = Arrays.asList(
@@ -198,6 +159,9 @@ public class Earth extends World {
         GameMap gameMap2 = new GameMap("Plains", groundCreator, map2);
         this.addGameMap(gameMap2);
         mapNames.put(gameMap2, "Plains");
+
+        // REQ3: Spawn weapons randomly on Plains map
+        spawnWeapons(gameMap2);
 
         // REQ1: TELEPORTATION SETUP
         Location doorLocation1 = gameMap1.at(1,0);

@@ -8,6 +8,10 @@ import edu.monash.fit2099.engine.positions.Location;
 /**
  * A status effect that causes the affected Actor to bleed, taking damage each turn.
  * Default: 10 damage per turn for 2 turns. Also supports a parameterized constructor.
+ *
+ * @author Tan Ying Bin
+ * @version 1.0
+ * @since 1.0
  */
 public class BleedingStatus implements Status {
 
@@ -35,22 +39,43 @@ public class BleedingStatus implements Status {
         this(10, 2);
     }
 
+    /**
+     * Applies damage to the affected actor for one tick and decrements remaining duration.
+     * No effect if the status has already expired.
+     *
+     * @param gameEntity the affected entity (typically an {@link Actor})
+     * @param location   the current location of the entity
+     */
     @Override
     public void tickStatus(GameEntity gameEntity, Location location) {
         if (remainingTurns <= 0) {
             return;
         }
-        if (gameEntity instanceof Actor) {
-            ((Actor) gameEntity).hurt(damagePerTick);
+        // Avoid instanceof: try to treat the entity as an Actor via capability
+        Actor actor = gameEntity.asCapability(Actor.class).orElse(null);
+        if (actor != null) {
+            actor.hurt(damagePerTick);
+            // Print the damage message like burning does
+            System.out.println(actor + " takes " + damagePerTick + " bleed damage!");
         }
         remainingTurns--;
     }
 
+    /**
+     * Indicates whether the bleeding effect is still active.
+     *
+     * @return true if remaining duration is greater than zero; false otherwise
+     */
     @Override
     public boolean isStatusActive() {
         return remainingTurns > 0;
     }
 
+    /**
+     * Returns a human-readable summary of the bleeding effect and remaining duration.
+     *
+     * @return a string representation useful for UI and debugging
+     */
     @Override
     public String toString() {
         return "Bleeding (" + remainingTurns + " turns remaining)";

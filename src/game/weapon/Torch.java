@@ -6,14 +6,16 @@ import edu.monash.fit2099.engine.positions.Exit;
 import edu.monash.fit2099.engine.positions.GameMap;
 import edu.monash.fit2099.engine.positions.Location;
 import java.util.Random;
-import game.action.TorchAttackAction;
+import game.injector.ActionInjector;
 import game.ground.Fire;
 import game.interfaces.Flammable;
+import game.interfaces.Igniter;
 import game.status.Burning;
 
 /**
  * Torch weapon that deals 10 damage with a 50% chance to hit.
  * <p>
+ * According to Assignment 2 REQ3:
  * <ul>
  *   <li><b>Base Damage:</b> 10</li>
  *   <li><b>Hit Chance:</b> 50%</li>
@@ -29,7 +31,7 @@ import game.status.Burning;
  * @version 1.0
  * @since 1.0
  */
-public class Torch extends GameWeaponItem {
+public class Torch extends GameWeaponItem implements Igniter {
     private static final int DAMAGE = 10;
     private static final int HIT_PERCENT = 50;
 
@@ -47,6 +49,20 @@ public class Torch extends GameWeaponItem {
     public String verb() { return "burns"; }
     public int chanceToHit() { return HIT_PERCENT; }
 
+    /**
+     * Ignite surrounding tiles around the provided location.
+     */
+    @Override
+    public void igniteSurrounding(Location location) {
+        for (Exit e : location.getExits()) {
+            Location adj = e.getDestination();
+            // Check if ground is already Fire using instanceof
+            if (!(adj.getGround() instanceof Fire)) {
+                adj.setGround(new Fire());
+            }
+        }
+    }
+
     public String attack(Actor attacker, Actor target, GameMap map) {
         if (rng.nextInt(100) >= HIT_PERCENT) {
             return attacker + " " + verb() + " at " + target + " but misses.";
@@ -55,19 +71,14 @@ public class Torch extends GameWeaponItem {
         // base damage
         target.hurt(DAMAGE);
 
-        // add status only if target supports Flammable
-        if (target instanceof Flammable) {
-            target.addStatus(new Burning((Flammable) target, ON_HIT_DURATION, ON_HIT_DPT));
+        // add status only if target supports Flammable (typed capability)
+        Flammable flammable = target.asCapability(Flammable.class).orElse(null);
+        if (flammable != null) {
+            target.addStatus(new Burning(flammable, ON_HIT_DURATION, ON_HIT_DPT));
         }
 
-        // ignite all adjacent tiles around the attacker
-        Location center = map.locationOf(attacker);
-        for (Exit e : center.getExits()) {
-            Location adj = e.getDestination();
-            if (!(adj.getGround() instanceof Fire)) {
-                adj.setGround(new Fire());
-            }
-        }
+        // ignite all adjacent tiles around the attacker using Igniter
+        igniteSurrounding(map.locationOf(attacker));
 
         String result = attacker + " " + verb() + " " + target + " for " + DAMAGE + " damage.";
         if (!target.isConscious()) {
@@ -81,9 +92,9 @@ public class Torch extends GameWeaponItem {
         ActionList actions = new ActionList();
         Location here = map.locationOf(owner);
         for (Exit exit : here.getExits()) {
-            Actor target = exit.getDestination().getActor();
+            Actor target = exit.getDestination().getActorAs(Actor.class);
             if (target != null && target != owner) {
-                actions.add(new TorchAttackAction(target, exit.getName(), this));
+                actions.add(ActionInjector.getAttackAction(target, exit.getName(), this));
             }
         }
         return actions;
