@@ -1,10 +1,7 @@
 package game.ground;
 
 import edu.monash.fit2099.engine.actors.Actor;
-import edu.monash.fit2099.engine.items.Item;
 import edu.monash.fit2099.engine.positions.Ground;
-import game.Frostbite;
-import game.ability.Abilities;
 import game.ability.ItemAbility;
 import game.interfaces.Coating;
 

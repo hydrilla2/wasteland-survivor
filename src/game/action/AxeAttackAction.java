@@ -2,15 +2,13 @@ package game.action;
 
 import edu.monash.fit2099.engine.actions.Action;
 import edu.monash.fit2099.engine.actors.Actor;
-import edu.monash.fit2099.engine.actors.attributes.BaseAttributes;
 import edu.monash.fit2099.engine.positions.GameMap;
 import edu.monash.fit2099.engine.positions.Location;
 import edu.monash.fit2099.engine.weapons.Weapon;
-import game.Frostbite;
+import game.status.Frostbite;
 import game.ability.Abilities;
 import game.ability.ItemAbility;
 import game.interfaces.Frostable;
-import game.interfaces.Poissonable;
 import game.status.BleedingStatus;
 import game.weapon.GameWeaponItem;
 

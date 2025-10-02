@@ -1,10 +1,8 @@
-package game;
+package game.status;
 
 import edu.monash.fit2099.engine.GameEntity;
-import edu.monash.fit2099.engine.actors.attributes.ActorAttributeOperation;
 import edu.monash.fit2099.engine.capabilities.Status;
 import edu.monash.fit2099.engine.positions.Location;
-import game.attribute.Attribute;
 import game.interfaces.Frostable;
 
 public class Frostbite implements Status {
