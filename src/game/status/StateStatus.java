@@ -3,7 +3,7 @@ package game.status;
 import edu.monash.fit2099.engine.GameEntity;
 import edu.monash.fit2099.engine.capabilities.Status;
 import edu.monash.fit2099.engine.positions.Location;
-import game.StatefulCreature;
+import game.statefulCreature.StatefulCreature;
 
 /**
  * A status that updates the state of a {@link StatefulCreature} each tick.

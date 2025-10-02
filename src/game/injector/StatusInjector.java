@@ -1,7 +1,7 @@
 package game.injector;
 
 import edu.monash.fit2099.engine.capabilities.Status;
-import game.StatefulCreature;
+import game.statefulCreature.StatefulCreature;
 import game.interfaces.Flammable;
 import game.status.Burning;
 import game.status.StateStatus;
