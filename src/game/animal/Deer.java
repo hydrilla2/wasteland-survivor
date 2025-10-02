@@ -29,7 +29,6 @@ public class Deer extends Animal implements Frostable, Poissonable {
         this.addBehaviour(2, BehaviourInjector.getWanderBehaviour());
         this.addNewStatistic(Attribute.WARMTH,new BaseActorAttribute(10));
         this.addNewStatistic(Attribute.HYDRATION, new BaseActorAttribute(30));
-        this.enableAbility(Abilities.CAN_SPAWN);
     }
 
     /**
@@ -45,11 +44,21 @@ public class Deer extends Animal implements Frostable, Poissonable {
         this.addBehaviour(3, BehaviourInjector.getWanderBehaviour());
     }
 
+    /**
+     * Creates a copy of this deer.
+     *
+     * @return a new {@link Deer} instance
+     */
     @Override
     public Animal copy(){
         return new Deer();
     }
 
+    /**
+     * Applies frostbite damage to the deer, reducing its warmth level.
+     *
+     * @param damage the amount of warmth reduction
+     */
     public void frostbitten(int damage) {
         this.modifyAttribute(Attribute.WARMTH,
                 ActorAttributeOperation.DECREASE,damage);
@@ -57,6 +66,11 @@ public class Deer extends Animal implements Frostable, Poissonable {
                 "by " + damage + "!");
     }
 
+    /**
+     * Applies poison damage to the deer.
+     *
+     * @param damage the amount of poison damage to apply
+     */
     @Override
     public void poissonate(int damage){
         this.hurt(damage);

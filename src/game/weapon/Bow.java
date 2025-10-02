@@ -2,22 +2,13 @@ package game.weapon;
 
 import edu.monash.fit2099.engine.actions.ActionList;
 import edu.monash.fit2099.engine.actors.Actor;
-import edu.monash.fit2099.engine.items.Item;
 import edu.monash.fit2099.engine.positions.GameMap;
 import edu.monash.fit2099.engine.positions.Location;
-import game.ability.Abilities;
-import game.ability.Abilities;
 import game.ability.ItemAbility;
 import game.action.BowAttackAction;
-import game.action.CoatingAction;
-import game.coating.Coating;
-import game.interfaces.Coatable;
-import game.action.CoatingAction;
-import game.injector.ActionInjector;
-import game.interfaces.Coatable;
 import game.interfaces.Coating;
-
-import java.util.ArrayList;
+import game.interfaces.Coatable;
+import game.injector.ActionInjector;
 import java.util.List;
 
 /**
@@ -81,19 +72,40 @@ public class Bow extends GameWeaponItem implements Coatable {
         return actions;
     }
 
+    /**
+     * Gets the current coating applied to this item.
+     *
+     * @return the current {@link Coating}
+     */
     public Coating getCurrentCoating() {
         return currentCoating;
     }
 
+    /**
+     * Removes the specified ability from this item.
+     *
+     * @param ability the {@link ItemAbility} to remove
+     */
     @Override
     public void removeAbility(ItemAbility ability) {
         this.disableAbility(ability);
     }
 
+    /**
+     * Sets the current coating of this item.
+     *
+     * @param coating the {@link Coating} to apply
+     */
     public void setCurrentCoating(Coating coating) {
         this.currentCoating = coating;
     }
 
+    /**
+     * Returns a string representation of this item.
+     * If a coating is applied, its effect is included in the string.
+     *
+     * @return a string describing this item, including its coating if present
+     */
     public String toString() {
         if (currentCoating != null) {
             return super.toString() + " (" + currentCoating.getAbility() + " effect" +")";

@@ -2,8 +2,8 @@ package game.spawner;
 
 import edu.monash.fit2099.engine.actors.attributes.ActorAttributeOperation;
 import edu.monash.fit2099.engine.actors.attributes.BaseAttributes;
-import game.ability.Abilities;
 import game.animal.Animal;
+import game.injector.AbilityInjector;
 
 /**
  * A spawner that generates animals specific to Tundra environments.
@@ -49,7 +49,7 @@ public class TundraSpawner extends CreatureSpawner{
     public Animal animalToBeSpawned(){
         if (RNG.nextInt(100) < probabilityToBeSpawn){
             Animal spawnedAnimal =  this.spawnCreature();
-            spawnedAnimal.enableAbility(Abilities.COLD_RESISTANT);
+            spawnedAnimal.enableAbility(AbilityInjector.getColdResistant());
             spawnedAnimal.modifyStatsMaximum(BaseAttributes.HEALTH, ActorAttributeOperation.UPDATE, spawnedAnimal.getMaximumAttribute(BaseAttributes.HEALTH)+INCREASE_MAX_HEALTH_POINT);
 
             return spawnedAnimal;

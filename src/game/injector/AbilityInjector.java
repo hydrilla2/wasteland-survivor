@@ -73,4 +73,40 @@ public final class AbilityInjector {
     public static Abilities getCanBeSpawn() {
         return Abilities.CAN_SPAWN;
     }
+
+    /**
+     * Provides the ability for an ANIMAL to consume .
+     *
+     * @return Abilities.CONSUMER
+     */
+    public static Abilities getConsumer() {
+        return Abilities.CONSUMER;
+    }
+
+    /**
+     * Provides the ability for an ANIMAL to have cold resistant .
+     *
+     * @return Abilities.COLD_RESISTANT
+     */
+    public static Abilities getColdResistant() {
+        return Abilities.COLD_RESISTANT;
+    }
+
+    /**
+     * Provides the ability for an fruit or item to have poison .
+     *
+     * @return ItemAbility.POISON
+     */
+    public static ItemAbility getPoison() {
+        return ItemAbility.POISON;
+    }
+
+    /**
+     * Provides the ability for a weapon to have frostbite effect .
+     *
+     * @return ItemAbility.FROSTBITE
+     */
+    public static ItemAbility getFrostbite() {
+        return ItemAbility.FROSTBITE;
+    }
 }

@@ -19,10 +19,11 @@ import game.weapon.Claw;
  * @version 1.0
  * @since 2025-09-10
  */
-public class Bear extends Animal implements Flammable, Frostable，Poissonable {
+public class Bear extends Animal implements Flammable, Frostable,Poissonable {
 
     /**
-     * Creates a Bear with default HP and attack and wander behaviours and hostile to the player with bite intrinsic weapon.
+     * Creates a Bear with default HP and attack and wander behaviours and hostile
+     * to the player with bite intrinsic weapon.
      */
     public Bear() {
         super("Bear", 'B', 200, 0.4);
@@ -35,7 +36,6 @@ public class Bear extends Animal implements Flammable, Frostable，Poissonable {
         this.addBehaviour(3, BehaviourInjector.getWanderBehaviour());
         this.addNewStatistic(Attribute.WARMTH, new BaseActorAttribute(50));
         this.addNewStatistic(Attribute.HYDRATION, new BaseActorAttribute(30));
-        this.enableAbility(Abilities.CAN_SPAWN);
     }
 
     /**
@@ -68,6 +68,11 @@ public class Bear extends Animal implements Flammable, Frostable，Poissonable {
         System.out.println(this + " takes " + damage + " burn damage!");
     }
 
+    /**
+     * Applies frostbite damage to the bear, reducing its warmth level.
+     *
+     * @param damage the amount of warmth reduction
+     */
     public void frostbitten(int damage) {
         this.modifyAttribute(Attribute.WARMTH,
                 ActorAttributeOperation.DECREASE,damage);
@@ -75,6 +80,11 @@ public class Bear extends Animal implements Flammable, Frostable，Poissonable {
                 "by " + damage + "!");
     }
 
+    /**
+     * Applies poison damage to the bear.
+     *
+     * @param damage the amount of poison damage to apply
+     */
     @Override
     public void poissonate(int damage){
         this.hurt(damage);

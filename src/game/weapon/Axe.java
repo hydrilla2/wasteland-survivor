@@ -105,19 +105,40 @@ public class Axe extends GameWeaponItem implements Coatable{
         return String.format("%s %s %s for %d damage with %s", attacker, verb(), target, damage, this);
     }
 
+    /**
+     * Gets the current coating applied to this item.
+     *
+     * @return the current {@link Coating}
+     */
     public Coating getCurrentCoating() {
         return currentCoating;
     }
 
+    /**
+     * Removes the specified ability from this item.
+     *
+     * @param ability the {@link ItemAbility} to remove
+     */
     @Override
     public void removeAbility(ItemAbility ability) {
         this.disableAbility(ability);
     }
 
+    /**
+     * Sets the current coating of this item.
+     *
+     * @param coating the {@link Coating} to apply
+     */
     public void setCurrentCoating(Coating coating) {
         this.currentCoating = coating;
     }
 
+    /**
+     * Returns a string representation of this item.
+     * If a coating is applied, its effect is included in the string.
+     *
+     * @return a string describing this item, including its coating if present
+     */
     public String toString() {
         if (currentCoating != null) {
             return super.toString() + " ( " +currentCoating.getAbility() + " effect"+

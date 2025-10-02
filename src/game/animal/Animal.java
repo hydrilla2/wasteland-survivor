@@ -95,7 +95,7 @@ public abstract class Animal extends Actor implements Tameable {
     @Override
     public Action playTurn(ActionList actions, Action lastAction, GameMap map, Display display) {
 
-        if (!this.hasAbility(Abilities.COLD_RESISTANT)){
+        if (!this.hasAbility(AbilityInjector.getColdResistant())){
             this.modifyAttribute(Attribute.WARMTH, ActorAttributeOperation.DECREASE,1);
         }
 

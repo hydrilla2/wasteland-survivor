@@ -5,6 +5,7 @@ import edu.monash.fit2099.engine.actors.Actor;
 import edu.monash.fit2099.engine.positions.GameMap;
 import edu.monash.fit2099.engine.positions.Location;
 import edu.monash.fit2099.engine.weapons.Weapon;
+import game.injector.AbilityInjector;
 import game.status.Frostbite;
 import game.ability.Abilities;
 import game.ability.ItemAbility;
@@ -69,7 +70,7 @@ public class AxeAttackAction extends Action {
             result += "\n" + target + " is bleeding! (10 damage per turn for 2 turns)";
         }
 
-        if (gameWeapon.hasAbility(ItemAbility.FROSTBITE) && !target.hasAbility(Abilities.COLD_RESISTANT)){
+        if (gameWeapon.hasAbility(AbilityInjector.getFrostbite()) && !target.hasAbility(AbilityInjector.getColdResistant())){
             Location locationOfTarget = map.locationOf(target);
             Frostable FrostableTarget =
                     locationOfTarget.getActorAs(Frostable.class);

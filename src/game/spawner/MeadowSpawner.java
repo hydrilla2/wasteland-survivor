@@ -2,6 +2,7 @@ package game.spawner;
 
 import game.ability.Abilities;
 import game.animal.Animal;
+import game.injector.AbilityInjector;
 import game.injector.BehaviourInjector;
 
 /**
@@ -36,7 +37,7 @@ public class MeadowSpawner extends CreatureSpawner{
     public Animal animalToBeSpawned(){
         if (counter > 0 && counter % turn == 0 && RNG.nextInt(100) < probabilityToBeSpawn){
             Animal spawnedAnimal =  this.spawnCreature();
-            spawnedAnimal.enableAbility(Abilities.CONSUMER);
+            spawnedAnimal.enableAbility(AbilityInjector.getConsumer());
             spawnedAnimal.addBehaviour(1, BehaviourInjector.getConsumeBehaviour());
             return spawnedAnimal;
 

@@ -5,11 +5,9 @@ import edu.monash.fit2099.engine.actors.Actor;
 import edu.monash.fit2099.engine.positions.GameMap;
 import edu.monash.fit2099.engine.positions.Location;
 import edu.monash.fit2099.engine.weapons.Weapon;
+import game.injector.AbilityInjector;
 import game.status.Frostbite;
-import game.ability.Abilities;
-import game.ability.ItemAbility;
 import game.interfaces.Frostable;
-import game.ability.Abilities;
 import game.interfaces.Poissonable;
 import game.status.Poissonate;
 import game.weapon.GameWeaponItem;
@@ -81,7 +79,7 @@ public class BowAttackAction extends Action {
             return actor + " shoots but misses " + target;
         }
 
-        if(bow.hasAbility(Abilities.POISON)){
+        if(bow.hasAbility(AbilityInjector.getPoison())){
 
             Location locationOfTarget = map.locationOf(target);
             Poissonable PoissonableTarget = locationOfTarget.getActorAs(Poissonable.class);
@@ -91,7 +89,7 @@ public class BowAttackAction extends Action {
         target.hurt(bow.damage());
         String result = actor + " shoots " + target + " with " + weapon + " for " + bow.damage() + " damage";
 
-        if (bow.hasAbility(ItemAbility.FROSTBITE) && !target.hasAbility(Abilities.COLD_RESISTANT)){
+        if (bow.hasAbility(AbilityInjector.getFrostbite()) && !target.hasAbility(AbilityInjector.getColdResistant())){
             Location locationOfTarget = map.locationOf(target);
             Frostable FrostableTarget =
                     locationOfTarget.getActorAs(Frostable.class);

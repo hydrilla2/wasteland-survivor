@@ -3,6 +3,7 @@ package game.spawner;
 import edu.monash.fit2099.engine.actors.Actor;
 import game.ability.Abilities;
 import game.animal.Animal;
+import game.injector.AbilityInjector;
 
 import java.util.ArrayList;
 
@@ -59,7 +60,7 @@ public abstract class CreatureSpawner {
      * @param animal    the animal type to add
      */
     public void addCreature(Animal animal){
-        if (animal.hasAbility(Abilities.CAN_SPAWN)){
+        if (animal.hasAbility(AbilityInjector.getCanBeSpawn())){
             spawnableAnimal.add(animal);
         }
     }

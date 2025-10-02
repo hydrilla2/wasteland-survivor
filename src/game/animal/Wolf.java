@@ -35,7 +35,6 @@ public class Wolf extends Animal implements Flammable,Frostable, Poissonable {
         this.addBehaviour(3, BehaviourInjector.getWanderBehaviour());
         this.addNewStatistic(Attribute.WARMTH, new BaseActorAttribute(25));
         this.addNewStatistic(Attribute.HYDRATION, new BaseActorAttribute(30));
-        this.enableAbility(Abilities.CAN_SPAWN);
     }
 
     /**
@@ -68,6 +67,11 @@ public class Wolf extends Animal implements Flammable,Frostable, Poissonable {
         System.out.println(this + " takes " + damage + " burn damage!");
     }
 
+    /**
+     * Applies frostbite damage to the wolf, reducing its warmth level.
+     *
+     * @param damage the amount of warmth reduction
+     */
     public void frostbitten(int damage) {
         this.modifyAttribute(Attribute.WARMTH,
                 ActorAttributeOperation.DECREASE,damage);
@@ -75,6 +79,11 @@ public class Wolf extends Animal implements Flammable,Frostable, Poissonable {
                 "by " + damage + "!");
     }
 
+    /**
+     * Applies poison damage to the wolf.
+     *
+     * @param damage the amount of poison damage to apply
+     */
     @Override
     public void poissonate(int damage){
         this.hurt(damage);
