@@ -64,4 +64,13 @@ public final class AbilityInjector {
     public static ItemAbility getCanBeEaten() {
         return ItemAbility.CAN_BE_EATEN;
     }
+
+    /**
+     * Provides the ability for an actor to ignite surroundings.
+     *
+     * @return Abilities.CAN_IGNITE_SURROUNDING
+     */
+    public static Abilities getCanIgniteSurrounding() {
+        return Abilities.CAN_IGNITE_SURROUNDING;
+    }
 }
