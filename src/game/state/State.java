@@ -1,6 +1,6 @@
 package game.state;
 
-import game.StatefulCreature;
+import game.statefulCreature.StatefulCreature;
 
 public abstract class State {
     protected final StatefulCreature stateOwner;
