@@ -12,4 +12,12 @@ public enum Status {
      * The status that hostile the player
      */
     HOSTILE_TO_PLAYER,
+    /**
+     * The status that can create a new type of ground
+     */
+    CREATE_GROUND,
+    /**
+     * The status that can absorb the health from others
+     */
+    ABSORB_HEALTH,
 }

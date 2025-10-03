@@ -6,40 +6,39 @@ import edu.monash.fit2099.engine.positions.Location;
 import game.statefulCreature.StatefulCreature;
 
 /**
- * A status that updates the state of a {@link StatefulCreature} each tick.
+ * A status that updates a {@link StatefulCreature}'s state each tick.
+ * This status remains active when the creature exists.
  */
 public class StateStatus implements Status {
-
     private final StatefulCreature creature;
 
     /**
-     * Creates a new StateStatus for the given creature.
+     * Creates a StateStatus for the given creature.
      *
      * @param creature the creature whose state will be updated
      */
-    public StateStatus(StatefulCreature creature){
+    public StateStatus(StatefulCreature creature) {
         this.creature = creature;
     }
 
     /**
-     * Called each tick to advance the creature's state.
+     * Called each tick to change the creature's state.
      *
-     * @param currEntity the entity currently affected (not used)
-     * @param location the location of the entity (not used)
+     * @param entity the entity currently affected
+     * @param location the location of the entity
      */
     @Override
-    public void tickStatus(GameEntity currEntity, Location location) {
-        creature.nextState();
+    public void tickStatus(GameEntity entity, Location location) {
+        creature.nextState(); // change to another state
     }
 
     /**
-     * Indicates whether this status is still active.
+     * Always returns true since this status remains active.
      *
-     * @return true if active, false otherwise
+     * @return true
      */
     @Override
-    public boolean isStatusActive(){
-        return true;
+    public boolean isStatusActive() {
+        return true; // stays as long as the creature is alive
     }
-
 }

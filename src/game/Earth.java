@@ -3,9 +3,14 @@ package game;
 import edu.monash.fit2099.engine.displays.Display;
 import edu.monash.fit2099.engine.positions.*;
 import game.GameFactory;
+import game.animal.Animal;
+import game.animal.Deer;
 import game.ground.*;
 import game.interfaces.Teleportable;
 import game.plant.*;
+import game.state.DestroyState;
+import game.statefulCreature.Phoenix;
+import game.statefulCreature.StatefulCreature;
 
 import java.util.Arrays;
 import java.util.List;
@@ -78,6 +83,9 @@ public class Earth extends World {
         Player player = GameFactory.createPlayerWithStarterItems(forest, plains);
         this.addPlayer(player, forest.at(1, 1));
 
+        StatefulCreature phoenix = new Phoenix();
+        phoenix.initState(new DestroyState(phoenix));
+        forest.at(3, 2).addActor(phoenix);
 //        GameFactory.placeAnimals(forest);
 
         GameFactory.registerTeleportLocations(forest, plains);
