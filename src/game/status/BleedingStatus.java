@@ -7,22 +7,29 @@ import edu.monash.fit2099.engine.positions.Location;
 
 /**
  * A status effect that causes the affected Actor to bleed, taking damage each turn.
- * Default: 10 damage per turn for 2 turns. Also supports a parameterized constructor.
+ * <p>
+ * Default Values:
+ * <ul>
+ *   <li>Damage per turn: 10</li>
+ *   <li>Duration: 2 turns</li>
+ * </ul>
+ * This effect stacks - multiple bleeding effects can be active simultaneously,
+ * each dealing their damage independently.
  *
  * @author Tan Ying Bin
  * @version 1.0
- * @since 1.0
+ * @since 2025-09-10
  */
 public class BleedingStatus implements Status {
 
-    /** Damage dealt each tick. */
+    /** Damage dealt each tick */
     private final int damagePerTick;
 
-    /** Remaining ticks for the effect. */
+    /** Remaining ticks for the effect */
     private int remainingTurns;
 
     /**
-     * Construct a Bleeding status with custom values.
+     * Construct a Bleeding status with custom damage and duration values.
      *
      * @param damagePerTick damage to apply each tick
      * @param duration number of ticks the effect lasts
@@ -40,7 +47,8 @@ public class BleedingStatus implements Status {
     }
 
     /**
-     * Applies damage to the affected actor for one tick and decrements remaining duration.
+     * Applies bleed damage to the affected actor for one tick and decrements remaining duration.
+     * Uses the entity's Actor capability to apply damage without instanceof checks.
      * No effect if the status has already expired.
      *
      * @param gameEntity the affected entity (typically an {@link Actor})
@@ -51,13 +59,14 @@ public class BleedingStatus implements Status {
         if (remainingTurns <= 0) {
             return;
         }
-        // Avoid instanceof: try to treat the entity as an Actor via capability
+
+        // Use capability instead of instanceof
         Actor actor = gameEntity.asCapability(Actor.class).orElse(null);
         if (actor != null) {
             actor.hurt(damagePerTick);
-            // Print the damage message like burning does
             System.out.println(actor + " takes " + damagePerTick + " bleed damage!");
         }
+
         remainingTurns--;
     }
 

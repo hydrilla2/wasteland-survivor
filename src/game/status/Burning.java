@@ -5,46 +5,49 @@ import edu.monash.fit2099.engine.capabilities.Status;
 import edu.monash.fit2099.engine.positions.Location;
 import game.interfaces.Flammable;
 
-
 /**
- *
- * A status effect that applies burning damage to a Flammable object in a certain time.
- *
- * Most of the exit-checking logic were adapted from edu.monash.fit2099.demo.mars.capabilities.Burning which the author is
- * Adrian Kristanto
+ * A status effect that applies burning damage to a Flammable object over time.
+ * <p>
+ * This status effect requires the target to implement the {@link Flammable} interface
+ * to handle burn damage appropriately.
+ * <p>
+ * Code adapted from edu.monash.fit2099.demo.mars.capabilities.Burning
+ * by Adrian Kristanto
  *
  * @author Tan Ying Bin
- * @since 19/09/2025
- *
+ * @version 1.0
+ * @since 2025-09-19
  */
 public class Burning implements Status {
 
-    /** duration of the burning effect. */
+    /** Duration of the burning effect in turns */
     private int duration;
 
-    /** The flammable object is affected by this status. */
+    /** The flammable object affected by this status */
     private final Flammable flammable;
 
-    /** The amount of damage applied each turn. */
-    private int damage;
+    /** The amount of damage applied each turn */
+    private final int damage;
 
     /**
-     * Constructor.
+     * Constructs a new Burning status effect.
      *
-     * @param flammable the flammable entity affected
+     * @param flammable the flammable entity affected by burning
      * @param duration  number of turns the burning lasts
      * @param damage    damage dealt per turn
      */
-    public Burning(Flammable flammable,int duration,int damage) {
+    public Burning(Flammable flammable, int duration, int damage) {
         this.flammable = flammable;
         this.duration = duration;
         this.damage = damage;
     }
 
     /**
-     * Applies burn damage each turn and decreases duration.
+     * Applies burn damage each turn and decreases remaining duration.
+     * Damage is only applied if the flammable object is not null and
+     * the effect is still active.
      *
-     * @param gameEntity the game entity holds this status
+     * @param gameEntity the game entity that holds this status
      * @param location   the location of the entity
      */
     @Override
@@ -52,6 +55,7 @@ public class Burning implements Status {
         if (this.duration <= 0) {
             return;
         }
+
         if (flammable != null) {
             flammable.burn(this.damage);
             this.duration--;
@@ -59,9 +63,9 @@ public class Burning implements Status {
     }
 
     /**
-     * Checks whether the burning effect has expired.
+     * Checks whether the burning effect is still active.
      *
-     * @return true if duration is larger than zero, false otherwise
+     * @return true if duration is greater than zero, false otherwise
      */
     @Override
     public boolean isStatusActive() {
@@ -69,12 +73,12 @@ public class Burning implements Status {
     }
 
     /**
+     * Returns a string representation of the burning status showing remaining duration.
      *
-     * @return a description of the status
+     * @return a description of the status including turns remaining
      */
     @Override
     public String toString() {
         return "Burning (" + this.duration + " turns remaining)";
     }
-
 }

@@ -54,7 +54,8 @@ public class Earth extends World {
     }
 
     /**
-     * Spawns weapons on the map at random locations
+     * Spawns weapons on the map at random locations.
+     * Creates 3 Axes, 3 Torches, and 3 Bows distributed across the map.
      *
      * @param gameMap the map to spawn weapons on
      */
@@ -79,10 +80,11 @@ public class Earth extends World {
     }
 
     /**
-     * Gets a random passable ground location on the map
+     * Gets a random passable ground location on the map.
+     * Ensures the location has no items and actors can enter.
      *
      * @param gameMap the map to get a location from
-     * @return a random location with passable ground
+     * @return a random location with passable ground and no items
      */
     private Location getRandomGroundLocation(GameMap gameMap) {
         Random random = new Random();

@@ -3,45 +3,53 @@ package game.weapon;
 import edu.monash.fit2099.engine.actions.ActionList;
 import edu.monash.fit2099.engine.actors.Actor;
 import edu.monash.fit2099.engine.positions.GameMap;
-import edu.monash.fit2099.engine.positions.Location;
 import game.action.AttackAction;
 
 import java.util.List;
+import edu.monash.fit2099.engine.positions.Location;
 
 /**
- * A ranged weapon that allows the wielder to attack actors within a fixed radius.
- * <p>
- * Characteristics:
- * <ul>
- *   <li>Targets actors up to a limited range away</li>
- *   <li>Resolves shots using the generic AttackAction with this weapon</li>
- *   <li>Trades safety (range) for lower base damage and hit chance</li>
- * </ul>
+ * Ranged weapon that can attack targets 2-3 tiles away.
+ * Deals 5 damage with 25% hit rate.
+ * Can attack both adjacent (melee) and distant (ranged) targets.
  *
  * @author Tan Ying Bin
- * @version 1.0
- * @since 1.0
+ * @version 3.0
+ * @since 2025-09-10
  */
 public class Bow extends GameWeaponItem {
 
+    /** Maximum attack range in tiles */
     private static final int RANGE = 3;
 
+    /**
+     * Constructs a Bow with predefined stats.
+     * 5 damage, 25% hit rate, "shoots" verb.
+     */
     public Bow() {
         super("Bow", 'c', 5, "shoots", 25);
     }
 
     /**
-     * Provides ranged attack actions for any valid targets within the bow's effective range.
-     * Avoids adding duplicate actions for adjacent targets already handled by melee logic.
+     * Provides ranged attack actions for targets within RANGE tiles.
+     * Includes both adjacent (from parent) and distant (2-3 tiles) targets.
+     * Bow is unique and must override this method for ranged functionality.
      *
-     * @param owner the actor currently holding the bow
-     * @param map   the map used to compute range and discover targets
-     * @return a list of actions enabling ranged attacks against targets in range
+     * @param owner actor holding bow
+     * @param map   game map
+     * @return list of all attack actions (melee + ranged)
      */
     @Override
     public ActionList allowableActions(Actor owner, GameMap map) {
+        // Get adjacent attacks from parent class
         ActionList actions = super.allowableActions(owner, map);
         Location here = map.locationOf(owner);
+
+        if (here == null) {
+            return actions;
+        }
+
+        // Get all locations within range
         List<Location> inRange = here.getNearbyLocations(RANGE);
 
         for (Location loc : inRange) {
@@ -49,16 +57,19 @@ public class Bow extends GameWeaponItem {
             if (target == null || target == owner) {
                 continue;
             }
+
             int dx = Math.abs(loc.x() - here.x());
             int dy = Math.abs(loc.y() - here.y());
 
-            // Skip adjacent tiles (including diagonals) to avoid duplicating melee AttackAction from the base class.
+            // Skip adjacent tiles (already handled by parent)
             if (dx <= 1 && dy <= 1) {
                 continue;
             }
 
+            // Add ranged attack action for 2-3 tiles away
             actions.add(new AttackAction(target, "at range", this));
         }
+
         return actions;
     }
 }
