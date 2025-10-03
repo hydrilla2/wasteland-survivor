@@ -67,7 +67,7 @@ public class Bow extends GameWeaponItem {
             }
 
             // Add ranged attack action for 2-3 tiles away
-            actions.add(new AttackAction(target, "at range", this));
+            actions.add(new AttackAction(target, loc.toString(), this));
         }
 
         return actions;

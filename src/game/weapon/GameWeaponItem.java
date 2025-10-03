@@ -85,12 +85,8 @@ public abstract class GameWeaponItem extends Item implements Weapon {
     public ActionList allowableActions(Actor otherActor, Location location) {
         ActionList actions = new ActionList();
 
-        // If weapon is on ground at this location, offer pickup
-        if (location.getItems().contains(this)) {
-            actions.add(new PickUpAction(this));
-        }
         // If actor has weapon, offer attack on target at location
-        else if (otherActor.getItemInventory().contains(this)) {
+        if (otherActor.getItemInventory().contains(this)) {
             Actor target = location.getActor();
             if (target != null && target != otherActor) {
                 actions.add(new AttackAction(target, "at " + location, this));
