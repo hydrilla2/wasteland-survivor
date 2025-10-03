@@ -1,10 +1,12 @@
 package game.injector;
 
+import edu.monash.fit2099.engine.actors.Actor;
 import edu.monash.fit2099.engine.capabilities.Status;
-import game.StatefulCreature;
-import game.interfaces.Flammable;
-import game.status.Burning;
+import game.state.State;
 import game.status.StateStatus;
+import game.statefulCreature.StatefulCreature;
+import game.interfaces.Flammable;
+import game.status.*;
 
 /**
  * Utility class that provides factory methods to inject Status instances.
@@ -36,11 +38,22 @@ public final class StatusInjector {
     }
 
     /**
-     * Returns a new StateStatus object.
+     * Creates a healing status for the given actor.
      *
-     * @param creature the object that can be handled by the StateStatus to control which turn to change state
+     * @param actor the actor to receive healing
+     * @param duration duration of the healing effect
+     * @param healingPoint amount of health to restore each tick
+     * @return a new Healing status
+     */
+    public static Status getHealingStatus(Actor actor,int duration,int healingPoint){
+        return new Healing(actor,duration,healingPoint);
+    }
+
+    /**
+     * Creates a state status for a StatefulCreature.
      *
-     * @return an instance of StateStatus
+     * @param creature the creature whose state will be managed
+     * @return a new StateStatus
      */
     public static Status getStateStatus(StatefulCreature creature){
         return new StateStatus(creature);
