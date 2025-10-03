@@ -18,12 +18,18 @@ public abstract class StatefulCreature extends NonPlayerActor {
      * @param name the creature's name
      * @param displayChar the character representing the creature
      * @param hitPoints the creature's hit points
-     * @param state the initial state of the creature
      */
-    public StatefulCreature(String name, char displayChar, int hitPoints,State state) {
+    public StatefulCreature(String name, char displayChar, int hitPoints) {
         super(name, displayChar, hitPoints);
-        this.setState(state);
-        this.addStatus(StatusInjector.getStateStatus(this));
+    }
+
+    /**
+     * Initialise the state.
+     *
+     * @param initial the initial state given for creature
+     */
+    public void initState(State initial) {
+        this.setState(initial);
     }
 
     /**
@@ -52,6 +58,16 @@ public abstract class StatefulCreature extends NonPlayerActor {
     private void setState(State state){
         this.currentState = state;
         this.currentState.applyEffect();
+    }
+
+    /**
+     * Description for the stateful creature
+     *
+     * @return the information of this stateful creature
+     */
+    @Override
+    public String toString() {
+        return super.toString() + " (" + this.currentState + ")";
     }
 
 }
