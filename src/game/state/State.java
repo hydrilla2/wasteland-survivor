@@ -2,6 +2,7 @@ package game.state;
 
 import game.statefulCreature.StatefulCreature;
 
+
 public abstract class State {
     protected final StatefulCreature stateOwner;
 
