@@ -2,15 +2,15 @@ package game.state;
 
 import game.statefulCreature.StatefulCreature;
 
-public class HuntingState extends State{
+public class IceState extends State{
 
     private static final double PROB_TO_GROW = 50;
 
     /**
-     * The constructor of the HuntingState class.
+     * The constructor of the IceState class.
      * @param stateOwner the Stateful Creature that possess this state
      */
-    public HuntingState(StatefulCreature stateOwner) {
+    public IceState(StatefulCreature stateOwner) {
         super(stateOwner);
     }
 
@@ -27,7 +27,7 @@ public class HuntingState extends State{
     }
 
     /**
-     * Remove the Effect of the HuntingState for the stateful creature,
+     * Remove the Effect of the IceState for the stateful creature,
      * used when this state has been switched to another state.
      */
     @Override
@@ -36,8 +36,8 @@ public class HuntingState extends State{
     }
 
     /**
-     * Apply the Effect of this HuntingState for the stateful creature
-     * used when the state has been switched to this(HuntingState).
+     * Apply the Effect of this IceState for the stateful creature
+     * used when the state has been switched to this(IceState).
      */
     @Override
     public void applyEffect() {

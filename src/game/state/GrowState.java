@@ -7,7 +7,7 @@ import game.statefulCreature.StatefulCreature;
 public class GrowState extends State{
     public static final int INCREASE_MAX_HEALTH_POINT = 5;
 
-    private static final double PROB_TO_HUNTING = 50;
+    private static final double PROB_TO_ICE = 50;
     private static final double PROB_TO_FIRE = 100;
 
 
@@ -27,8 +27,8 @@ public class GrowState extends State{
     public void nextState() {
         int roll = randomPercentage();
 
-        if (roll < PROB_TO_HUNTING) {
-            this.stateOwner.switchState(new HuntingState(this.stateOwner));
+        if (roll < PROB_TO_ICE) {
+            this.stateOwner.switchState(new IceState(this.stateOwner));
         } else if (roll < PROB_TO_FIRE) {
             this.stateOwner.switchState(new FireState(this.stateOwner));
         }
