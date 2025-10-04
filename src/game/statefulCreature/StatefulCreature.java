@@ -1,6 +1,11 @@
 package game.statefulCreature;
 
+import edu.monash.fit2099.engine.actions.ActionList;
+import edu.monash.fit2099.engine.actors.Actor;
+import edu.monash.fit2099.engine.positions.GameMap;
 import game.animal.NonPlayerActor;
+import game.injector.AbilityInjector;
+import game.injector.ActionInjector;
 import game.injector.StatusInjector;
 import game.state.State;
 
@@ -70,4 +75,23 @@ public abstract class StatefulCreature extends NonPlayerActor {
         return super.toString() + " (" + this.currentState + ")";
     }
 
+
+    /**
+     * Returns a list of actions that another actor （player） can perform on this actor.
+     * If the other actor can attack, an AttackAction will be added.
+     *
+     * @param otherActor the actor interacts with this actor
+     * @param direction  the direction of the other actor relative to this actor
+     * @param map        the game map where this interaction occurs
+     * @return an ActionList contains all possible actions
+     */
+    @Override
+    public ActionList allowableActions(Actor otherActor, String direction, GameMap map){
+        ActionList actions = super.allowableActions(otherActor, direction, map);
+
+        if(otherActor.hasAbility(AbilityInjector.getCanAttack())){
+            actions.add(ActionInjector.getAttackAction(this, direction));
+        }
+        return actions;
+    }
 }
