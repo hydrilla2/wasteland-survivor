@@ -13,8 +13,6 @@ import game.interfaces.Coatable;
 import game.interfaces.Coating;
 import game.interfaces.Frostable;
 import game.interfaces.Poissonable;
-
-
 import java.util.List;
 
 /** Bow: 5 dmg, 25% hit; melee via parent + ranged up to Manhattan distance 3. */
@@ -42,9 +40,16 @@ public class Bow extends GameWeaponItem implements Coatable {
         this.enableAbility(ability);
     }
 
+    /**
+     * Provides ranged attack actions for valid targets within the bow's effective range.
+     *
+     * @param owner the actor holding the bow
+     * @param map   the map used to compute nearby targets
+     * @return a list of actions for ranged attacks
+     */
     @Override
     public ActionList allowableActions(Actor owner, GameMap map) {
-        ActionList actions = super.allowableActions(owner, map); // melee (adjacent)
+        ActionList actions = super.allowableActions(owner, map);
         Location here = map.locationOf(owner);
         if (here == null) return actions;
 

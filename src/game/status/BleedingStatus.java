@@ -7,18 +7,29 @@ import edu.monash.fit2099.engine.positions.Location;
 
 /**
  * A status effect that causes the affected Actor to bleed, taking damage each turn.
- * Default: 10 damage per turn for 2 turns. Also supports a parameterized constructor.
+ * <p>
+ * Default Values:
+ * <ul>
+ *   <li>Damage per turn: 10</li>
+ *   <li>Duration: 2 turns</li>
+ * </ul>
+ * This effect stacks - multiple bleeding effects can be active simultaneously,
+ * each dealing their damage independently.
+ *
+ * @author Tan Ying Bin
+ * @version 1.0
+ * @since 2025-09-10
  */
 public class BleedingStatus implements Status {
 
-    /** Damage dealt each tick. */
+    /** Damage dealt each tick */
     private final int damagePerTick;
 
-    /** Remaining ticks for the effect. */
+    /** Remaining ticks for the effect */
     private int remainingTurns;
 
     /**
-     * Construct a Bleeding status with custom values.
+     * Construct a Bleeding status with custom damage and duration values.
      *
      * @param damagePerTick damage to apply each tick
      * @param duration number of ticks the effect lasts
@@ -35,23 +46,46 @@ public class BleedingStatus implements Status {
         this(10, 2);
     }
 
+    /**
+     * Applies bleed damage to the affected actor for one tick and decrements remaining duration.
+     * Uses the entity's Actor capability to apply damage without instanceof checks.
+     * No effect if the status has already expired.
+     *
+     * @param gameEntity the affected entity (typically an {@link Actor})
+     * @param location   the current location of the entity
+     */
     @Override
     public void tickStatus(GameEntity gameEntity, Location location) {
         if (remainingTurns <= 0) {
             return;
         }
-        if (gameEntity instanceof Actor) {
-            ((Actor) gameEntity).hurt(damagePerTick);
+
+        // Use capability instead of instanceof
+        Actor actor = gameEntity.asCapability(Actor.class).orElse(null);
+        if (actor != null) {
+            actor.hurt(damagePerTick);
+            System.out.println(actor + " takes " + damagePerTick + " bleed damage!");
         }
+
         remainingTurns--;
         System.out.println(this);
     }
 
+    /**
+     * Indicates whether the bleeding effect is still active.
+     *
+     * @return true if remaining duration is greater than zero; false otherwise
+     */
     @Override
     public boolean isStatusActive() {
         return remainingTurns > 0;
     }
 
+    /**
+     * Returns a human-readable summary of the bleeding effect and remaining duration.
+     *
+     * @return a string representation useful for UI and debugging
+     */
     @Override
     public String toString() {
         return "Bleeding (" + remainingTurns + " turns remaining)";

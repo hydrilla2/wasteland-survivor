@@ -2,26 +2,16 @@ package game.weapon;
 
 import edu.monash.fit2099.engine.actions.ActionList;
 import edu.monash.fit2099.engine.actors.Actor;
-import edu.monash.fit2099.engine.items.Item;
-import edu.monash.fit2099.engine.positions.Exit;
 import edu.monash.fit2099.engine.positions.GameMap;
 import edu.monash.fit2099.engine.positions.Location;
-import game.ability.Abilities;
-import game.action.AttackAction;
 import game.injector.AbilityInjector;
 import game.injector.StatusInjector;
 import game.interfaces.*;
-import game.ability.Abilities;
 import game.ability.ItemAbility;
-import game.action.CoatingAction;
 import game.injector.ActionInjector;
-import game.interfaces.Coatable;
 import game.status.BleedingStatus;
-import game.status.Frostbite;
-import game.status.Poissonate;
 
 import java.util.List;
-import java.util.Random;
 
 /**
  * Axe — a melee weapon defined in Assignment 2 REQ3.
