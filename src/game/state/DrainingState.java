@@ -61,13 +61,5 @@ public class DrainingState extends State{
         this.stateOwner.addBehaviour(1,drain);
     }
 
-    /**
-     * Showing information of this state
-     *
-     * @return a string that provides the information of this state
-     */
-    @Override
-    public String toString() {
-        return this.getClass().getSimpleName();
-    }
+
 }

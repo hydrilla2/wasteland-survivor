@@ -58,14 +58,4 @@ public class DestroyState extends State {
         this.stateOwner.enableAbility(status);
         this.stateOwner.addBehaviour(1,behaviour);
     }
-
-    /**
-     * Showing information of this state
-     *
-     * @return a string that provides the information of this state
-     */
-    @Override
-    public String toString() {
-        return this.getClass().getSimpleName();
-    }
 }
