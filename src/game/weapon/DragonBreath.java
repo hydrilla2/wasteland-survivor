@@ -3,14 +3,25 @@ package game.weapon;
 import edu.monash.fit2099.engine.actors.Actor;
 import edu.monash.fit2099.engine.positions.GameMap;
 import edu.monash.fit2099.engine.weapons.IntrinsicWeapon;
+import game.injector.AbilityInjector;
+import game.injector.StatusInjector;
+
 
 /**
  * Class representing an intrinsic weapon called a dragonbreath.
  * This intrinsic weapon deals 50 damage points with a 90% chance
  * to hit the target.
+ * It is expected for the wielder to cause effect on the target if
+ * it possesses the ability.
+ *
  * @author Tan Le Han
  */
 public class DragonBreath extends IntrinsicWeapon {
+
+    public static final int BURN_DURATION = 5;
+    public static final int BURN_DAMAGE = 3;
+    public static final int FROSTBITE_DURATION = 5;
+    public static final int FROSTBITE_DAMAGE = 1;
 
     /**
      * Creates a DragonBreath with 50 damage, 90% hit rate, and "dragon breathe" as verb and the name is "dragonbreath".
@@ -19,8 +30,23 @@ public class DragonBreath extends IntrinsicWeapon {
         super(50, "dragon breathes", 90, "dragonbreath");
     }
 
-    @Override
-    public String attack(Actor attacker, Actor target, GameMap map)
 
+    @Override
+    public String attack(Actor attacker, Actor target, GameMap map){
+        String result = super.attack(attacker, target, map);
+        if (result.contains("misses")) return result;
+
+        if (attacker.hasAbility(AbilityInjector.getCanBurnTarget())
+        && map) {
+            target.addStatus(StatusInjector.getBurningStatus(flammableTarget,));
+            result += ", it sets " + target + " on fire!";
+        }
+
+        if (attacker.hasAbility(AbilityInjector.getCanFrostbiteTarget())) {
+            result += ", it frostbites " + target;
+        }
+
+        return result;
+    }
 
 }
