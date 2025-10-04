@@ -1,34 +1,19 @@
 package game.state;
 
-import game.injector.AbilityInjector;
 import game.statefulCreature.StatefulCreature;
-import game.state.*;
-
-import java.util.List;
-import java.util.concurrent.ThreadLocalRandom;
 
 public class CorruptState extends State{
 
-    private final List<State> nextStates;
-    private final double PROB_TO_ICE;
-    private final double PROB_TO_FIRE;
-    private final double[] CUMULATIVE;
+    private static final double PROB_TO_ICE = 50;
+    private static final double PROB_TO_FIRE = 100;
 
 
     /**
-     * The constructor of the FireState class.
+     * The constructor of the CorruptState class.
      * @param stateOwner the Stateful Creature that possess this state
      */
     public CorruptState(StatefulCreature stateOwner) {
         super(stateOwner);
-
-        PROB_TO_ICE = 0.5;
-        PROB_TO_FIRE = 0.5;
-        this.nextStates = List.of(new IceState(),new FireState(), this);
-        this.CUMULATIVE = new double[] {
-                PROB_TO_ICE,                 // e.g. 0.5 -> threshold 0.5
-                PROB_TO_ICE + PROB_TO_FIRE, // e.g. 1.0 -> threshold 1.0
-        };
     }
 
     /**
@@ -36,19 +21,18 @@ public class CorruptState extends State{
      * @return the next state to be switched to(same state if remains)
      */
     @Override
-    public State nextState() {
-        double random = ThreadLocalRandom.current().nextDouble(); // [0.0, 1.0)
-        for (int index = 0; index < CUMULATIVE.length; index++) {
-            if (random < CUMULATIVE[index]) {
-                return nextStates.get(index);
-            }
+    public void nextState() {
+        int roll = randomPercentage();
+
+        if (roll < PROB_TO_ICE) {
+            this.stateOwner.switchState(new IceState(this.stateOwner));
+        } else if (roll < PROB_TO_FIRE) {
+            this.stateOwner.switchState(new CorruptState(this.stateOwner));
         }
-        // unreachable if cumulative last element == 1.0, but safe fallback:
-        return this;
     }
 
     /**
-     * Remove the Effect of the FireState for the stateful creature,
+     * Remove the Effect of the CorruptState for the stateful creature,
      * used when this state has been switched to another state.
      */
     @Override
@@ -57,8 +41,8 @@ public class CorruptState extends State{
     }
 
     /**
-     * Apply the Effect of this FireState for the stateful creature
-     * used when the state has been switched to this(FireState).
+     * Apply the Effect of this CorruptState for the stateful creature
+     * used when the state has been switched to this(CorruptState).
      */
     @Override
     public void applyEffect() {
