@@ -3,6 +3,10 @@ package game.state;
 import game.injector.AbilityInjector;
 import game.statefulCreature.StatefulCreature;
 
+/**
+ * FireState is a state that have its respective effect to the owner
+ * It can apply frostbite effect when attacking
+ */
 public class IceState extends State{
 
     private static final double PROB_TO_GROW = 50;

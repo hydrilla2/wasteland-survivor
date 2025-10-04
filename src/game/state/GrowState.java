@@ -4,6 +4,10 @@ import edu.monash.fit2099.engine.actors.attributes.ActorAttributeOperation;
 import edu.monash.fit2099.engine.actors.attributes.BaseAttributes;
 import game.statefulCreature.StatefulCreature;
 
+/**
+ * GrowState is a state that have its respective effect to the owner
+ * It increases the max health of the owner by 5 everytime they reach this state.
+ */
 public class GrowState extends State{
     public static final int INCREASE_MAX_HEALTH_POINT = 5;
 

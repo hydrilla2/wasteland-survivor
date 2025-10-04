@@ -6,6 +6,11 @@ import game.injector.StatusInjector;
 import game.state.FireState;
 import game.weapon.DragonBreath;
 
+/**
+ * Dragon class is a class that can changed state between
+ * Fire, Ice, Grow overtime by predetermined chances.
+ * Each state has their responding effect on the Dragon.
+ */
 public class Dragon extends StatefulCreature{
 
     /**
