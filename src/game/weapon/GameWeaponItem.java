@@ -15,7 +15,7 @@ import java.util.Random;
  * Provides standard attack functionality and action generation.
  * Child classes inherit these behaviors unless they override them.
  *
- * @author Tan Ying Bin
+ * @author FARIDA
  * @version 4.0
  * @since 2025-09-10
  */
@@ -30,6 +30,7 @@ public abstract class GameWeaponItem extends Item implements Weapon {
     /** Hit rate as a percentage (0-100) */
     protected final int hitRate;
 
+    /** Shared random number generator for hit calculations. */
     protected final Random rand = new java.util.Random();
 
     /**

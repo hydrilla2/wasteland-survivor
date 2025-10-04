@@ -30,23 +30,40 @@ import java.util.List;
  */
 public class Axe extends GameWeaponItem implements Coatable{
 
+    /** The coating currently applied to this axe, if any. */
     private Coating currentCoating;
 
+    /** Duration (in turns) for poison effect. */
     private final int POISON_DURATION = 3;
 
+    /** Damage dealt per turn by poison effect. */
     private final int POISON_DAMAGE = 10;
 
+    /** Duration (in turns) for frostbite effect. */
     private final int FROSTBITE_DURATION = 3;
 
+    /** Damage dealt per turn by frostbite effect. */
     private final int FROSTBITE_DAMAGE = 1;
 
+    /** Probability (in %) that the axe will inflict bleeding. */
     private int CHANCE_TO_BLEEDING = 50;
 
+    /**
+     * Constructs a new {@code Axe} instance with predefined attributes:
+     * 15 base damage, 75% hit chance, and a 50% chance to cause bleeding.
+     * <p>
+     * Initially, the axe has no coating applied.
+     */
     public Axe() {
         super("Axe", 'p', 15, "chops", 75);
         this.currentCoating = null;
     }
 
+    /**
+     * Adds an ability to this weapon (e.g., a coating effect such as poison or frostbite).
+     *
+     * @param ability the {@link ItemAbility} to enable on this weapon
+     */
     @Override
     public void addAbility(ItemAbility ability){
         this.enableAbility(ability);
@@ -95,7 +112,7 @@ public class Axe extends GameWeaponItem implements Coatable{
 
         // 50% chance to cause bleeding
         if (rand.nextInt(100) < CHANCE_TO_BLEEDING) {
-            target.addStatus(new BleedingStatus());
+            target.addStatus(StatusInjector.getBleedingStatus());
         }
 
         if(this.hasAbility(AbilityInjector.getPoison())){

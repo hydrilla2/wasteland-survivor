@@ -18,23 +18,40 @@ import java.util.List;
 /** Bow: 5 dmg, 25% hit; melee via parent + ranged up to Manhattan distance 3. */
 public class Bow extends GameWeaponItem implements Coatable {
 
+    /** The coating currently applied to this bow, if any. */
     private Coating currentCoating;
 
+    /** Duration (in turns) for poison effect. */
     private final int POISON_DURATION = 3;
 
+    /** Damage dealt per turn by poison effect. */
     private final int POISON_DAMAGE = 10;
 
+    /** Duration (in turns) for frostbite effect. */
     private final int FROSTBITE_DURATION = 3;
 
+    /** Damage dealt per turn by frostbite effect. */
     private final int FROSTBITE_DAMAGE = 1;
 
+    /** the attack range */
     private final int RANGE = 3;
 
+    /**
+     * Constructs a {@code Bow} with default properties:
+     * 5 base damage, 100% hit chance, and a maximum range of 3 tiles.
+     * <p>
+     * The bow has no coating applied upon creation.
+     */
     public Bow() {
-        super("Bow", 'c', 5, "shoots", 100);
+        super("Bow", 'c', 5, "shoots", 25);
         this.currentCoating = null;
     }
 
+    /**
+     * Enables a specified ability (such as coating effects) on this weapon.
+     *
+     * @param ability the {@link ItemAbility} to enable
+     */
     @Override
     public void addAbility(ItemAbility ability){
         this.enableAbility(ability);
@@ -81,6 +98,17 @@ public class Bow extends GameWeaponItem implements Coatable {
         return actions;
     }
 
+    /**
+     * Executes a bow attack and applies any relevant coating-based effects.
+     * <p>
+     * The attack always succeeds based on the bow's hit chance (100%),
+     * dealing 5 base damage and possibly inflicting additional effects
+     *
+     * * @param attacker the {@link Actor} performing the attack
+     * @param target   the {@link Actor} being attacked
+     * @param map      the {@link GameMap} context
+     * @return a description of the attack result
+     */
     @Override
     public String attack(Actor attacker, Actor target, GameMap map) {
         if (rand.nextInt(100) >= this.hitRate) {
@@ -111,6 +139,11 @@ public class Bow extends GameWeaponItem implements Coatable {
         return result;
     }
 
+    /**
+     * Returns the current coating applied to this weapon.
+     *
+     * @return the current {@link Coating}, or {@code null} if none is applied
+     */
     @Override
     public Coating getCurrentCoating() {
         return currentCoating;

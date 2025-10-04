@@ -4,6 +4,7 @@ import edu.monash.fit2099.engine.capabilities.Status;
 import game.interfaces.Flammable;
 import game.interfaces.Frostable;
 import game.interfaces.Poissonable;
+import game.status.BleedingStatus;
 import game.status.Burning;
 import game.status.Frostbite;
 import game.status.Poissonate;
@@ -37,10 +38,44 @@ public final class StatusInjector {
         return new Burning(flammable, duration, damage);
     }
 
+    /**
+     * Creates and returns a new {@link BleedingStatus}.
+     * <p>
+     * This effect causes gradual health loss over a short duration.
+     * Typically applied by weapons such as {@code Axe}.
+     *
+     * @return a new instance of {@link BleedingStatus}
+     */
+    public static Status getBleedingStatus(){
+        return new BleedingStatus();
+    }
+
+    /**
+     * Creates and returns a new {@link Frostbite} status.
+     * <p>
+     * This effect deals minor damage each turn and may interact with
+     * resistance abilities such as {@code COLD_RESISTANT}.
+     *
+     * @param frostable the target that can be affected by frostbite
+     * @param duration  the number of turns the effect lasts
+     * @param damage    the damage dealt per turn
+     * @return a new instance of {@link Frostbite}
+     */
     public static Status getFrostbiteStatus(Frostable frostable, int duration, int damage){
         return new Frostbite(frostable, duration, damage);
     }
 
+    /**
+     * Creates and returns a new {@link Poissonate} (poison) status.
+     * <p>
+     * This effect inflicts periodic damage over time to a {@link Poissonable} target.
+     * Commonly applied via {@code Yewberry}-based coatings or poisoned weapons.
+     *
+     * @param poissonable the target that can be poisoned
+     * @param duration    the number of turns the poison remains active
+     * @param damage      the damage dealt per turn
+     * @return a new instance of {@link Poissonate}
+     */
     public static Status getPoissonateStatus(Poissonable poissonable, int duration, int damage){
         return new Poissonate(poissonable, duration, damage);
     }

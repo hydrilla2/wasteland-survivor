@@ -5,6 +5,7 @@ import edu.monash.fit2099.engine.positions.Exit;
 import edu.monash.fit2099.engine.positions.GameMap;
 import edu.monash.fit2099.engine.positions.Location;
 import game.ground.Fire;
+import game.injector.StatusInjector;
 import game.interfaces.Flammable;
 import game.interfaces.Igniter;
 import game.status.Burning;
@@ -30,13 +31,21 @@ public class Torch extends GameWeaponItem implements Igniter {
 
     @Override
     public String attack(Actor attacker, Actor target, GameMap map) {
-        String result = super.attack(attacker, target, map);
-        if (result.contains("misses")) return result;
+        if (rand.nextInt(100) >= this.hitRate) {
+            return attacker + " misses " + target + " with " + this;
+        }
+
+        // Deal damage
+        target.hurt(this.damage);
+
+        // Build result string (can be extended by subclasses)
+        String result = String.format("%s %s %s for %d damage with %s",
+                attacker, this.verb, target, this.damage, this);
 
         // Apply Burning if target is Flammable (no instanceof; use capability)
         Flammable flammable = target.asCapability(Flammable.class).orElse(null);
         if (flammable != null) {
-            target.addStatus(new Burning(flammable, BURN_DURATION, BURN_DAMAGE_PER_TURN));
+            target.addStatus(StatusInjector.getBurningStatus(flammable, BURN_DURATION, BURN_DAMAGE_PER_TURN));
             result += " and sets them on fire!";
         }
 
