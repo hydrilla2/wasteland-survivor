@@ -86,4 +86,11 @@ public final class BehaviourInjector {
     public static Behaviour getCreateGroundBehaviour(Ground ground,String action){
         return new CreateGroundBehaviour(ground,action);
     }
+
+    /**
+     * Creates a behaviour to ignite surroundings on fire
+     */
+    public static Behaviour getIgniteSurroundingBehaviour(){
+        return new IgniteSurroundingBehaviour();
+    }
 }
