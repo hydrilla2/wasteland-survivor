@@ -7,14 +7,17 @@ import edu.monash.fit2099.engine.positions.Exit;
 import edu.monash.fit2099.engine.positions.GameMap;
 import edu.monash.fit2099.engine.positions.Location;
 import game.ability.Abilities;
-import game.interfaces.Coatable;
+import game.action.AttackAction;
+import game.injector.AbilityInjector;
+import game.interfaces.*;
 import game.ability.Abilities;
 import game.ability.ItemAbility;
 import game.action.CoatingAction;
 import game.injector.ActionInjector;
 import game.interfaces.Coatable;
-import game.interfaces.Coating;
 import game.status.BleedingStatus;
+import game.status.Frostbite;
+import game.status.Poissonate;
 
 import java.util.List;
 import java.util.Random;
@@ -38,6 +41,16 @@ public class Axe extends GameWeaponItem implements Coatable{
 
     private Coating currentCoating;
 
+    private final int POISON_DURATION = 3;
+
+    private final int POISON_DAMAGE = 10;
+
+    private final int FROSTBITE_DURATION = 3;
+
+    private final int FROSTBITE_DAMAGE = 1;
+
+    private int CHANCE_TO_BLEEDING = 50;
+
     public Axe() {
         super("Axe", 'p', 15, "chops", 75);
         this.currentCoating = null;
@@ -57,13 +70,6 @@ public class Axe extends GameWeaponItem implements Coatable{
     @Override
     public ActionList allowableActions(Actor owner, GameMap map) {
         ActionList actions = super.allowableActions(owner, map);
-        Location here = map.locationOf(owner);
-        for (Exit exit : here.getExits()) {
-            Actor target = exit.getDestination().getActor();
-            if (target != null && target != owner) {
-                actions.add(new game.action.AxeAttackAction(target, exit.getName(), this));
-            }
-        }
 
         List<Coating> coatingItems = owner.getItemInventoryAs(Coating.class);
         for(Coating coatingItem: coatingItems){
@@ -88,21 +94,33 @@ public class Axe extends GameWeaponItem implements Coatable{
      */
     @Override
     public String attack(Actor attacker, Actor target, GameMap map) {
-        Random rand = new Random();
         if (!(rand.nextInt(100) <= chanceToHit())) {
             return attacker + " misses " + target + " with " + this;
         }
 
-        int damage = damage();
         target.hurt(damage);
+        String result = String.format("%s %s %s for %d damage and causes bleeding!", attacker, verb(), target, damage);
 
         // 50% chance to cause bleeding
-        if (rand.nextInt(100) < 50) {
+        if (rand.nextInt(100) < CHANCE_TO_BLEEDING) {
             target.addStatus(new BleedingStatus());
-            return String.format("%s %s %s for %d damage and causes bleeding!", attacker, verb(), target, damage);
         }
 
-        return String.format("%s %s %s for %d damage with %s", attacker, verb(), target, damage, this);
+        if(this.hasAbility(AbilityInjector.getPoison())){
+
+            Location locationOfTarget = map.locationOf(target);
+            Poissonable PoissonableTarget = locationOfTarget.getActorAs(Poissonable.class);
+            target.addStatus(new Poissonate(PoissonableTarget,POISON_DURATION,POISON_DAMAGE));
+        }
+
+        if (this.hasAbility(AbilityInjector.getFrostbite()) && !target.hasAbility(AbilityInjector.getColdResistant())){
+            Location locationOfTarget = map.locationOf(target);
+            Frostable FrostableTarget =
+                    locationOfTarget.getActorAs(Frostable.class);
+            target.addStatus(new Frostbite(FrostableTarget,FROSTBITE_DURATION,FROSTBITE_DAMAGE));
+        }
+
+        return result;
     }
 
     /**

@@ -5,34 +5,36 @@ import edu.monash.fit2099.engine.actors.Actor;
 import edu.monash.fit2099.engine.positions.GameMap;
 import edu.monash.fit2099.engine.positions.Location;
 import game.ability.ItemAbility;
-import game.action.BowAttackAction;
-import game.interfaces.Coating;
-import game.interfaces.Coatable;
+import game.action.AttackAction;
+import game.injector.AbilityInjector;
 import game.injector.ActionInjector;
+import game.interfaces.Coatable;
+import game.interfaces.Coating;
+import game.interfaces.Frostable;
+import game.interfaces.Poissonable;
+import game.status.Frostbite;
+import game.status.Poissonate;
+
 import java.util.List;
 
-/**
- * Bow — a ranged weapon defined in Assignment 2 REQ3.
- * <p>
- * Characteristics:
- * <ul>
- *   <li><b>Base Damage:</b> 5</li>
- *   <li><b>Hit Chance:</b> 25%</li>
- *   <li><b>Range:</b> up to 3 tiles</li>
- *   <li>Allows the wielder to attack actors within range using a custom ranged action.</li>
- * </ul>
- * <p>
- * This weapon trades higher accuracy and damage for the ability to strike safely at a distance.
- *
- */
+/** Bow: 5 dmg, 25% hit; melee via parent + ranged up to Manhattan distance 3. */
 public class Bow extends GameWeaponItem implements Coatable {
-
-    private static final int RANGE = 3;
 
     private Coating currentCoating;
 
+    private final int POISON_DURATION = 3;
+
+    private final int POISON_DAMAGE = 10;
+
+    private final int FROSTBITE_DURATION = 3;
+
+    private final int FROSTBITE_DAMAGE = 1;
+
+
+    private static final int RANGE = 3;
+
     public Bow() {
-        super("Bow", 'c', 5, "shoots", 25);
+        super("Bow", 'c', 5, "shoots", 100);
         this.currentCoating = null;
     }
 
@@ -41,24 +43,27 @@ public class Bow extends GameWeaponItem implements Coatable {
         this.enableAbility(ability);
     }
 
-    /**
-     * Provides ranged attack actions for valid targets within the bow's effective range.
-     *
-     * @param owner the actor holding the bow
-     * @param map   the map used to compute nearby targets
-     * @return a list of actions for ranged attacks
-     */
     @Override
     public ActionList allowableActions(Actor owner, GameMap map) {
-        ActionList actions = super.allowableActions(owner, map);
+        ActionList actions = super.allowableActions(owner, map); // melee (adjacent)
         Location here = map.locationOf(owner);
+        if (here == null) return actions;
+
         List<Location> inRange = here.getNearbyLocations(RANGE);
         for (Location loc : inRange) {
             Actor target = loc.getActor();
-            if (target != null && target != owner) {
-                actions.add(new BowAttackAction(target, "at range", this, RANGE));
+            if (target == null || target == owner) continue;
+
+            int dx = Math.abs(loc.x() - here.x());
+            int dy = Math.abs(loc.y() - here.y());
+            int manhattan = dx + dy;
+
+            // Add ranged options for distance 2..3 (skip adjacent which parent already added)
+            if (manhattan > 1 && manhattan <= RANGE) {
+                actions.add(new AttackAction(target, loc.toString(), this));
             }
         }
+
         List<Coating> coatingItems = owner.getItemInventoryAs(Coating.class);
         for(Coating coatingItem: coatingItems){
             actions.add(ActionInjector.getCoatingAction(this, coatingItem));
@@ -72,11 +77,36 @@ public class Bow extends GameWeaponItem implements Coatable {
         return actions;
     }
 
-    /**
-     * Gets the current coating applied to this item.
-     *
-     * @return the current {@link Coating}
-     */
+    @Override
+    public String attack(Actor attacker, Actor target, GameMap map) {
+        if (rand.nextInt(100) >= this.hitRate) {
+            return attacker + " misses " + target + " with " + this;
+        }
+
+        // Deal damage
+        target.hurt(this.damage);
+
+        // Build result string (can be extended by subclasses)
+        String result = String.format("%s %s %s for %d damage with %s",
+                attacker, this.verb, target, this.damage, this);
+
+        if(this.hasAbility(AbilityInjector.getPoison())){
+
+            Location locationOfTarget = map.locationOf(target);
+            Poissonable PoissonableTarget = locationOfTarget.getActorAs(Poissonable.class);
+            target.addStatus(new Poissonate(PoissonableTarget,POISON_DURATION,POISON_DAMAGE));
+        }
+
+        if (this.hasAbility(AbilityInjector.getFrostbite()) && !target.hasAbility(AbilityInjector.getColdResistant())){
+            Location locationOfTarget = map.locationOf(target);
+            Frostable FrostableTarget =
+                    locationOfTarget.getActorAs(Frostable.class);
+            target.addStatus(new Frostbite(FrostableTarget,FROSTBITE_DURATION,FROSTBITE_DAMAGE));
+        }
+
+        return result;
+    }
+
     public Coating getCurrentCoating() {
         return currentCoating;
     }
@@ -108,8 +138,10 @@ public class Bow extends GameWeaponItem implements Coatable {
      */
     public String toString() {
         if (currentCoating != null) {
-            return super.toString() + " (" + currentCoating.getAbility() + " effect" +")";
+            return super.toString() + " ( " +currentCoating.getAbility() + " effect"+
+                    ")";
         }
         return super.toString();
-    }
+}
+
 }

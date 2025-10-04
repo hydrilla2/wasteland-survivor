@@ -3,42 +3,44 @@ package game.weapon;
 import edu.monash.fit2099.engine.actions.ActionList;
 import edu.monash.fit2099.engine.actors.Actor;
 import edu.monash.fit2099.engine.items.Item;
+import edu.monash.fit2099.engine.items.PickUpAction;
+import edu.monash.fit2099.engine.positions.Exit;
 import edu.monash.fit2099.engine.positions.GameMap;
 import edu.monash.fit2099.engine.positions.Location;
 import edu.monash.fit2099.engine.weapons.Weapon;
-import game.ability.Abilities;
-import game.interfaces.Coatable;
+import game.action.AttackAction;
+import java.util.Random;
 
 /**
- * Base class for all custom weapon items in the game.
- * <p>
- * Extends {@link Item} so weapons can be placed on the ground and picked up,
- * and implements {@link Weapon} so they can be used in combat.
- * <p>
- * Stores weapon attributes:
- * <ul>
- *   <li><b>damage</b>: how much damage the weapon inflicts on hit</li>
- *   <li><b>verb</b>: the action word used in combat logs (e.g. "slashes")</li>
- *   <li><b>hitRate</b>: chance to hit (0–100)</li>
- * </ul>
+ * Base class for all weapon items in the game.
+ * Provides standard attack functionality and action generation.
+ * Child classes inherit these behaviors unless they override them.
  *
- * Subclasses (e.g., Axe, Torch, Bow) define specific effects on hit.
- *
+ * @author Tan Ying Bin
+ * @version 4.0
+ * @since 2025-09-10
  */
 public abstract class GameWeaponItem extends Item implements Weapon {
 
-    private final int damage;
-    private final String verb;
-    private final int hitRate;
+    /** Base damage dealt by this weapon */
+    protected final int damage;
+
+    /** Verb describing the attack action (e.g., "slashes", "burns") */
+    protected final String verb;
+
+    /** Hit rate as a percentage (0-100) */
+    protected final int hitRate;
+
+    protected final Random rand = new java.util.Random();
 
     /**
-     * Creates a new weapon item with given stats.
+     * Constructs a weapon with specified stats.
      *
-     * @param name        the name of the weapon
-     * @param displayChar the character used to represent the weapon on the map
-     * @param damage      base damage dealt by the weapon
-     * @param verb        the verb describing its attack (e.g. "slashes", "burns")
-     * @param hitRate     chance to hit (0–100)
+     * @param name        weapon name displayed to player
+     * @param displayChar character shown on map
+     * @param damage      base damage value
+     * @param verb        attack verb for combat messages
+     * @param hitRate     chance to hit (0-100)
      */
     public GameWeaponItem(String name, char displayChar, int damage, String verb, int hitRate) {
         super(name, displayChar, true);
@@ -48,55 +50,83 @@ public abstract class GameWeaponItem extends Item implements Weapon {
     }
 
     /**
-     * Adds an explicit pick-up action when the weapon is on the ground.
-     *
-     * @param location the current location of this weapon
-     * @return list of allowable actions at this location
-     */
-    @Override
-    public ActionList allowableActions(Location location) {
-        ActionList list = super.allowableActions(location);
-        // Provide an explicit pick up action when the actor stands on this item
-        list.add(game.injector.ActionInjector.getPickUpAction(this));
-        return list;
-    }
-
-    /**
-     * Returns allowable actions when the weapon is in an actor's inventory.
+     * Provides attack actions for adjacent actors when weapon is held in inventory.
+     * Called by Player.getInventoryActions() each turn.
      *
      * @param owner the actor holding this weapon
-     * @param map   the current map
-     * @return list of allowable actions for this weapon
+     * @param map   the current game map
+     * @return list of attack actions for adjacent enemies
      */
     @Override
     public ActionList allowableActions(Actor owner, GameMap map) {
-        return super.allowableActions(owner, map);
+        ActionList actions = new ActionList();
+        Location here = map.locationOf(owner);
+
+        if (here != null) {
+            for (Exit exit : here.getExits()) {
+                Location destination = exit.getDestination();
+                Actor target = destination.getActor();
+                if (target != null && target != owner) {
+                    actions.add(new AttackAction(target, exit.getName(), this));
+                }
+            }
+        }
+
+        return actions;
     }
 
     /**
-     * Executes an attack using this weapon.
+     * Executes attack with hit chance and damage calculation.
+     * Uses string concatenation to build result message.
+     * Subclasses can override to add special effects.
      *
-     * @param attacker the actor performing the attack
-     * @param target   the actor being attacked
-     * @param map      the current game map
-     * @return a string describing the attack result
+     * @param attacker attacking actor
+     * @param target   target actor
+     * @param map      game map
+     * @return attack result message
      */
     @Override
     public String attack(Actor attacker, Actor target, GameMap map) {
-        java.util.Random rand = new java.util.Random();
+
+        // Check for miss
         if (rand.nextInt(100) >= this.hitRate) {
             return attacker + " misses " + target + " with " + this;
         }
+
+        // Deal damage
         target.hurt(this.damage);
-        return String.format("%s %s %s for %d damage", attacker, this.verb, target, this.damage);
+
+        // Build result string (can be extended by subclasses)
+        String result = String.format("%s %s %s for %d damage with %s",
+                attacker, this.verb, target, this.damage, this);
+
+        return result;
     }
 
-    /** @return base damage of this weapon */
-    public int damage() { return this.damage; }
+    /**
+     * Gets base damage value.
+     *
+     * @return damage amount
+     */
+    public int damage() {
+        return this.damage;
+    }
 
-    /** @return attack verb used for combat log */
-    public String verb() { return this.verb; }
+    /**
+     * Gets attack verb.
+     *
+     * @return verb string
+     */
+    public String verb() {
+        return this.verb;
+    }
 
-    /** @return hit rate of this weapon (0–100) */
-    public int chanceToHit() { return this.hitRate; }
+    /**
+     * Gets hit rate percentage.
+     *
+     * @return hit rate (0-100)
+     */
+    public int chanceToHit() {
+        return this.hitRate;
+    }
 }
