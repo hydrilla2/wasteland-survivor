@@ -22,7 +22,7 @@ public class HuntingState extends State{
         int roll = randomPercentage();
 
         if (roll < PROB_TO_GROW) {
-            this.stateOwner.switchState(new HuntingState(this.stateOwner));
+            this.stateOwner.switchState(new GrowState(this.stateOwner));
         }
     }
 

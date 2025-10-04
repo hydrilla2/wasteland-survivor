@@ -30,7 +30,7 @@ public class GrowState extends State{
         if (roll < PROB_TO_HUNTING) {
             this.stateOwner.switchState(new HuntingState(this.stateOwner));
         } else if (roll < PROB_TO_FIRE) {
-            this.stateOwner.switchState(new GrowState(this.stateOwner));
+            this.stateOwner.switchState(new FireState(this.stateOwner));
         }
     }
 
