@@ -50,4 +50,14 @@ public abstract class State {
     public int randomPercentage(){
         return random.nextInt(100);
     }
+
+    /**
+     * Showing information of this state
+     *
+     * @return a string that provides the information of this state
+     */
+    @Override
+    public String toString() {
+        return this.getClass().getSimpleName();
+    }
 }
