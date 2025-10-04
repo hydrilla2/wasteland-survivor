@@ -11,7 +11,7 @@ import game.statefulCreature.StatefulCreature;
 public class FireState extends State{
 
     private static final double PROB_TO_ICE = 50;
-    private static final double PROB_TO_CORRUPT = 75;
+    private static final double PROB_TO_GROW = 75;
 
 
     /**
@@ -31,8 +31,8 @@ public class FireState extends State{
 
         if (roll < PROB_TO_ICE) {
             this.stateOwner.switchState(new IceState(this.stateOwner));
-        } else if (roll < PROB_TO_CORRUPT) {
-            this.stateOwner.switchState(new CorruptState(this.stateOwner));
+        } else if (roll < PROB_TO_GROW) {
+            this.stateOwner.switchState(new GrowState(this.stateOwner));
         }
     }
 

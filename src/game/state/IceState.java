@@ -5,7 +5,7 @@ import game.statefulCreature.StatefulCreature;
 
 public class IceState extends State{
 
-    private static final double PROB_TO_CORRUPT = 50;
+    private static final double PROB_TO_GROW = 50;
 
     /**
      * The constructor of the IceState class.
@@ -22,7 +22,7 @@ public class IceState extends State{
     public void nextState() {
         int roll = randomPercentage();
 
-        if (roll < PROB_TO_CORRUPT) {
+        if (roll < PROB_TO_GROW) {
             this.stateOwner.switchState(new IceState(this.stateOwner));
         }
     }
@@ -33,7 +33,7 @@ public class IceState extends State{
      */
     @Override
     public void removeEffect() {
-        stateOwner.disableAbility(AbilityInjector.getCanIgniteSurrounding());
+
     }
 
     /**
@@ -42,6 +42,6 @@ public class IceState extends State{
      */
     @Override
     public void applyEffect() {
-        stateOwner.enableAbility(AbilityInjector.getCanIgniteSurrounding());
+
     }
 }
