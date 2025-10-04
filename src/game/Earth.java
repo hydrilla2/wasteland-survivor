@@ -10,6 +10,7 @@ import game.ground.*;
 import game.interfaces.Teleportable;
 import game.plant.*;
 import game.state.DestroyState;
+import game.state.FireState;
 import game.statefulCreature.Dragon;
 import game.statefulCreature.Phoenix;
 import game.statefulCreature.StatefulCreature;
@@ -89,11 +90,9 @@ public class Earth extends World {
 //        phoenix.initState(new DestroyState(phoenix));
 //        forest.at(3, 2).addActor(phoenix);
 
-//        StatefulCreature dragon = new Dragon();
-//        forest.at(2, 3).addActor(dragon);
+        StatefulCreature dragon = new Dragon();
+        forest.at(2, 3).addActor(dragon);
 
-        Wolf wolf = new Wolf();
-        forest.at(2,2).addActor(wolf);
 //        GameFactory.placeAnimals(forest);
 
         GameFactory.registerTeleportLocations(forest, plains);
