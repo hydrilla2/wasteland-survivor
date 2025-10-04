@@ -24,6 +24,13 @@ public enum Abilities {
     /**
      * The actor can ignite surrounding
      */
-    CAN_IGNITE_SURROUNDING
-
+    CAN_IGNITE_SURROUNDING,
+    /**
+     * The actor can make target burn
+     */
+    CAN_BURN_TARGET,
+    /**
+     * The actor can make target frostbitten
+     */
+    CAN_FROSTBITE_TARGET
 }
