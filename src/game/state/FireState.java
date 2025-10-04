@@ -43,6 +43,7 @@ public class FireState extends State{
     @Override
     public void removeEffect() {
         stateOwner.disableAbility(AbilityInjector.getCanIgniteSurrounding());
+        stateOwner.disableAbility(AbilityInjector.getCanBurnTarget());
     }
 
     /**
@@ -52,5 +53,6 @@ public class FireState extends State{
     @Override
     public void applyEffect() {
         stateOwner.enableAbility(AbilityInjector.getCanIgniteSurrounding());
+        stateOwner.enableAbility(AbilityInjector.getCanBurnTarget());
     }
 }

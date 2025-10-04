@@ -1,5 +1,6 @@
 package game.state;
 
+import game.injector.AbilityInjector;
 import game.statefulCreature.StatefulCreature;
 
 public class IceState extends State{
@@ -32,7 +33,7 @@ public class IceState extends State{
      */
     @Override
     public void removeEffect() {
-
+        stateOwner.disableAbility(AbilityInjector.getCanFrostbiteTarget());
     }
 
     /**
@@ -41,6 +42,6 @@ public class IceState extends State{
      */
     @Override
     public void applyEffect() {
-
+        stateOwner.enableAbility(AbilityInjector.getCanFrostbiteTarget());
     }
 }
