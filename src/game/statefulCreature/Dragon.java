@@ -12,6 +12,7 @@ public class Dragon extends StatefulCreature{
      */
     public Dragon() {
         super("Dragon", 'D', 100);
+        this.addBehaviour(2, BehaviourInjector.getIgniteSurroundingBehaviour());
         this.addBehaviour(22, BehaviourInjector.getWanderBehaviour());
         this.initState(new FireState(this));
         this.addStatus(StatusInjector.getStateStatus(this));
