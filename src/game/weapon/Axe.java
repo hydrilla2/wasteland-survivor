@@ -9,6 +9,7 @@ import edu.monash.fit2099.engine.positions.Location;
 import game.ability.Abilities;
 import game.action.AttackAction;
 import game.injector.AbilityInjector;
+import game.injector.StatusInjector;
 import game.interfaces.*;
 import game.ability.Abilities;
 import game.ability.ItemAbility;
@@ -56,6 +57,7 @@ public class Axe extends GameWeaponItem implements Coatable{
         this.currentCoating = null;
     }
 
+    @Override
     public void addAbility(ItemAbility ability){
         this.enableAbility(ability);
     }
@@ -110,14 +112,14 @@ public class Axe extends GameWeaponItem implements Coatable{
 
             Location locationOfTarget = map.locationOf(target);
             Poissonable PoissonableTarget = locationOfTarget.getActorAs(Poissonable.class);
-            target.addStatus(new Poissonate(PoissonableTarget,POISON_DURATION,POISON_DAMAGE));
+            target.addStatus(StatusInjector.getPoissonateStatus(PoissonableTarget,POISON_DURATION,POISON_DAMAGE));
         }
 
         if (this.hasAbility(AbilityInjector.getFrostbite()) && !target.hasAbility(AbilityInjector.getColdResistant())){
             Location locationOfTarget = map.locationOf(target);
             Frostable FrostableTarget =
                     locationOfTarget.getActorAs(Frostable.class);
-            target.addStatus(new Frostbite(FrostableTarget,FROSTBITE_DURATION,FROSTBITE_DAMAGE));
+            target.addStatus(StatusInjector.getFrostbiteStatus(FrostableTarget,FROSTBITE_DURATION,FROSTBITE_DAMAGE));
         }
 
         return result;
@@ -128,6 +130,7 @@ public class Axe extends GameWeaponItem implements Coatable{
      *
      * @return the current {@link Coating}
      */
+    @Override
     public Coating getCurrentCoating() {
         return currentCoating;
     }
@@ -147,6 +150,7 @@ public class Axe extends GameWeaponItem implements Coatable{
      *
      * @param coating the {@link Coating} to apply
      */
+    @Override
     public void setCurrentCoating(Coating coating) {
         this.currentCoating = coating;
     }
@@ -157,6 +161,7 @@ public class Axe extends GameWeaponItem implements Coatable{
      *
      * @return a string describing this item, including its coating if present
      */
+    @Override
     public String toString() {
         if (currentCoating != null) {
             return super.toString() + " ( " +currentCoating.getAbility() + " effect"+
