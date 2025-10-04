@@ -8,6 +8,7 @@ import game.status.Status;
  * Provides Abilities, ItemAbilities, and Status via static methods.
  *
  * @author Tan Ying Bin
+ * @modified Tan Le Han
  * @version 1.0
  * @since 2025-09-12
  */
@@ -90,5 +91,23 @@ public final class AbilityInjector {
      */
     public static Abilities getCanIgniteSurrounding() {
         return Abilities.CAN_IGNITE_SURROUNDING;
+    }
+
+    /**
+     * Provides the ability for an actor to burn target.
+     *
+     * @return Abilities.CAN_BURN_TARGET
+     */
+    public static Abilities getCanBurnTarget() {
+        return Abilities.CAN_BURN_TARGET;
+    }
+
+    /**
+     * Provides the ability for an actor to frostbite target.
+     *
+     * @return Abilities.CAN_FROSTBITE_TARGET
+     */
+    public static Abilities getCanFrostbiteTarget() {
+        return Abilities.CAN_FROSTBITE_TARGET;
     }
 }
