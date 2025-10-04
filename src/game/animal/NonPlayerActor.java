@@ -7,6 +7,7 @@ import edu.monash.fit2099.engine.actors.Behaviour;
 import edu.monash.fit2099.engine.displays.Display;
 import edu.monash.fit2099.engine.positions.GameMap;
 import game.injector.ActionInjector;
+import game.interfaces.Flammable;
 
 import java.util.Map;
 import java.util.TreeMap;
@@ -22,7 +23,7 @@ import java.util.TreeMap;
  * @version 1.0
  * @since 2025-10-01
  */
-public abstract class NonPlayerActor extends Actor {
+public abstract class NonPlayerActor extends Actor implements Flammable {
 
     /**
      * the behaviour based on the priority
@@ -92,4 +93,13 @@ public abstract class NonPlayerActor extends Actor {
         return ActionInjector.getDoNothingAction();
     }
 
+    /**
+     * Applies burn damage to the NonPlayerActor.
+     *
+     * @param damage the amount of damage to be applied
+     */
+    @Override
+    public void burn(int damage){
+        this.hurt(damage);
+    }
 }
