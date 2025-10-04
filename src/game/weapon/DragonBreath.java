@@ -41,7 +41,7 @@ public class DragonBreath extends IntrinsicWeapon {
             Flammable flammableTarget = target.asCapability(Flammable.class).orElse(null);
             if (flammableTarget != null) {
                 target.addStatus(new Burning(flammableTarget, BURN_DURATION, BURN_DAMAGE));
-                result += " and sets them on fire!";
+                result += ", it sets " + target + " on fire!";
             }
         }
 
