@@ -1,7 +1,5 @@
 package game.statefulCreature;
 
-
-import edu.monash.fit2099.engine.actors.Actor;
 import game.injector.AbilityInjector;
 import game.injector.BehaviourInjector;
 import game.injector.StatusInjector;
@@ -13,7 +11,7 @@ public class Dragon extends StatefulCreature{
     /**
      * Constructor of the Dragon class
      */
-    public Dragon(Actor target) {
+    public Dragon() {
         super("Dragon", 'D', 100);
 
         this.enableAbility(AbilityInjector.getCanAttack());
@@ -22,8 +20,8 @@ public class Dragon extends StatefulCreature{
 
         this.setIntrinsicWeapon(new DragonBreath());
 
-        this.addBehaviour(2, BehaviourInjector.getIgniteSurroundingBehaviour());
-        this.addBehaviour(3, BehaviourInjector.getAttackBehaviour());
+        this.addBehaviour(2, BehaviourInjector.getAttackBehaviour());
+        this.addBehaviour(3, BehaviourInjector.getIgniteSurroundingBehaviour());
         this.addBehaviour(22, BehaviourInjector.getWanderBehaviour());
 
         this.initState(new FireState(this));

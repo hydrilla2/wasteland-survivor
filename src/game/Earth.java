@@ -5,6 +5,7 @@ import edu.monash.fit2099.engine.positions.*;
 import game.GameFactory;
 import game.animal.Animal;
 import game.animal.Deer;
+import game.animal.Wolf;
 import game.ground.*;
 import game.interfaces.Teleportable;
 import game.plant.*;
@@ -88,9 +89,11 @@ public class Earth extends World {
 //        phoenix.initState(new DestroyState(phoenix));
 //        forest.at(3, 2).addActor(phoenix);
 
-        StatefulCreature dragon = new Dragon(player);
-        forest.at(2, 3).addActor(dragon);
+//        StatefulCreature dragon = new Dragon();
+//        forest.at(2, 3).addActor(dragon);
 
+        Wolf wolf = new Wolf();
+        forest.at(2,2).addActor(wolf);
 //        GameFactory.placeAnimals(forest);
 
         GameFactory.registerTeleportLocations(forest, plains);

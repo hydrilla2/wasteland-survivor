@@ -4,7 +4,8 @@ import edu.monash.fit2099.engine.actors.Actor;
 import edu.monash.fit2099.engine.positions.GameMap;
 import edu.monash.fit2099.engine.weapons.IntrinsicWeapon;
 import game.injector.AbilityInjector;
-import game.injector.StatusInjector;
+import game.interfaces.Flammable;
+import game.status.Burning;
 
 
 /**
@@ -36,10 +37,12 @@ public class DragonBreath extends IntrinsicWeapon {
         String result = super.attack(attacker, target, map);
         if (result.contains("misses")) return result;
 
-        if (attacker.hasAbility(AbilityInjector.getCanBurnTarget())
-        && map) {
-            target.addStatus(StatusInjector.getBurningStatus(flammableTarget,));
-            result += ", it sets " + target + " on fire!";
+        if (attacker.hasAbility(AbilityInjector.getCanBurnTarget())) {
+            Flammable flammableTarget = target.asCapability(Flammable.class).orElse(null);
+            if (flammableTarget != null) {
+                target.addStatus(new Burning(flammableTarget, BURN_DURATION, BURN_DAMAGE));
+                result += " and sets them on fire!";
+            }
         }
 
         if (attacker.hasAbility(AbilityInjector.getCanFrostbiteTarget())) {
