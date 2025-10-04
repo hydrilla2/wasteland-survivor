@@ -32,6 +32,16 @@ public class DragonBreath extends IntrinsicWeapon {
     }
 
 
+    /**
+     * Performs the attack action of this weapon(dragonbreath)
+     * It also cause effect on the player based on the ability the wielder possesses
+     * which is affected by state.
+     *
+     * @param attacker the actor who performed the attack
+     * @param target   the actor who is the target of the attack
+     * @param map      the map on which the attack was executed
+     * @return result string of attacking the target
+     */
     @Override
     public String attack(Actor attacker, Actor target, GameMap map){
         String result = super.attack(attacker, target, map);
