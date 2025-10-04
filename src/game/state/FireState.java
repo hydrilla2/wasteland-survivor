@@ -10,7 +10,7 @@ import game.statefulCreature.StatefulCreature;
  */
 public class FireState extends State{
 
-    private static final double PROB_TO_ICE = 50;
+    private static final double PROB_TO_HUNTING = 50;
     private static final double PROB_TO_GROW = 75;
 
 
@@ -29,8 +29,8 @@ public class FireState extends State{
     public void nextState() {
         int roll = randomPercentage();
 
-        if (roll < PROB_TO_ICE) {
-            this.stateOwner.switchState(new IceState(this.stateOwner));
+        if (roll < PROB_TO_HUNTING) {
+            this.stateOwner.switchState(new HuntingState(this.stateOwner));
         } else if (roll < PROB_TO_GROW) {
             this.stateOwner.switchState(new GrowState(this.stateOwner));
         }
