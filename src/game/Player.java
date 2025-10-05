@@ -60,7 +60,6 @@ public class Player extends Actor implements Flammable {
         this.setIntrinsicWeapon(new BareFist());
         this.enableAbility(AbilityInjector.getCanAttack());
         this.enableAbility(AbilityInjector.getCanBeAttacked());
-        this.enableAbility(AbilityInjector.getCanBeEaten());
         this.enableAbility(AbilityInjector.getCanTame());
         this.addNewStatistic(Attribute.HYDRATION,new BaseActorAttribute(20));
         this.addNewStatistic(Attribute.WARMTH,new BaseActorAttribute(30));
