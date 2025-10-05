@@ -3,10 +3,14 @@ package game;
 import edu.monash.fit2099.engine.positions.*;
 import game.ground.*;
 import game.animal.*;
+import game.interfaces.Spawnable;
 import game.item.Bedroll;
 import game.item.Bottle;
 import game.item.TeleportCube;
 import game.interfaces.Teleportable;
+import game.weapon.Axe;
+import game.weapon.Bow;
+import game.weapon.Torch;
 
 /**
  * Factory helper for creating and wiring common game objects used by the
@@ -65,7 +69,7 @@ public final class GameFactory {
      * @return a fully initialised {@link Player} ready to be added to a map
      */
     public static Player createPlayerWithStarterItems(GameMap forest, GameMap plains) {
-        Player player = new Player("Explorer", 'ඞ', 100);
+        Player player = new Player("Explorer", 'ඞ', 500);
         player.addItemToInventory(new Bedroll());
         player.addItemToInventory(new Bottle());
 
@@ -73,6 +77,11 @@ public final class GameFactory {
         teleportCube.addLocation(forest.at(10, 0));
         teleportCube.addLocation(plains.at(10, 0));
         player.addItemToInventory(teleportCube);
+
+        // Give player weapons to test REQ3 mechanics
+        player.addItemToInventory(new Axe());
+        player.addItemToInventory(new Torch());
+        player.addItemToInventory(new Bow());
 
         return player;
     }
@@ -104,6 +113,49 @@ public final class GameFactory {
         teleCircle1.addLocation(forest.at(7, 7));
         teleCircle1.addLocation(plains.at(0,0));
     }
+
+    public static void registerSpawnAnimals(GameMap forest, GameMap plains) {
+        Location locationOfTundraAtForest = forest.at(2,9);
+        Spawnable tundra1 = locationOfTundraAtForest.getGroundAs(Spawnable.class);
+        if (tundra1 != null){
+            tundra1.addCreature(new Bear());
+        }
+
+        Location locationOfCaveAtForest = forest.at(7,9);
+        Spawnable cave1 = locationOfCaveAtForest.getGroundAs(Spawnable.class);
+        if (cave1 != null){
+            cave1.addCreature(new Bear());
+            cave1.addCreature(new Deer());
+            cave1.addCreature(new Wolf());
+        }
+
+        Location locationOfMeadowAtForest = forest.at(3,4);
+        Spawnable meadow1 = locationOfMeadowAtForest.getGroundAs(Spawnable.class);
+        if (meadow1 != null){
+            meadow1.addCreature(new Deer());
+        }
+
+        Location locationOfTundraAtPlains = plains.at(3,6);
+        Spawnable tundra2 = locationOfTundraAtPlains.getGroundAs(Spawnable.class);
+        if (tundra2 != null){
+            tundra2.addCreature(new Wolf());
+        }
+
+        Location locationOfCaveAtPlains = plains.at(2,1);
+        Spawnable cave2 = locationOfCaveAtPlains.getGroundAs(Spawnable.class);
+        if (cave2 != null){
+            cave2.addCreature(new Bear());
+            cave2.addCreature(new Wolf());
+        }
+
+        Location locationOfMeadowAtPlains = plains.at(18,2);
+        Spawnable meadow2 = locationOfMeadowAtPlains.getGroundAs(Spawnable.class);
+        if (meadow2 != null){
+            meadow2.addCreature(new Deer());
+            meadow2.addCreature(new Bear());
+        }
+    }
+
 
     /**
      * Place a set of animals on the provided forest map at pre-defined

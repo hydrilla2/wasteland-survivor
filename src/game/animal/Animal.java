@@ -90,7 +90,7 @@ public abstract class Animal extends NonPlayerActor implements Tameable {
             return ActionInjector.getDoNothingAction();
         }
 
-        for (Behaviour behaviour : behaviours.values()) {
+        for (Behaviour behaviour : getBehaviours().values()) {
             Action action = behaviour.generateAction(this, map);
             if (action != null)
                 return action;

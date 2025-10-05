@@ -142,34 +142,28 @@ public class Earth extends World {
 
         GameMap forest = new GameMap("Forest", groundCreator, map1);
         this.addGameMap(forest);
-        GameMap gameMap1 = new GameMap("Forest", groundCreator, map1);
-        this.addGameMap(gameMap1);
-        mapNames.put(gameMap1, "Forest");
+        mapNames.put(forest, "Forest");
 
-        // Give player weapons to test REQ3 mechanics
-        player.addItemToInventory(new Axe());
-        player.addItemToInventory(new Torch());
-        player.addItemToInventory(new Bow());
         System.out.println("DEBUG: Added all weapons to player inventory for testing");
 
         // Add weapons as items to locations
         try {
             Axe axe = new Axe();
-            gameMap1.at(4, 1).addItem(axe);
+            forest.at(4, 1).addItem(axe);
             System.out.println("DEBUG: Added Axe at (4,1)");
 
             Torch torch = new Torch();
-            gameMap1.at(5, 1).addItem(torch);
+            forest.at(5, 1).addItem(torch);
             System.out.println("DEBUG: Added Torch at (5,1)");
 
             Bow bow = new Bow();
-            gameMap1.at(6, 1).addItem(bow);
+            forest.at(6, 1).addItem(bow);
             System.out.println("DEBUG: Added Bow at (6,1)");
 
             // Check if items were actually added
-            System.out.println("DEBUG: Items at (4,1): " + gameMap1.at(4,1).getItems().size());
-            System.out.println("DEBUG: Items at (5,1): " + gameMap1.at(5,1).getItems().size());
-            System.out.println("DEBUG: Items at (6,1): " + gameMap1.at(6,1).getItems().size());
+            System.out.println("DEBUG: Items at (4,1): " + forest.at(4,1).getItems().size());
+            System.out.println("DEBUG: Items at (5,1): " + forest.at(5,1).getItems().size());
+            System.out.println("DEBUG: Items at (6,1): " + forest.at(6,1).getItems().size());
 
         } catch (Exception e) {
             System.out.println("ERROR adding weapons: " + e.getMessage());
@@ -190,9 +184,9 @@ public class Earth extends World {
                 "........................."
         );
 
-        GameMap gameMap2 = new GameMap("Plains", groundCreator, map2);
-        this.addGameMap(gameMap2);
-        mapNames.put(gameMap2, "Plains");
+        GameMap plains = new GameMap("Plains", groundCreator, map2);
+        this.addGameMap(plains);
+        mapNames.put(plains, "Plains");
 
         Player player = GameFactory.createPlayerWithStarterItems(forest, plains);
         this.addPlayer(player, forest.at(1, 1));
@@ -207,47 +201,9 @@ public class Earth extends World {
 //        GameFactory.placeAnimals(forest);
 
         GameFactory.registerTeleportLocations(forest, plains);
-    }
 
     // REQ2: ANIMAL SPAWNER INITIALIZATION
-    Location locationOfTundraAtForest = gameMap1.at(2,9);
-    Spawnable tundra1 = locationOfTundraAtForest.getGroundAs(Spawnable.class);
-        if (tundra1 != null){
-        tundra1.addCreature(new Bear());
-    }
+        GameFactory.registerSpawnAnimals(forest, plains);
 
-    Location locationOfCaveAtForest = gameMap1.at(7,9);
-    Spawnable cave1 = locationOfCaveAtForest.getGroundAs(Spawnable.class);
-        if (cave1 != null){
-        cave1.addCreature(new Bear());
-        cave1.addCreature(new Deer());
-        cave1.addCreature(new Wolf());
-    }
-
-    Location locationOfMeadowAtForest = gameMap1.at(3,4);
-    Spawnable meadow1 = locationOfMeadowAtForest.getGroundAs(Spawnable.class);
-        if (meadow1 != null){
-        meadow1.addCreature(new Deer());
-    }
-
-    Location locationOfTundraAtPlains = gameMap2.at(3,6);
-    Spawnable tundra2 = locationOfTundraAtPlains.getGroundAs(Spawnable.class);
-        if (tundra2 != null){
-        tundra2.addCreature(new Wolf());
-    }
-
-        Location locationOfCaveAtPlains = gameMap2.at(2,1);
-        Spawnable cave2 = locationOfCaveAtPlains.getGroundAs(Spawnable.class);
-        if (cave2 != null){
-            cave2.addCreature(new Bear());
-            cave2.addCreature(new Wolf());
-        }
-
-        Location locationOfMeadowAtPlains = gameMap2.at(18,2);
-        Spawnable meadow2 = locationOfMeadowAtPlains.getGroundAs(Spawnable.class);
-        if (meadow2 != null){
-            meadow2.addCreature(new Deer());
-            meadow2.addCreature(new Bear());
-        }
     }
 }
