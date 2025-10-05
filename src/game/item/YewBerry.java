@@ -3,6 +3,10 @@ package game.item;
 import edu.monash.fit2099.engine.actors.Actor;
 import edu.monash.fit2099.engine.actors.attributes.ActorAttributeOperation;
 import edu.monash.fit2099.engine.actors.attributes.BaseAttributes;
+import game.ability.ItemAbility;
+import game.injector.AbilityInjector;
+import game.interfaces.Coating;
+
 
 /**
  * Yew Berry that kills the actor immediately
@@ -11,13 +15,29 @@ import edu.monash.fit2099.engine.actors.attributes.BaseAttributes;
  * @version 1.0
  * @since 2025-09-11
  */
-public class YewBerry extends Fruit {
+public class YewBerry extends Fruit implements Coating{
+
+    /** The poisoning ability associated with the Yew Berry. */
+    ItemAbility ability = AbilityInjector.getPoison();
 
     /**
      * Constructor
      */
     public YewBerry(){
         super("Yew Berry",'x',true,1);
+    }
+
+    /**
+     * Handles logic when the Yew Berry is used as a coating.
+     * <p>
+     * Once coated, the berry is removed from the actor's inventory.
+     * </p>
+     *
+     * @param actor the actor applying the coating
+     */
+    @Override
+    public void coated(Actor actor) {
+        actor.removeItemFromInventory(this);
     }
 
     /**
@@ -33,5 +53,16 @@ public class YewBerry extends Fruit {
             actor.modifyAttribute(BaseAttributes.HEALTH, ActorAttributeOperation.UPDATE, 0);
         return actor + " eats " + this + " and fell unconscious";
     }
+
+    /**
+     * Gets the poisoning ability granted by the Yew Berry.
+     *
+     * @return the {@link ItemAbility} representing the poison effect
+     */
+    @Override
+    public ItemAbility getAbility(){
+        return ability;
+    }
+
 
 }

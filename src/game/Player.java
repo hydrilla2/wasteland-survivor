@@ -13,6 +13,7 @@ import game.attribute.Attribute;
 import game.injector.AbilityInjector;
 import game.injector.ActionInjector;
 import game.interfaces.Flammable;
+import game.item.*;
 import game.weapon.BareFist;
 
 /**
@@ -132,8 +133,10 @@ public class Player extends Actor implements Flammable {
      * @return true if the player is conscious; false otherwise
      */
     @Override
-    public boolean isConscious(){
-        return this.getAttribute(BaseAttributes.HEALTH) > MIN_HEALTH && this.getAttribute(Attribute.HYDRATION) > MIN_HYDRATION && this.getAttribute(Attribute.WARMTH) > MIN_WARMTH;
+    public boolean isConscious() {
+        return this.getAttribute(BaseAttributes.HEALTH) > MIN_HEALTH
+                && this.getAttribute(Attribute.HYDRATION) > MIN_HYDRATION
+                && this.getAttribute(Attribute.WARMTH) > MIN_WARMTH;
     }
 
     /**

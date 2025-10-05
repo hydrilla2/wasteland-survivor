@@ -6,54 +6,61 @@ import edu.monash.fit2099.engine.positions.GameMap;
 import edu.monash.fit2099.engine.weapons.Weapon;
 
 /**
- * Action that attacks target actor with intrinsic weapon.
+ * Attack a target actor using either a supplied Weapon or the attacker's intrinsic weapon.
  *
  * Code adapted from the edu.monash.fit2099.demo.forest.AttackAction provided by Monash University.
  *
  * Created by:
  * @author Riordan D. Alfredo
  * Modified by:
- * Tan Ying Bin
- * @version 1.0
+ * Tan Ying Bin (base), REQ3 extension
+ * @version 1.1
  * @since 2025-09-10
  */
 public class AttackAction extends Action {
 
-    /**
-     * The Actor that is to be attacked
-     */
-    private Actor target;
+    /** Target to attack. */
+    private final Actor target;
+
+    /** Direction text (for menu). */
+    private final String direction;
+
+    /** Weapon to use (nullable = use intrinsic). */
+    private Weapon weapon;
 
     /**
-     * The direction of incoming attack.
-     */
-    private String direction;
-
-    /**
-     * Weapon used for the attack
-     */
-    private Weapon weapon = null;
-
-    /**
-     * Constructor with intrinsic weapon as default
+     * Creates an attack action using the actor's intrinsic weapon.
      *
-     * @param target the actor to attack
-     * @param direction the direction where the attack should be performed (only
-     * used for display purposes)
+     * @param target    the actor to attack
+     * @param direction the direction description for display
      */
     public AttackAction(Actor target, String direction) {
         this.target = target;
         this.direction = direction;
+        this.weapon = null;
     }
 
     /**
-     * Executes the attack. The attack
-     * defaults to the actor's intrinsic weapon. If the target
-     * becomes unconscious, triggers the unconscious method from target.
+     * Creates an attack action using a specific weapon.
      *
-     * @param actor the actor performs the attack
-     * @param map   the game map where the attack happens
-     * @return a description of the attack and its outcome
+     * @param target    the actor to attack
+     * @param direction the direction description for display
+     * @param weapon    the weapon to use for the attack
+     */
+    public AttackAction(Actor target, String direction, Weapon weapon) {
+        this.target = target;
+        this.direction = direction;
+        this.weapon = weapon;
+    }
+
+    /**
+     * Executes the attack action.
+     * Uses the specified weapon, or the actor's intrinsic weapon if none provided.
+     * Handles target unconsciousness if health reaches zero.
+     *
+     * @param actor the actor performing the attack
+     * @param map   the game map where the attack occurs
+     * @return a description of the attack result
      */
     @Override
     public String execute(Actor actor, GameMap map) {
@@ -62,21 +69,22 @@ public class AttackAction extends Action {
         }
 
         String result = weapon.attack(actor, target, map);
+
         if (!target.isConscious()) {
             result += "\n" + target.unconscious(actor, map);
         }
-
         return result;
     }
 
     /**
-     * Returns a description of this action for display on menu.
+     * Returns a description of this action for display in the menu.
      *
-     * @param actor the actor performs the attack
-     * @return a string describes the attack action
+     * @param actor the actor performing the action
+     * @return a string describing the attack action
      */
     @Override
     public String menuDescription(Actor actor) {
-        return actor + " attacks " + target + " at " + direction + " with " + (weapon != null ? weapon : "Intrinsic Weapon");
+        return actor + " attacks " + target + " at " + direction + " with "
+                + (weapon != null ? weapon : "Intrinsic Weapon");
     }
 }

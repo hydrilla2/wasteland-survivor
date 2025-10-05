@@ -1,6 +1,5 @@
 package game.interfaces;
 
-import edu.monash.fit2099.engine.actors.Actor;
 import edu.monash.fit2099.engine.positions.Location;
 
 /**
@@ -18,6 +17,6 @@ public interface Igniter {
     /**
      * Describe the igniting behavior for the surroundings of the location
      * @param location the {@link Location} to have its surrounding(s) ignited
-     * */
-    public void igniteSurrounding(Location location);
+     */
+    void igniteSurrounding(Location location);
 }

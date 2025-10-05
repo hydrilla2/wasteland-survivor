@@ -22,6 +22,18 @@ public enum Abilities {
      */
     CAN_TAME,
     /**
+     * The actor can spawn other creatures
+     */
+    CAN_SPAWN,
+    /**
+     * The actor is resistant to cold environments or attacks
+     */
+    COLD_RESISTANT,
+    /**
+     * The actor can consume items
+     */
+    CONSUMER,
+    /**
      * The actor can ignite surrounding
      */
     CAN_IGNITE_SURROUNDING,

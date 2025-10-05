@@ -67,6 +67,15 @@ public final class BehaviourInjector {
     }
 
     /**
+     * Returns a new ConsumeBehaviour.
+     *
+     * @return  an instance of ConsumeBehaviour
+     */
+    public static Behaviour getConsumeBehaviour() {
+        return new ConsumeBehaviour();
+    }
+
+    /**
      * Creates a drain life behaviour.
      *
      * @param absorbHealthPoint the health points to absorb per action

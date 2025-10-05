@@ -12,5 +12,17 @@ public enum ItemAbility {
     /**
      * The item that can be eaten by the actor such as fruit
      */
-    CAN_BE_EATEN
+    CAN_BE_EATEN,
+
+    /**
+     * Represents a poisonous effect, dealing damage
+     * over time to the affected actor.
+     */
+    POISON,
+
+    /**
+     * Represents a frostbite effect, reducing warmth
+     * or applying cold-related damage over time.
+     */
+    FROSTBITE
 }

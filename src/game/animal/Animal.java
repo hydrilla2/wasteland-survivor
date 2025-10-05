@@ -1,11 +1,20 @@
 package game.animal;
 
+import edu.monash.fit2099.engine.actions.Action;
 import edu.monash.fit2099.engine.actions.ActionList;
 import edu.monash.fit2099.engine.actors.Actor;
+import edu.monash.fit2099.engine.actors.Behaviour;
+import edu.monash.fit2099.engine.actors.attributes.ActorAttributeOperation;
+import edu.monash.fit2099.engine.actors.attributes.BaseActorAttribute;
+import edu.monash.fit2099.engine.actors.attributes.BaseAttributes;
 import edu.monash.fit2099.engine.items.Item;
+import edu.monash.fit2099.engine.displays.Display;
 import edu.monash.fit2099.engine.positions.GameMap;
+import game.ability.Abilities;
+import game.attribute.Attribute;
 import game.injector.AbilityInjector;
 import game.injector.ActionInjector;
+import game.interfaces.Poissonable;
 
 
 /**
@@ -35,6 +44,12 @@ public abstract class Animal extends NonPlayerActor implements Tameable {
      */
     private Actor owner = null;
 
+    public static final int MIN_HEALTH = 0;
+
+    public static final int MIN_WARMTH = 0;
+
+    public static final int MIN_HYDRATION = 0;
+
     /**
      * Constructors
      *
@@ -46,6 +61,7 @@ public abstract class Animal extends NonPlayerActor implements Tameable {
     public Animal(String name, char displayChar, int hitPoints, double tameProbability) {
         super(name,displayChar,hitPoints);
         this.tameProbability = tameProbability;
+
     }
 
     /**
@@ -55,6 +71,32 @@ public abstract class Animal extends NonPlayerActor implements Tameable {
      */
     public abstract void addNewBehaviour(Actor tamer);
 
+    /**
+     * Executes the highest-priority behaviour or does nothing if none apply.
+     *
+     * @return the action that will be done by the animal
+     */
+    @Override
+    public Action playTurn(ActionList actions, Action lastAction, GameMap map, Display display) {
+
+        if (!this.hasAbility(AbilityInjector.getColdResistant())){
+            this.modifyAttribute(Attribute.WARMTH, ActorAttributeOperation.DECREASE,1);
+        }
+
+        this.modifyAttribute(Attribute.HYDRATION, ActorAttributeOperation.DECREASE,1);
+
+        if (!this.isConscious()){
+            this.unconscious(map);
+            return ActionInjector.getDoNothingAction();
+        }
+
+        for (Behaviour behaviour : behaviours.values()) {
+            Action action = behaviour.generateAction(this, map);
+            if (action != null)
+                return action;
+        }
+        return ActionInjector.getDoNothingAction();
+    }
 
     /**
      * Returns a list of actions that another actor （player） can perform on this actor.
@@ -98,6 +140,10 @@ public abstract class Animal extends NonPlayerActor implements Tameable {
         }
         return actions;
     }
+
+    public abstract Animal copy();
+
+
 
     /**
      * Tame the animal based on the given actor.
@@ -144,5 +190,20 @@ public abstract class Animal extends NonPlayerActor implements Tameable {
     @Override
     public boolean isOwner(Actor actor) {
         return this.owner == actor;
+    }
+
+    @Override
+    public boolean isConscious(){
+        return this.getAttribute(BaseAttributes.HEALTH) > MIN_HEALTH &&
+                this.getAttribute(Attribute.HYDRATION) > MIN_HYDRATION &&
+                this.getAttribute(Attribute.WARMTH) > MIN_WARMTH;
+    }
+
+    @Override
+    public String toString() {
+        return super.toString() + " with Warmth ("
+                + this.getAttribute(Attribute.WARMTH) + "/" + this.getMaximumAttribute(Attribute.WARMTH) + ")"
+                + " Hydration ("
+                + this.getAttribute(Attribute.HYDRATION) + "/" + this.getMaximumAttribute(Attribute.HYDRATION) + ")";
     }
 }
