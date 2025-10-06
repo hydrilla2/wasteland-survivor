@@ -54,9 +54,8 @@ public class Bow extends GameWeaponItem implements Coatable {
      */
     @Override
     public ActionList allowableActions(Actor owner, GameMap map) {
-        ActionList actions = super.allowableActions(owner, map);
+        ActionList actions = new ActionList();
         Location here = map.locationOf(owner);
-        if (here == null) return actions;
 
         List<Location> inRange = here.getNearbyLocations(RANGE);
         for (Location loc : inRange) {
