@@ -83,6 +83,7 @@ public class Axe extends GameWeaponItem implements Coatable{
 
     /**
      * Executes an axe attack, with a chance to cause bleeding.
+     * If there is a coating, its coating effect is applied.
      *
      * @param attacker the actor performing the attack
      * @param target   the actor being attacked

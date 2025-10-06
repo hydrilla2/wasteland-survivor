@@ -28,5 +28,11 @@ public interface Coating {
      */
     public void coated(Actor actor);
 
+    /**
+     * Applies the effect of this coating on a target actor within the game map.
+     *
+     * @param target the {@link Actor} affected by the coating's effect
+     * @param map the current {@link GameMap} context
+     */
     public void applyEffect(Actor target, GameMap map);
 }
