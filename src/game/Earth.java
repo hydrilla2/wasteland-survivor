@@ -62,49 +62,6 @@ public class Earth extends World {
     }
 
     /**
-     * Spawns weapons on the map at random locations
-     *
-     * @param gameMap the map to spawn weapons on
-     */
-    private void spawnWeapons(GameMap gameMap) {
-        // Spawn some Axes (display char 'p')
-        for (int i = 0; i < 3; i++) {
-            Location randomLocation = getRandomGroundLocation(gameMap);
-            randomLocation.addItem(new game.weapon.Axe());
-        }
-
-        // Spawn some Torches (display char 'y')
-        for (int i = 0; i < 3; i++) {
-            Location randomLocation = getRandomGroundLocation(gameMap);
-            randomLocation.addItem(new game.weapon.Torch());
-        }
-
-        // Spawn some Bows (display char 'c')
-        for (int i = 0; i < 3; i++) {
-            Location randomLocation = getRandomGroundLocation(gameMap);
-            randomLocation.addItem(new game.weapon.Bow());
-        }
-    }
-
-    /**
-     * Gets a random passable ground location on the map
-     *
-     * @param gameMap the map to get a location from
-     * @return a random location with passable ground
-     */
-    private Location getRandomGroundLocation(GameMap gameMap) {
-        Random random = new Random();
-        Location location;
-        do {
-            int x = random.nextInt(gameMap.getXRange().max());
-            int y = random.nextInt(gameMap.getYRange().max());
-            location = gameMap.at(x, y);
-        } while (!location.getGround().canActorEnter(null) || !location.getItems().isEmpty());
-
-        return location;
-    }
-
-    /**
      * Constructs and initializes the game world.
      *
      * Registering ground symbols with their respective ground types
