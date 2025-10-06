@@ -1,6 +1,7 @@
 package game.interfaces;
 
 import edu.monash.fit2099.engine.actors.Actor;
+import edu.monash.fit2099.engine.positions.GameMap;
 import game.ability.ItemAbility;
 
 /**
@@ -26,4 +27,6 @@ public interface Coating {
      * @param actor the {@link Actor} that receives the coating
      */
     public void coated(Actor actor);
+
+    public void applyEffect(Actor target, GameMap map);
 }

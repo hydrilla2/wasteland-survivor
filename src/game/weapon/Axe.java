@@ -33,18 +33,6 @@ public class Axe extends GameWeaponItem implements Coatable{
     /** The coating currently applied to this axe, if any. */
     private Coating currentCoating;
 
-    /** Duration (in turns) for poison effect. */
-    private final int POISON_DURATION = 3;
-
-    /** Damage dealt per turn by poison effect. */
-    private final int POISON_DAMAGE = 10;
-
-    /** Duration (in turns) for frostbite effect. */
-    private final int FROSTBITE_DURATION = 3;
-
-    /** Damage dealt per turn by frostbite effect. */
-    private final int FROSTBITE_DAMAGE = 1;
-
     /** Probability (in %) that the axe will inflict bleeding. */
     private int CHANCE_TO_BLEEDING = 50;
 
@@ -115,19 +103,7 @@ public class Axe extends GameWeaponItem implements Coatable{
             target.addStatus(StatusInjector.getBleedingStatus());
         }
 
-        if(this.hasAbility(AbilityInjector.getPoison())){
-
-            Location locationOfTarget = map.locationOf(target);
-            Poissonable PoissonableTarget = locationOfTarget.getActorAs(Poissonable.class);
-            target.addStatus(StatusInjector.getPoissonateStatus(PoissonableTarget,POISON_DURATION,POISON_DAMAGE));
-        }
-
-        if (this.hasAbility(AbilityInjector.getFrostbite()) && !target.hasAbility(AbilityInjector.getColdResistant())){
-            Location locationOfTarget = map.locationOf(target);
-            Frostable FrostableTarget =
-                    locationOfTarget.getActorAs(Frostable.class);
-            target.addStatus(StatusInjector.getFrostbiteStatus(FrostableTarget,FROSTBITE_DURATION,FROSTBITE_DAMAGE));
-        }
+        currentCoating.applyEffect(target, map);
 
         return result;
     }

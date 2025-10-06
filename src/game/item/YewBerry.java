@@ -3,9 +3,14 @@ package game.item;
 import edu.monash.fit2099.engine.actors.Actor;
 import edu.monash.fit2099.engine.actors.attributes.ActorAttributeOperation;
 import edu.monash.fit2099.engine.actors.attributes.BaseAttributes;
+import edu.monash.fit2099.engine.positions.GameMap;
+import edu.monash.fit2099.engine.positions.Location;
 import game.ability.ItemAbility;
 import game.injector.AbilityInjector;
+import game.injector.StatusInjector;
 import game.interfaces.Coating;
+import game.interfaces.Frostable;
+import game.interfaces.Poissonable;
 
 
 /**
@@ -16,6 +21,12 @@ import game.interfaces.Coating;
  * @since 2025-09-11
  */
 public class YewBerry extends Fruit implements Coating{
+
+    /** Duration (in turns) for poison effect. */
+    private final int POISON_DURATION = 3;
+
+    /** Damage dealt per turn by poison effect. */
+    private final int POISON_DAMAGE = 10;
 
     /** The poisoning ability associated with the Yew Berry. */
     ItemAbility ability = AbilityInjector.getPoison();
@@ -64,5 +75,9 @@ public class YewBerry extends Fruit implements Coating{
         return ability;
     }
 
-
+    public void applyEffect(Actor target, GameMap map) {
+        Location locationOfTarget = map.locationOf(target);
+        Poissonable PoissonableTarget = locationOfTarget.getActorAs(Poissonable.class);
+        target.addStatus(StatusInjector.getPoissonateStatus(PoissonableTarget,POISON_DURATION,POISON_DAMAGE));
+    }
 }

@@ -21,18 +21,6 @@ public class Bow extends GameWeaponItem implements Coatable {
     /** The coating currently applied to this bow, if any. */
     private Coating currentCoating;
 
-    /** Duration (in turns) for poison effect. */
-    private final int POISON_DURATION = 3;
-
-    /** Damage dealt per turn by poison effect. */
-    private final int POISON_DAMAGE = 10;
-
-    /** Duration (in turns) for frostbite effect. */
-    private final int FROSTBITE_DURATION = 3;
-
-    /** Damage dealt per turn by frostbite effect. */
-    private final int FROSTBITE_DAMAGE = 1;
-
     /** the attack range */
     private final int RANGE = 3;
 
@@ -43,7 +31,7 @@ public class Bow extends GameWeaponItem implements Coatable {
      * The bow has no coating applied upon creation.
      */
     public Bow() {
-        super("Bow", 'c', 5, "shoots", 25);
+        super("Bow", 'c', 5, "shoots", 100);
         this.currentCoating = null;
     }
 
@@ -75,14 +63,8 @@ public class Bow extends GameWeaponItem implements Coatable {
             Actor target = loc.getActor();
             if (target == null || target == owner) continue;
 
-            int dx = Math.abs(loc.x() - here.x());
-            int dy = Math.abs(loc.y() - here.y());
-            int manhattan = dx + dy;
+            actions.add(new AttackAction(target, loc.toString(), this));
 
-            // Add ranged options for distance 2..3 (skip adjacent which parent already added)
-            if (manhattan > 1 && manhattan <= RANGE) {
-                actions.add(new AttackAction(target, loc.toString(), this));
-            }
         }
 
         List<Coating> coatingItems = owner.getItemInventoryAs(Coating.class);
@@ -122,19 +104,7 @@ public class Bow extends GameWeaponItem implements Coatable {
         String result = String.format("%s %s %s for %d damage with %s",
                 attacker, this.verb, target, this.damage, this);
 
-        if(this.hasAbility(AbilityInjector.getPoison())){
-
-            Location locationOfTarget = map.locationOf(target);
-            Poissonable PoissonableTarget = locationOfTarget.getActorAs(Poissonable.class);
-            target.addStatus(StatusInjector.getPoissonateStatus(PoissonableTarget,POISON_DURATION,POISON_DAMAGE));
-        }
-
-        if (this.hasAbility(AbilityInjector.getFrostbite()) && !target.hasAbility(AbilityInjector.getColdResistant())){
-            Location locationOfTarget = map.locationOf(target);
-            Frostable FrostableTarget =
-                    locationOfTarget.getActorAs(Frostable.class);
-            target.addStatus(StatusInjector.getFrostbiteStatus(FrostableTarget,FROSTBITE_DURATION,FROSTBITE_DAMAGE));
-        }
+        currentCoating.applyEffect(target, map);
 
         return result;
     }
