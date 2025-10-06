@@ -103,7 +103,9 @@ public class Axe extends GameWeaponItem implements Coatable{
             target.addStatus(StatusInjector.getBleedingStatus());
         }
 
-        currentCoating.applyEffect(target, map);
+        if (currentCoating != null) {
+            currentCoating.applyEffect(target, map);
+        }
 
         return result;
     }

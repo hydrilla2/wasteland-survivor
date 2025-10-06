@@ -104,7 +104,9 @@ public class Bow extends GameWeaponItem implements Coatable {
         String result = String.format("%s %s %s for %d damage with %s",
                 attacker, this.verb, target, this.damage, this);
 
-        currentCoating.applyEffect(target, map);
+        if (currentCoating != null) {
+            currentCoating.applyEffect(target, map);
+        }
 
         return result;
     }
