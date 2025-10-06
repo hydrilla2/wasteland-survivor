@@ -63,7 +63,7 @@ public class Wolf extends Animal implements Frostable, Poissonable {
     public void frostbitten(int damage) {
         this.modifyAttribute(Attribute.WARMTH,
                 ActorAttributeOperation.DECREASE,damage);
-        System.out.println(this + " is frostbitten, decreasing warmth level " +
+        display.println(this + " is frostbitten, decreasing warmth level " +
                 "by " + damage + "!");
     }
 
@@ -75,6 +75,6 @@ public class Wolf extends Animal implements Frostable, Poissonable {
     @Override
     public void poissonate(int damage){
         this.hurt(damage);
-        System.out.println(this + " takes " + damage + " poisson damage!");
+        display.println(this + " takes " + damage + " poisson damage!");
     }
 }

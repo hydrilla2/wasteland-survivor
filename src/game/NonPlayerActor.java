@@ -30,7 +30,7 @@ public abstract class NonPlayerActor extends Actor implements Flammable {
      */
     private Map<Integer, Behaviour> behaviours = new TreeMap<>();
 
-
+    protected final Display display = new Display();
 
     /**
      * The constructor of the NonPlayerActor class.
@@ -102,7 +102,6 @@ public abstract class NonPlayerActor extends Actor implements Flammable {
     public void burn(int damage){
         this.hurt(damage);
 
-        Display display = new Display();
         display.println(this + " is burned, losing " + damage + " HP.");
     }
 }
