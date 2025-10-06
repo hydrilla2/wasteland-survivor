@@ -19,7 +19,7 @@ import game.weapon.Bite;
  * @version 1.0
  * @since 2025-09-10
  */
-public class Wolf extends Animal implements Flammable,Frostable, Poissonable {
+public class Wolf extends Animal implements Frostable, Poissonable {
 
     /**
      * Creates a Wolf with default HP and attack and wander behaviours and hostile to the player with bite intrinsic weapon.
@@ -53,17 +53,6 @@ public class Wolf extends Animal implements Flammable,Frostable, Poissonable {
     @Override
     public Animal copy() {
         return new Wolf();
-    }
-
-    /**
-     * Applies burn damage to the Wolf.
-     *
-     * @param damage the amount of damage to be applied
-     */
-    @Override
-    public void burn(int damage) {
-        this.hurt(damage);
-        System.out.println(this + " takes " + damage + " burn damage!");
     }
 
     /**

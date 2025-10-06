@@ -101,5 +101,8 @@ public abstract class NonPlayerActor extends Actor implements Flammable {
     @Override
     public void burn(int damage){
         this.hurt(damage);
+
+        Display display = new Display();
+        display.println(this + " is burned, losing " + damage + " HP.");
     }
 }

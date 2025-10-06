@@ -19,7 +19,7 @@ import game.weapon.Claw;
  * @version 1.0
  * @since 2025-09-10
  */
-public class Bear extends Animal implements Flammable, Frostable,Poissonable {
+public class Bear extends Animal implements Frostable,Poissonable {
 
     /**
      * Creates a Bear with default HP and attack and wander behaviours and hostile
@@ -54,17 +54,6 @@ public class Bear extends Animal implements Flammable, Frostable,Poissonable {
     @Override
     public Animal copy(){
         return new Bear();
-    }
-
-    /**
-     * Applies burn damage to the Bear.
-     *
-     * @param damage the amount of damage to be applied
-     */
-    @Override
-    public void burn(int damage) {
-        this.hurt(damage);
-        System.out.println(this + " takes " + damage + " burn damage!");
     }
 
     /**
