@@ -1,5 +1,6 @@
 package game.ground;
 
+import edu.monash.fit2099.engine.GameEngineException;
 import edu.monash.fit2099.engine.actors.Actor;
 import edu.monash.fit2099.engine.positions.Ground;
 import edu.monash.fit2099.engine.positions.Location;
@@ -64,7 +65,7 @@ public class Cave extends Ground implements Spawnable {
             currentLocation.addActor(spawnedAnimal);
             System.out.println(spawnedAnimal + " has been spawned at " + this.getClass().getSimpleName() + " in " + currentLocation);
 
-        } catch (edu.monash.fit2099.engine.GameEngineException e) {
+        } catch (GameEngineException e) {
             System.out.println("Can't spawn animals because the Cave is occupied!!");
         }
     }
