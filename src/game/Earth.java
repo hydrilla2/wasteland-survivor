@@ -144,34 +144,6 @@ public class Earth extends World {
         this.addGameMap(forest);
         mapNames.put(forest, "Forest");
 
-        System.out.println("DEBUG: Added all weapons to player inventory for testing");
-
-        // Add weapons as items to locations
-        try {
-            Axe axe = new Axe();
-            forest.at(4, 1).addItem(axe);
-            System.out.println("DEBUG: Added Axe at (4,1)");
-
-            Torch torch = new Torch();
-            forest.at(5, 1).addItem(torch);
-            System.out.println("DEBUG: Added Torch at (5,1)");
-
-            Bow bow = new Bow();
-            forest.at(6, 1).addItem(bow);
-            System.out.println("DEBUG: Added Bow at (6,1)");
-
-            // Check if items were actually added
-            System.out.println("DEBUG: Items at (4,1): " + forest.at(4,1).getItems().size());
-            System.out.println("DEBUG: Items at (5,1): " + forest.at(5,1).getItems().size());
-            System.out.println("DEBUG: Items at (6,1): " + forest.at(6,1).getItems().size());
-
-        } catch (Exception e) {
-            System.out.println("ERROR adding weapons: " + e.getMessage());
-            e.printStackTrace();
-        }
-
-        System.out.println("DEBUG: REQ3 setup complete!");
-
         // Plains map setup
         List<String> map2 = Arrays.asList(
                 ".................T.......",
@@ -202,7 +174,7 @@ public class Earth extends World {
 
         GameFactory.registerTeleportLocations(forest, plains);
 
-    // REQ2: ANIMAL SPAWNER INITIALIZATION
+        // REQ2: ANIMAL SPAWNER INITIALIZATION
         GameFactory.registerSpawnAnimals(forest, plains);
 
     }
