@@ -3,10 +3,9 @@ package game.statefulCreature;
 import edu.monash.fit2099.engine.actions.ActionList;
 import edu.monash.fit2099.engine.actors.Actor;
 import edu.monash.fit2099.engine.positions.GameMap;
-import game.animal.NonPlayerActor;
+import game.NonPlayerActor;
 import game.injector.AbilityInjector;
 import game.injector.ActionInjector;
-import game.injector.StatusInjector;
 import game.state.State;
 
 /**
