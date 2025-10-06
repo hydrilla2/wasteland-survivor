@@ -26,11 +26,10 @@ public class Bear extends Animal implements Flammable, Frostable,Poissonable {
      * to the player with bite intrinsic weapon.
      */
     public Bear() {
-        super("Bear", 'B', 200, 0.4);
+        super("Bear", 'B',200, 0.4);
         this.enableAbility(AbilityInjector.getCanAttack());
         this.enableAbility(AbilityInjector.getCanBeAttacked());
         this.enableAbility(AbilityInjector.getHostileToPlayer());
-        this.enableAbility(AbilityInjector.getCanBeSpawn());
         this.setIntrinsicWeapon(new Claw());
         this.addBehaviour(2, BehaviourInjector.getAttackBehaviour());
         this.addBehaviour(3, BehaviourInjector.getWanderBehaviour());

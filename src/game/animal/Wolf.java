@@ -29,7 +29,6 @@ public class Wolf extends Animal implements Flammable,Frostable, Poissonable {
         this.enableAbility(AbilityInjector.getCanAttack());
         this.enableAbility(AbilityInjector.getCanBeAttacked());
         this.enableAbility(AbilityInjector.getHostileToPlayer());
-        this.enableAbility(AbilityInjector.getCanBeSpawn());
         this.setIntrinsicWeapon(new Bite());
         this.addBehaviour(2, BehaviourInjector.getAttackBehaviour());
         this.addBehaviour(3, BehaviourInjector.getWanderBehaviour());

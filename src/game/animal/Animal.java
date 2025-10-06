@@ -61,6 +61,7 @@ public abstract class Animal extends NonPlayerActor implements Tameable {
     public Animal(String name, char displayChar, int hitPoints, double tameProbability) {
         super(name,displayChar,hitPoints);
         this.tameProbability = tameProbability;
+        this.enableAbility(AbilityInjector.getCanBeSpawn());
 
     }
 
