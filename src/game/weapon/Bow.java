@@ -103,7 +103,7 @@ public class Bow extends GameWeaponItem implements Coatable {
         String result = String.format("%s %s %s for %d damage with %s",
                 attacker, this.verb, target, this.damage, this);
 
-        if (currentCoating != null) {
+        if (hasCoating()) {
             currentCoating.applyEffect(target, map);
         }
 
@@ -111,23 +111,22 @@ public class Bow extends GameWeaponItem implements Coatable {
     }
 
     /**
-     * Returns the current coating applied to this weapon.
+     * Check if there is coating applied to this weapon.
      *
-     * @return the current {@link Coating}, or {@code null} if none is applied
+     * @return true if there is coating applied to this weapon,
+     *          false otherwise
      */
     @Override
-    public Coating getCurrentCoating() {
-        return currentCoating;
+    public boolean hasCoating() {
+        return currentCoating != null;
     }
 
     /**
      * Removes the specified ability from this item.
-     *
-     * @param ability the {@link ItemAbility} to remove
      */
     @Override
-    public void removeAbility(ItemAbility ability) {
-        this.disableAbility(ability);
+    public void removeAbility() {
+        this.disableAbility(currentCoating.getAbility());
     }
 
     /**
@@ -149,7 +148,7 @@ public class Bow extends GameWeaponItem implements Coatable {
     @Override
     public String toString() {
         if (currentCoating != null) {
-            return super.toString() + " ( " +currentCoating.getAbility() + " effect"+
+            return super.toString() + " (" +currentCoating.getAbility() + " effect"+
                     ")";
         }
         return super.toString();
