@@ -8,7 +8,6 @@ import game.interfaces.Frostable;
 import game.interfaces.Poissonable;
 import game.status.BleedingStatus;
 import game.status.Burning;
-import game.status.StateStatus;
 import game.status.*;
 import game.status.Frostbite;
 import game.status.Poissonate;
@@ -65,17 +64,6 @@ public final class StatusInjector {
     public static Status getHealingStatus(Actor actor,int duration,int healingPoint){
         return new Healing(actor,duration,healingPoint);
     }
-
-
-    /**
-     * Creates a state status for a StatefulCreature.
-     *
-     * @param creature the creature whose state will be managed
-     * @return a new StateStatus
-     */
-    public static Status getStateStatus(StatefulCreature creature){
-        return new StateStatus(creature);
-        }
 
     /**
      * Creates a state status for a StatefulCreature.
