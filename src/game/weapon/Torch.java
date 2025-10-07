@@ -21,10 +21,10 @@ import game.status.Burning;
 public class Torch extends GameWeaponItem implements Igniter {
 
     /** The damage dealt per turn by the {@link Burning} status. */
-    private static final int BURN_DAMAGE_PER_TURN = 3;
+    private final int BURN_DAMAGE_PER_TURN = 3;
 
     /** The duration (in turns) for which the {@link Burning} status persists. */
-    private static final int BURN_DURATION = 7;
+    private final int BURN_DURATION = 7;
 
     /**
      * Constructs a {@code Torch} weapon with fixed damage, hit rate, and verb.

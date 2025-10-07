@@ -7,6 +7,7 @@ import edu.monash.fit2099.engine.actors.Behaviour;
 import edu.monash.fit2099.engine.displays.Display;
 import edu.monash.fit2099.engine.positions.GameMap;
 import game.injector.ActionInjector;
+import game.interfaces.Bleedable;
 import game.interfaces.Flammable;
 
 import java.util.Map;
@@ -23,7 +24,7 @@ import java.util.TreeMap;
  * @version 1.0
  * @since 2025-10-01
  */
-public abstract class NonPlayerActor extends Actor implements Flammable {
+public abstract class NonPlayerActor extends Actor implements Flammable, Bleedable {
 
     /**
      * the behaviour based on the priority
@@ -103,5 +104,21 @@ public abstract class NonPlayerActor extends Actor implements Flammable {
         this.hurt(damage);
 
         display.println(this + " is burned, losing " + damage + " HP.");
+    }
+
+    /**
+     * Applies bleed damage to this actor, simulating sustained blood loss from weapons like the {@link game.weapon.Axe}.
+     * <p>
+     * This method is typically invoked once per turn by {@link game.status.BleedingStatus}.
+     * It reduces the actor’s hit points and displays a bleeding message.
+     * </p>
+     *
+     * @param damage the amount of bleed damage to apply
+     */
+    @Override
+    public void bleed(int damage){
+        this.hurt(damage);
+
+        display.println(this + " is bleeding, losing " + damage + " HP.");
     }
 }

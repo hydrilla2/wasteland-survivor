@@ -2,6 +2,7 @@ package game.injector;
 
 import edu.monash.fit2099.engine.actors.Actor;
 import edu.monash.fit2099.engine.capabilities.Status;
+import game.interfaces.Bleedable;
 import game.statefulCreature.StatefulCreature;
 import game.interfaces.Flammable;
 import game.interfaces.Frostable;
@@ -50,8 +51,8 @@ public final class StatusInjector {
      *
      * @return a new instance of {@link BleedingStatus}
      */
-    public static Status getBleedingStatus(){
-        return new BleedingStatus();
+    public static Status getBleedingStatus(Bleedable bleedable, int damagePerTick, int duration){
+        return new BleedingStatus(bleedable,damagePerTick,duration);
     }
 
     /**

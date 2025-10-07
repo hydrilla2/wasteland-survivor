@@ -39,6 +39,13 @@ public class Axe extends GameWeaponItem implements Coatable{
     /** Probability (in %) that the axe will inflict bleeding. */
     private int CHANCE_TO_BLEEDING = 50;
 
+    /** Damage dealt per tick when bleeding is inflicted. */
+    private final int BLEEDING_DAMAGE_PER_TURN = 10;
+
+    /** Number of turns the bleeding effect lasts. */
+    private final int BLEEDING_DURATION = 2;
+
+
     /**
      * Constructs a new {@code Axe} instance with predefined attributes:
      * 15 base damage, 75% hit chance, and a 50% chance to cause bleeding.
@@ -103,8 +110,9 @@ public class Axe extends GameWeaponItem implements Coatable{
         String result = String.format("%s %s %s for %d damage ", attacker, verb(), target, damage);
 
         // 50% chance to cause bleeding
-        if (this.isBled()) {
-            target.addStatus(StatusInjector.getBleedingStatus());
+        Bleedable bleedable = target.asCapability(Bleedable.class).orElse(null);
+        if (this.isBled() && bleedable != null) {
+            target.addStatus(StatusInjector.getBleedingStatus(bleedable,BLEEDING_DAMAGE_PER_TURN,BLEEDING_DURATION));
         }
 
         if (hasCoating()) {
