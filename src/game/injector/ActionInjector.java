@@ -7,7 +7,6 @@ import edu.monash.fit2099.engine.actions.MoveActorAction;
 import edu.monash.fit2099.engine.actors.Actor;
 import edu.monash.fit2099.engine.items.Item;
 import edu.monash.fit2099.engine.items.PickUpAction;
-import edu.monash.fit2099.engine.positions.Ground;
 import edu.monash.fit2099.engine.positions.Location;
 import game.action.*;
 import game.animal.Tameable;
@@ -156,15 +155,4 @@ public final class ActionInjector {
         return new AbsorbHealthAction(target,absorbHealthPoint,direction);
     }
 
-    /**
-     * Creates an action to change the ground at a location.
-     *
-     * @param originalGround the current ground
-     * @param newGround the new ground to set
-     * @param action description of the action
-     * @return a new CreateGroundAction
-     */
-    public static Action getCreateGroundAction(Ground originalGround, Ground newGround, String action){
-        return new CreateGroundAction(originalGround,newGround,action);
-    }
 }
