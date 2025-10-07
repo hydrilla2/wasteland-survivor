@@ -27,6 +27,13 @@ public class TeleCircle extends Ground implements Teleportable, Igniter {
     /** Chance of malfunction (0-1) */
     private static final double MALFUNCTION_CHANCE = 0;
 
+    /** Turns that the ignited fire will last */
+    private static final int FIRE_EXIST_TURN = 3;
+    /** Damage of burning of the ignited fire will inflict on the actor */
+    private static final int FIRE_BURNING_DAMAGE = 5;
+    /** Turns of burning caused by the ignited fire last on the actor */
+    private static final int FIRE_BURNING_TURN = 5;
+
     /**
      * Constructor for TeleCircle.
      * Initializes with the display character 'O' and name "Teleportation circle".
@@ -102,6 +109,6 @@ public class TeleCircle extends Ground implements Teleportable, Igniter {
         int index = (int)(Math.random() * nearby.size());
         Location chosen = nearby.get(index);
         //can print strings of fire being added if needed
-        chosen.setGround(new Fire(3,5,5));
+        chosen.setGround(new Fire(FIRE_EXIST_TURN, FIRE_BURNING_DAMAGE, FIRE_BURNING_TURN));
     }
 }

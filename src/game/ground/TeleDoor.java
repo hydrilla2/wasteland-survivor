@@ -27,6 +27,13 @@ public class TeleDoor extends Ground implements Teleportable, Igniter {
     /** Locations that it can teleport to */
     private final ArrayList<Location> locations = new ArrayList<>();
 
+    /** Turns that the ignited fire will last */
+    private static final int FIRE_EXIST_TURN = 3;
+    /** Damage of burning of the ignited fire will inflict on the actor */
+    private static final int FIRE_BURNING_DAMAGE = 5;
+    /** Turns of burning caused by the ignited fire last on the actor */
+    private static final int FIRE_BURNING_TURN = 5;
+
     /**
      * Constructor for TeleDoor.
      * Initializes with the display character '#' and name "Tele-door".
@@ -100,7 +107,7 @@ public class TeleDoor extends Ground implements Teleportable, Igniter {
         List<Location> nearby = destination.getNearbyLocations(1);
         for (Location nearbyLocation: nearby) {
             //can print strings of fire being added if needed
-            nearbyLocation.setGround(new Fire(3,5,5));
+            nearbyLocation.setGround(new Fire(FIRE_EXIST_TURN, FIRE_BURNING_DAMAGE, FIRE_BURNING_TURN));
         }
     }
 }
