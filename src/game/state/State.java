@@ -1,5 +1,8 @@
 package game.state;
 
+import edu.monash.fit2099.engine.GameEntity;
+import edu.monash.fit2099.engine.capabilities.Status;
+import edu.monash.fit2099.engine.positions.Location;
 import game.statefulCreature.StatefulCreature;
 
 import java.util.Random;
@@ -10,13 +13,12 @@ import java.util.Random;
  * Each state can apply and remove effects and determine the next state
  * based on random chance.
  */
-public abstract class State {
+public abstract class State implements Status {
 
     /** The creature that owns this state */
     protected final StatefulCreature stateOwner;
 
-    /** Random generator for state transitions */
-    private static final Random random = new Random();
+    private boolean active = true;
 
     /**
      * Constructor
@@ -27,6 +29,22 @@ public abstract class State {
         this.stateOwner = stateOwner;
     }
 
+    @Override
+    public void tickStatus(GameEntity currEntity, Location location) {
+        this.applyEffect(currEntity,location);
+        this.nextState();
+    }
+
+    @Override
+    public boolean isStatusActive() {
+        this.removeEffect();
+        return active;
+    }
+
+    protected void deActive(){
+        active = false;
+    }
+
     /**
      * Changes the next state based on a random percentage.
      */
@@ -35,12 +53,14 @@ public abstract class State {
     /**
      * Removes the effects of this state from the creature.
      */
-    public abstract void removeEffect();
+    public void removeEffect(){
+
+    }
 
     /**
      * Applies the effects of this state to the creature.
      */
-    public abstract void applyEffect();
+    public abstract void applyEffect(GameEntity currEntity, Location location);
 
     /**
      * Generates a random percentage (0-99) for state transitions.
@@ -48,6 +68,7 @@ public abstract class State {
      * @return a random integer between 0 and 99
      */
     public int randomPercentage(){
+        Random random = new Random();
         return random.nextInt(100);
     }
 

@@ -1,11 +1,9 @@
 package game.state;
 
-import edu.monash.fit2099.engine.actors.Behaviour;
+import edu.monash.fit2099.engine.GameEntity;
+import edu.monash.fit2099.engine.positions.Location;
 import game.ground.Dirt;
-import game.injector.AbilityInjector;
-import game.injector.BehaviourInjector;
 import game.statefulCreature.StatefulCreature;
-import game.status.Status;
 
 /**
  * A state representing destruction.
@@ -15,8 +13,6 @@ import game.status.Status;
  */
 public class DestroyState extends State {
 
-    private final Behaviour behaviour = BehaviourInjector.getCreateGroundBehaviour(new Dirt(),"destroys");
-    private final Status status = AbilityInjector.getCreateGround();
     public static final int VERDANT_STATE_PERCENTAGE = 50;
     public static final int DRAINING_STATE_PERCENTAGE = 75;
 
@@ -36,26 +32,18 @@ public class DestroyState extends State {
         int roll = randomPercentage();
 
         if (roll < VERDANT_STATE_PERCENTAGE) {
-            this.stateOwner.switchState(new VerdantState(this.stateOwner));
+            this.stateOwner.switchStatus(new VerdantState(this.stateOwner));
+            this.deActive();
         } else if (roll < DRAINING_STATE_PERCENTAGE) {
-            this.stateOwner.switchState(new DrainingState(this.stateOwner,50));
+            this.stateOwner.switchStatus(new DrainingState(this.stateOwner));
+            this.deActive();
         }
-    }
-
-    /**
-     * Removes the effects of this state from the creature.
-     */
-    @Override
-    public void removeEffect() {
-        this.stateOwner.disableAbility(status);
-        this.stateOwner.removeBehaviour(1,behaviour);
     }
 
     /**
      * Applies the effects of this state to the creature.
      */
-    public void applyEffect(){
-        this.stateOwner.enableAbility(status);
-        this.stateOwner.addBehaviour(1,behaviour);
+    public void applyEffect(GameEntity gameEntity, Location location){
+        location.setGround(new Dirt());
     }
 }

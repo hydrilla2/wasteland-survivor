@@ -1,11 +1,11 @@
 package game.state;
 
-import edu.monash.fit2099.engine.actors.Behaviour;
+import edu.monash.fit2099.engine.GameEntity;
+import edu.monash.fit2099.engine.positions.Location;
+import game.ability.Abilities;
 import game.injector.AbilityInjector;
-import game.injector.BehaviourInjector;
 import game.plant.HealingTree;
 import game.statefulCreature.StatefulCreature;
-import game.status.Status;
 
 /**
  * A state representing a verdant, healthy environment.
@@ -15,8 +15,8 @@ import game.status.Status;
  */
 public class VerdantState extends State{
 
-    private final Behaviour behaviour = BehaviourInjector.getCreateGroundBehaviour(new HealingTree(),"plants");
-    private final Status status = AbilityInjector.getCreateGround();
+    private final Abilities canBeAttacked = AbilityInjector.getCanBeAttacked();
+    private final Abilities canAttack = AbilityInjector.getCanAttack();
     public static final int DESTROY_STATE_PERCENTAGE = 50;
     public static final int DRAINING_STATE_PERCENTAGE = 75;
 
@@ -33,30 +33,32 @@ public class VerdantState extends State{
      * Changes the next state based on a random percentage.
      */
     public void nextState(){
-        int roll = randomPercentage();
+        int roll = this.randomPercentage();
 
         if (roll < DESTROY_STATE_PERCENTAGE) {
-            this.stateOwner.switchState(new DestroyState(this.stateOwner));
+            this.stateOwner.switchStatus(new DestroyState(this.stateOwner));
+            this.deActive();
         } else if (roll < DRAINING_STATE_PERCENTAGE) {
-            this.stateOwner.switchState(new DrainingState(this.stateOwner,50));
+            this.stateOwner.switchStatus(new DrainingState(this.stateOwner));
+            this.deActive();
         }
     }
 
     /**
      * Removes the effects of this state from the creature.
      */
-    @Override
-    public void removeEffect() {
-        this.stateOwner.disableAbility(status);
-        this.stateOwner.removeBehaviour(1,behaviour);
+    public void removeEffect(){
+        this.stateOwner.enableAbility(canBeAttacked);
+        this.stateOwner.enableAbility(canAttack);
     }
 
     /**
      * Applies the effects of this state to the creature.
      */
     @Override
-    public void applyEffect(){
-        this.stateOwner.enableAbility(status);
-        this.stateOwner.addBehaviour(1,behaviour);
+    public void applyEffect(GameEntity gameEntity, Location location){
+        this.stateOwner.disableAbility(canBeAttacked);
+        this.stateOwner.disableAbility(canAttack);
+        location.setGround(new HealingTree());
     }
 }
