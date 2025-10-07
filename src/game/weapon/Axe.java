@@ -108,11 +108,12 @@ public class Axe extends GameWeaponItem implements Coatable{
         }
 
         target.hurt(damage);
-        String result = String.format("%s %s %s for %d damage and causes bleeding!", attacker, verb(), target, damage);
+        String result = String.format("%s %s %s for %d damage", attacker, verb(), target, damage);
 
         // 50% chance to cause bleeding
         if (rand.nextInt(100) < CHANCE_TO_BLEEDING) {
             target.addStatus(StatusInjector.getBleedingStatus());
+            result += " and causes bleeding!";
         }
 
         if(this.hasAbility(AbilityInjector.getPoison())){
@@ -128,6 +129,7 @@ public class Axe extends GameWeaponItem implements Coatable{
                     locationOfTarget.getActorAs(Frostable.class);
             target.addStatus(StatusInjector.getFrostbiteStatus(FrostableTarget,FROSTBITE_DURATION,FROSTBITE_DAMAGE));
         }
+        //currentcoating.applycoatingeffect
 
         return result;
     }
