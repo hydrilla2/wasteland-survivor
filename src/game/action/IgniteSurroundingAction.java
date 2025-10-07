@@ -17,6 +17,22 @@ import java.util.List;
  */
 public class IgniteSurroundingAction extends Action {
 
+    /** Number of turns the ignited fire exits on the map. */
+    private final int fireExistTurn;
+
+    /** The damage value of ignited fire. */
+    private final int fireBurningDamage;
+
+    /** The damage per turn while burning. */
+    private final int fireBurningTurn;
+
+
+    public IgniteSurroundingAction(int fireExistTurn, int fireBurningDamage, int fireBurningTurn) {
+        this.fireExistTurn = fireExistTurn;
+        this.fireBurningDamage = fireBurningDamage;
+        this.fireBurningTurn = fireBurningTurn;
+    }
+
     /**
      * Perform the Action that can ignite the surrounding.
      *
@@ -29,7 +45,7 @@ public class IgniteSurroundingAction extends Action {
         List<Location> nearby = map.locationOf(actor).getNearbyLocations(1);
         for (Location nearbyLocation: nearby) {
             //can print strings of fire being added if needed
-            nearbyLocation.setGround(new Fire());
+            nearbyLocation.setGround(new Fire(fireExistTurn, fireBurningDamage, fireBurningTurn));
         }
         return actor + " ignited their surroundings on fire.";
     }

@@ -16,6 +16,21 @@ import game.injector.ActionInjector;
  */
 public class IgniteSurroundingBehaviour implements Behaviour {
 
+    /** Number of turns the ignited fire exits on the map. */
+    private final int fireExistTurn;
+
+    /** The damage value of ignited fire. */
+    private final int fireBurningDamage;
+
+    /** The damage per turn while burning. */
+    private final int fireBurningTurn;
+
+    public IgniteSurroundingBehaviour(int fireExistTurn, int fireBurningDamage, int fireBurningTurn) {
+        this.fireExistTurn = fireExistTurn;
+        this.fireBurningDamage = fireBurningDamage;
+        this.fireBurningTurn = fireBurningTurn;
+    }
+
     /**
      * Returns an IgniteSurroundingAction to ignite the surroundings,
      * if the actor has the ability CanIgnite Surrounding,
@@ -28,7 +43,7 @@ public class IgniteSurroundingBehaviour implements Behaviour {
     @Override
     public Action generateAction(Actor actor, GameMap map) {
         if (actor.hasAbility(AbilityInjector.getCanIgniteSurrounding())){
-            return ActionInjector.getIgniteSurroundingAction();
+            return ActionInjector.getIgniteSurroundingAction(fireExistTurn, fireBurningDamage, fireBurningTurn);
         }
 
         return null;

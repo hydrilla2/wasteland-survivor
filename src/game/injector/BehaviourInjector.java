@@ -99,7 +99,7 @@ public final class BehaviourInjector {
     /**
      * Creates a behaviour to ignite surroundings on fire
      */
-    public static Behaviour getIgniteSurroundingBehaviour(){
-        return new IgniteSurroundingBehaviour();
+    public static Behaviour getIgniteSurroundingBehaviour(int fireExistTurn, int fireBurningDamage, int fireBurningTurn){
+        return new IgniteSurroundingBehaviour(fireExistTurn, fireBurningDamage, fireBurningTurn);
     }
 }

@@ -13,6 +13,13 @@ import game.weapon.DragonBreath;
  */
 public class Dragon extends StatefulCreature{
 
+    /** Turns that the ignited fire will last */
+    private static final int FIRE_EXIST_TURN = 3;
+    /** Damage of burning of the ignited fire will inflict on the actor */
+    private static final int FIRE_BURNING_DAMAGE = 5;
+    /** Turns of burning caused by the ignited fire last on the actor */
+    private static final int FIRE_BURNING_TURN = 5;
+
     /**
      * Constructor of the Dragon class
      */
@@ -26,7 +33,8 @@ public class Dragon extends StatefulCreature{
         this.setIntrinsicWeapon(new DragonBreath());
 
         this.addBehaviour(2, BehaviourInjector.getAttackBehaviour());
-        this.addBehaviour(3, BehaviourInjector.getIgniteSurroundingBehaviour());
+        this.addBehaviour(3, BehaviourInjector.getIgniteSurroundingBehaviour(FIRE_EXIST_TURN,
+                FIRE_BURNING_DAMAGE, FIRE_BURNING_TURN));
         this.addBehaviour(22, BehaviourInjector.getWanderBehaviour());
 
         this.initState(new FireState(this));

@@ -184,7 +184,8 @@ public final class ActionInjector {
         return new TeleportAction(teleportable, source, destination, malfunctionChance);
     }
 
-    public static Action getIgniteSurroundingAction() {return new IgniteSurroundingAction();}
+    public static Action getIgniteSurroundingAction(int fireExistTurn, int fireBurningDamage, int fireBurningTurn) {
+        return new IgniteSurroundingAction(fireExistTurn, fireBurningDamage, fireBurningTurn);}
 
     /**
      * Creates an action to absorb health from a target.
