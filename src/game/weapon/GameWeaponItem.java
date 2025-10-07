@@ -89,7 +89,7 @@ public abstract class GameWeaponItem extends Item implements Weapon {
     public String attack(Actor attacker, Actor target, GameMap map) {
 
         // Check for miss
-        if (rand.nextInt(100) >= this.hitRate) {
+        if (!isHit()) {
             return attacker + " misses " + target + " with " + this;
         }
 
@@ -128,5 +128,14 @@ public abstract class GameWeaponItem extends Item implements Weapon {
      */
     public int chanceToHit() {
         return this.hitRate;
+    }
+
+    /**
+     *return true if the weapon meets the probability to hit the target
+     *
+     * @return boolean
+     */
+    public boolean isHit(){
+        return rand.nextInt(100) <= this.hitRate;
     }
 }

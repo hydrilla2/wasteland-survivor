@@ -27,6 +27,9 @@ import java.util.List;
  * <p>
  * This weapon prioritises strong damage with a chance of applying a bleed effect.
  *
+ *  * @author Farida Aiad
+ *  * @version 1.0
+ *  * @since 2025-10-3
  */
 public class Axe extends GameWeaponItem implements Coatable{
 
@@ -92,7 +95,7 @@ public class Axe extends GameWeaponItem implements Coatable{
      */
     @Override
     public String attack(Actor attacker, Actor target, GameMap map) {
-        if (!(rand.nextInt(100) <= chanceToHit())) {
+        if (!this.isHit()) {
             return attacker + " misses " + target + " with " + this;
         }
 
@@ -100,7 +103,7 @@ public class Axe extends GameWeaponItem implements Coatable{
         String result = String.format("%s %s %s for %d damage and causes bleeding!", attacker, verb(), target, damage);
 
         // 50% chance to cause bleeding
-        if (rand.nextInt(100) < CHANCE_TO_BLEEDING) {
+        if (this.isBled()) {
             target.addStatus(StatusInjector.getBleedingStatus());
         }
 
@@ -153,5 +156,14 @@ public class Axe extends GameWeaponItem implements Coatable{
                     ")";
         }
         return super.toString();
+    }
+
+    /**
+     *return true if the weapon meets the probability to hit the bleeding effect
+     *
+     * @return boolean
+     */
+    public boolean isBled(){
+        return rand.nextInt(100) <= CHANCE_TO_BLEEDING;
     }
 }
