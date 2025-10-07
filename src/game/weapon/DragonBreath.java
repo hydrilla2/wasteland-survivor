@@ -5,7 +5,9 @@ import edu.monash.fit2099.engine.positions.GameMap;
 import edu.monash.fit2099.engine.weapons.IntrinsicWeapon;
 import game.injector.AbilityInjector;
 import game.interfaces.Flammable;
+import game.interfaces.Frostable;
 import game.status.Burning;
+import game.status.Frostbite;
 
 
 /**
@@ -56,7 +58,12 @@ public class DragonBreath extends IntrinsicWeapon {
         }
 
         if (attacker.hasAbility(AbilityInjector.getCanFrostbiteTarget())) {
-            result += ", it frostbites " + target;
+            Frostable frostableTarget = target.asCapability(Frostable.class).orElse(null);
+            if (frostableTarget != null){
+                target.addStatus(new Frostbite(frostableTarget, FROSTBITE_DURATION, FROSTBITE_DAMAGE));
+                result += ", it frostbites " + target;
+            }
+
         }
 
         return result;
