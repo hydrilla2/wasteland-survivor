@@ -100,7 +100,7 @@ public class Axe extends GameWeaponItem implements Coatable{
         }
 
         target.hurt(damage);
-        String result = String.format("%s %s %s for %d damage and causes bleeding!", attacker, verb(), target, damage);
+        String result = String.format("%s %s %s for %d damage ", attacker, verb(), target, damage);
 
         // 50% chance to cause bleeding
         if (this.isBled()) {

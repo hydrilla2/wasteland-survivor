@@ -59,6 +59,7 @@ public final class ActionInjector {
     public static Action getCoatingAction(Coatable weapon, Coating coating) {
         return new CoatingAction(weapon, coating);
     }
+
     /**
      * Creates a ConsumeAction for consuming a given Consumable.
      *
