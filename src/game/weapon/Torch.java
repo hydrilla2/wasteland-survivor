@@ -16,6 +16,13 @@ public class Torch extends GameWeaponItem implements Igniter {
     private static final int BURN_DAMAGE_PER_TURN = 3;
     private static final int BURN_DURATION = 7;
 
+    /** Turns that the ignited fire will last */
+    private static final int FIRE_EXIST_TURN = 5;
+    /** Damage of burning of the ignited fire will inflict on the actor */
+    private static final int FIRE_BURNING_DAMAGE = 5;
+    /** Turns of burning caused by the ignited fire last on the actor */
+    private static final int FIRE_BURNING_TURN = 5;
+
     public Torch() {
         super("Torch", 'y', 10, "burns", 50);
     }
@@ -25,7 +32,7 @@ public class Torch extends GameWeaponItem implements Igniter {
     public void igniteSurrounding(Location location) {
         for (Exit exit : location.getExits()) {
             Location adjacent = exit.getDestination();
-            adjacent.setGround(new Fire());
+            adjacent.setGround(new Fire(FIRE_EXIST_TURN, FIRE_BURNING_DAMAGE, FIRE_BURNING_TURN));
         }
     }
 
