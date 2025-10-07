@@ -6,6 +6,7 @@ import game.animal.Animal;
 import game.injector.AbilityInjector;
 
 import java.util.ArrayList;
+import java.util.Random;
 
 /**
  * This abstract class is responsible to handle Animal spawning logic in
@@ -35,7 +36,7 @@ public abstract class CreatureSpawner {
     /**
      * Random number generator for probabilistic spawning.
      */
-    protected static final java.util.Random RNG = new java.util.Random();
+    protected static final Random RNG = new Random();
 
     /**
      * List of animal that can be spawned by this spawner.

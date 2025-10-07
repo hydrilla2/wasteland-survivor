@@ -31,7 +31,7 @@ public abstract class GameWeaponItem extends Item implements Weapon {
     protected final int hitRate;
 
     /** Shared random number generator for hit calculations. */
-    protected final Random rand = new java.util.Random();
+    protected final Random rand = new Random();
 
     /**
      * Constructs a weapon with specified stats.
