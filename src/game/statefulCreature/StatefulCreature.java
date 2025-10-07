@@ -3,12 +3,12 @@ package game.statefulCreature;
 import edu.monash.fit2099.engine.actions.Action;
 import edu.monash.fit2099.engine.actions.ActionList;
 import edu.monash.fit2099.engine.actors.Actor;
-import edu.monash.fit2099.engine.capabilities.Status;
 import edu.monash.fit2099.engine.displays.Display;
 import edu.monash.fit2099.engine.positions.GameMap;
 import game.NonPlayerActor;
 import game.injector.AbilityInjector;
 import game.injector.ActionInjector;
+import game.state.State;
 
 /**
  * A creature that has a state which can change over time.
@@ -16,8 +16,8 @@ import game.injector.ActionInjector;
  */
 public abstract class StatefulCreature extends NonPlayerActor {
 
-    private Status currentStatus;
-    private Status nextStatus;
+    private State currentState;
+    private State nextState;
     private boolean isChangeState = false;
 
     /**
@@ -36,19 +36,19 @@ public abstract class StatefulCreature extends NonPlayerActor {
      *
      * @param initial the initial state given for creature
      */
-    public void initStatus(Status initial) {
-        this.nextStatus = initial;
-        this.changeStatus();
+    public void initStatus(State initial) {
+        this.nextState = initial;
+        this.changeState();
     }
 
     /**
      * Switches the creature to a new state, removing the effects of the current state
      * and applying the effects of the new state.
      *
-     * @param newStatus the new state to switch to
+     * @param newState the new state to switch to
      */
-    public void switchStatus(Status newStatus){
-        this.nextStatus = newStatus;
+    public void switchState(State newState){
+        this.nextState = newState;
         this.isChangeState = true;
     }
 
@@ -56,10 +56,10 @@ public abstract class StatefulCreature extends NonPlayerActor {
      * Change to a new state and apply the effect
      *
      */
-    private void changeStatus(){
-        this.currentStatus = this.nextStatus;
-        this.addStatus(this.currentStatus);
-        this.nextStatus = null;
+    private void changeState(){
+        this.currentState = this.nextState;
+        this.addStatus(this.currentState);
+        this.nextState = null;
         this.isChangeState = false;    }
 
     /**
@@ -69,7 +69,7 @@ public abstract class StatefulCreature extends NonPlayerActor {
      */
     @Override
     public String toString() {
-        return super.toString() + " (" + this.currentStatus + ")";
+        return super.toString() + " (" + this.currentState + ")";
     }
 
 
@@ -106,8 +106,8 @@ public abstract class StatefulCreature extends NonPlayerActor {
     @Override
     public Action playTurn(ActionList actions, Action lastAction, GameMap map, Display display) {
         if (isChangeState){
-            display.println(this + " changes from " + this.currentStatus + " to " + this.nextStatus);
-            this.changeStatus();
+            display.println(this + " changes from " + this.currentState + " to " + this.nextState);
+            this.changeState();
         }
         Action action = super.playTurn(actions, lastAction, map, display);
         return action;

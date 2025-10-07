@@ -34,10 +34,10 @@ public class DrainingState extends State{
         int roll = randomPercentage();
 
         if (roll < VERDANT_STATE_PERCENTAGE) {
-            this.stateOwner.switchStatus(new VerdantState(this.stateOwner));
+            this.stateOwner.switchState(new VerdantState(this.stateOwner));
             this.deActive();
         } else if (roll < DESTROY_STATE_PERCENTAGE) {
-            this.stateOwner.switchStatus(new DestroyState(this.stateOwner));
+            this.stateOwner.switchState(new DestroyState(this.stateOwner));
             this.deActive();
         }
     }
