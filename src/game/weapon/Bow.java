@@ -6,32 +6,34 @@ import edu.monash.fit2099.engine.positions.GameMap;
 import edu.monash.fit2099.engine.positions.Location;
 import game.ability.ItemAbility;
 import game.action.AttackAction;
-import game.injector.AbilityInjector;
 import game.injector.ActionInjector;
-import game.injector.StatusInjector;
 import game.interfaces.Coatable;
 import game.interfaces.Coating;
-import game.interfaces.Frostable;
-import game.interfaces.Poissonable;
 import java.util.List;
 
-/** Bow: 5 dmg, 25% hit; melee via parent + ranged up to Manhattan distance 3. */
+/**
+ * Bow: 5 dmg, 25% hit; melee via parent + ranged up to Manhattan distance 3.
+ *
+ * @author Farida
+ * @version 2.0
+ * @since 2025-09-29
+ */
 public class Bow extends GameWeaponItem implements Coatable {
 
     /** The coating currently applied to this bow, if any. */
     private Coating currentCoating;
 
-    /** the attack range */
-    private final int RANGE = 3;
+    /** The attack range */
+    private static final int RANGE = 3;
 
     /**
      * Constructs a {@code Bow} with default properties:
-     * 5 base damage, 100% hit chance, and a maximum range of 3 tiles.
+     * 5 base damage, 25% hit chance, and a maximum range of 3 tiles.
      * <p>
      * The bow has no coating applied upon creation.
      */
     public Bow() {
-        super("Bow", 'c', 5, "shoots", 100);
+        super("Bow", 'c', 5, "shoots", 25);
         this.currentCoating = null;
     }
 
@@ -41,7 +43,7 @@ public class Bow extends GameWeaponItem implements Coatable {
      * @param ability the {@link ItemAbility} to enable
      */
     @Override
-    public void addAbility(ItemAbility ability){
+    public void addAbility(ItemAbility ability) {
         this.enableAbility(ability);
     }
 
@@ -64,11 +66,10 @@ public class Bow extends GameWeaponItem implements Coatable {
             if (target == null || target == owner) continue;
 
             actions.add(new AttackAction(target, loc.toString(), this));
-
         }
 
         List<Coating> coatingItems = owner.getItemInventoryAs(Coating.class);
-        for(Coating coatingItem: coatingItems){
+        for (Coating coatingItem : coatingItems) {
             actions.add(ActionInjector.getCoatingAction(this, coatingItem));
         }
 
@@ -83,10 +84,10 @@ public class Bow extends GameWeaponItem implements Coatable {
     /**
      * Executes a bow attack and applies any relevant coating-based effects.
      * <p>
-     * The attack always succeeds based on the bow's hit chance (100%),
-     * dealing 5 base damage and possibly inflicting additional effects
+     * The attack has a 25% hit chance, dealing 5 base damage and possibly
+     * inflicting additional coating effects if a coating is applied.
      *
-     * * @param attacker the {@link Actor} performing the attack
+     * @param attacker the {@link Actor} performing the attack
      * @param target   the {@link Actor} being attacked
      * @param map      the {@link GameMap} context
      * @return a description of the attack result
@@ -100,11 +101,14 @@ public class Bow extends GameWeaponItem implements Coatable {
         // Deal damage
         target.hurt(this.damage);
 
-        // Build result string (can be extended by subclasses)
+        // Build result string
         String result = String.format("%s %s %s for %d damage with %s",
                 attacker, this.verb, target, this.damage, this);
 
-        currentCoating.applyEffect(target, map);
+        // Apply coating effect if present (CRITICAL FIX: null check)
+        if (currentCoating != null) {
+            currentCoating.applyEffect(target, map);
+        }
 
         return result;
     }
@@ -148,10 +152,8 @@ public class Bow extends GameWeaponItem implements Coatable {
     @Override
     public String toString() {
         if (currentCoating != null) {
-            return super.toString() + " ( " +currentCoating.getAbility() + " effect"+
-                    ")";
+            return super.toString() + " ( " + currentCoating.getAbility() + " effect)";
         }
         return super.toString();
-}
-
+    }
 }

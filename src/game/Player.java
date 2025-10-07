@@ -12,30 +12,22 @@ import edu.monash.fit2099.engine.displays.Menu;
 import game.attribute.Attribute;
 import game.injector.AbilityInjector;
 import game.injector.ActionInjector;
+import game.interfaces.Bleedable;
 import game.interfaces.Flammable;
-import game.item.*;
 import game.weapon.BareFist;
 
 /**
  * Class representing the Player.
+ *
  * @author Adrian Kristanto
  * @modified Tan Ying Bin, Tan Le Han
- * @version 1.0
+ * @version 2.0
  * @since 2025-09-08
  */
-public class Player extends Actor implements Flammable {
+public class Player extends Actor implements Flammable, Bleedable {
 
-    /**
-     * The min value of the health of player
-     */
     public static final int MIN_HEALTH = 0;
-    /**
-     * The min value of the hydration of player
-     */
     public static final int MIN_HYDRATION = 0;
-    /**
-     * The min value of the warmth of player
-     */
     public static final int MIN_WARMTH = 0;
 
     /**
@@ -50,7 +42,7 @@ public class Player extends Actor implements Flammable {
      *   <li>Has Ability to be Attacked</li>
      *   <li>Has Ability to Tame</li>
      * </ul>
-     * </p>
+     *
      * @param name        Name to call the player in the UI
      * @param displayChar Character to represent the player in the UI
      * @param hitPoints   Player's starting number of hitpoints
@@ -61,76 +53,37 @@ public class Player extends Actor implements Flammable {
         this.enableAbility(AbilityInjector.getCanAttack());
         this.enableAbility(AbilityInjector.getCanBeAttacked());
         this.enableAbility(AbilityInjector.getCanTame());
-        this.addNewStatistic(Attribute.HYDRATION,new BaseActorAttribute(20));
-        this.addNewStatistic(Attribute.WARMTH,new BaseActorAttribute(30));
+        this.addNewStatistic(Attribute.HYDRATION, new BaseActorAttribute(20));
+        this.addNewStatistic(Attribute.WARMTH, new BaseActorAttribute(30));
     }
 
-    /**
-     * Select and return an action to perform on the current turn.
-     *
-     * Each turn:
-     * <ul>
-     *   <li>Continues the last action if applicable.</li>
-     *   <li>Decreases hydration and warmth by 1.</li>
-     *   <li>Handles unconscious state if one of hydration or warmth reaches zero.</li>
-     *   <li>Displays the player's current information.</li>
-     *   <li>Returns a chosen action via {@link Menu}.</li>
-     * </ul>
-     *
-     *
-     * @param actions collection of possible Actions for this Actor
-     * @param lastAction The Action this Actor took last turn. Can do
-     * interesting things in conjunction with Action.getNextAction()
-     * @param map the map containing the Actor
-     * @param display the I/O object to which messages may be written
-     * @return the Action to be performed
-     */
     @Override
     public Action playTurn(ActionList actions, Action lastAction, GameMap map, Display display) {
-
         // Handle multi-turn Actions
         if (lastAction.getNextAction() != null)
             return lastAction.getNextAction();
 
         // return/print the console menu
         Menu menu = new Menu(actions);
+        this.modifyAttribute(Attribute.HYDRATION, ActorAttributeOperation.DECREASE, 1);
+        this.modifyAttribute(Attribute.WARMTH, ActorAttributeOperation.DECREASE, 1);
 
-        this.modifyAttribute(Attribute.HYDRATION, ActorAttributeOperation.DECREASE,1);
-        this.modifyAttribute(Attribute.WARMTH, ActorAttributeOperation.DECREASE,1);
-
-        if (!this.isConscious()){
+        if (!this.isConscious()) {
             this.unconscious(map);
             return ActionInjector.getDoNothingAction();
         }
 
         display.print(this.showInformation());
-
         return menu.showMenu(this, display);
     }
 
-    /**
-     * Concetenate the information of player
-     *
-     * @return A string value about the information of player
-     */
-    public String showInformation(){
+    public String showInformation() {
         String result = this + "\n";
-        result += "Hydration: " + this.getAttribute(Attribute.HYDRATION)+ "\n";
-        result += "Warmth: " + this.getAttribute(Attribute.WARMTH)+ "\n";
+        result += "Hydration: " + this.getAttribute(Attribute.HYDRATION) + "\n";
+        result += "Warmth: " + this.getAttribute(Attribute.WARMTH) + "\n";
         return result;
     }
 
-    /**
-     * Determines whether the player is conscious.
-     *
-     * The player conscious if:
-     *
-     * BaseAttributes.HEALTH > MIN_HEALTH
-     * Attribute.HYDRATION > MIN_HYDRATION
-     * Attribute.WARMTH > MIN_WARMTH
-     *
-     * @return true if the player is conscious; false otherwise
-     */
     @Override
     public boolean isConscious() {
         return this.getAttribute(BaseAttributes.HEALTH) > MIN_HEALTH
@@ -144,8 +97,21 @@ public class Player extends Actor implements Flammable {
      * @param damage the amount of damage to be applied
      */
     @Override
-    public void burn(int damage){
+    public void burn(int damage) {
         this.hurt(damage);
+        Display display = new Display();
+        display.println(this + " is burned, losing " + damage + " HP.");
     }
 
+    /**
+     * Applies bleed damage to the Player.
+     *
+     * @param damage the amount of damage to be applied
+     */
+    @Override
+    public void bleed(int damage) {
+        this.hurt(damage);
+        Display display = new Display();
+        display.println(this + " is bleeding, losing " + damage + " HP.");
+    }
 }

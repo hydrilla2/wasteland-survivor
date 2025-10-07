@@ -7,6 +7,7 @@ import edu.monash.fit2099.engine.actors.Behaviour;
 import edu.monash.fit2099.engine.displays.Display;
 import edu.monash.fit2099.engine.positions.GameMap;
 import game.injector.ActionInjector;
+import game.interfaces.Bleedable;
 import game.interfaces.Flammable;
 
 import java.util.Map;
@@ -18,26 +19,22 @@ import java.util.TreeMap;
  * NonPlayerActors are NPC of the game where they can
  * use behaviours to generate the actions in each turn.
  *
- *
  * @author Tan Le Han
- * @version 1.0
+ * @version 2.0
  * @since 2025-10-01
  */
-public abstract class NonPlayerActor extends Actor implements Flammable {
+public abstract class NonPlayerActor extends Actor implements Flammable, Bleedable {
 
     /**
      * the behaviour based on the priority
      */
     private Map<Integer, Behaviour> behaviours = new TreeMap<>();
 
-
-
     /**
      * The constructor of the NonPlayerActor class.
      *
      * @param name        the name of the Actor
-     * @param displayChar the character that will represent the Actor in the
-     *                    display
+     * @param displayChar the character that will represent the Actor in the display
      * @param hitPoints   the Actor's starting hit points
      */
     public NonPlayerActor(String name, char displayChar, int hitPoints) {
@@ -56,8 +53,8 @@ public abstract class NonPlayerActor extends Actor implements Flammable {
     /**
      * Adds a behaviour to the animal based on the priority.
      *
-     * @param priority   the level of priority
-     * @param behaviour  the added behaviour
+     * @param priority  the level of priority
+     * @param behaviour the added behaviour
      */
     public void addBehaviour(int priority, Behaviour behaviour) {
         this.behaviours.put(priority, behaviour);
@@ -66,11 +63,11 @@ public abstract class NonPlayerActor extends Actor implements Flammable {
     /**
      * Removes a behaviour to the animal based on the priority.
      *
-     * @param priority   the level of priority
-     * @param behaviour  the removed behaviour
+     * @param priority  the level of priority
+     * @param behaviour the removed behaviour
      */
     public void removeBehaviour(int priority, Behaviour behaviour) {
-        this.behaviours.remove(priority,behaviour);
+        this.behaviours.remove(priority, behaviour);
     }
 
     /**
@@ -80,7 +77,7 @@ public abstract class NonPlayerActor extends Actor implements Flammable {
      */
     @Override
     public Action playTurn(ActionList actions, Action lastAction, GameMap map, Display display) {
-        if (lastAction != null){
+        if (lastAction != null) {
             if (lastAction.getNextAction() != null)
                 return lastAction.getNextAction();
         }
@@ -99,10 +96,21 @@ public abstract class NonPlayerActor extends Actor implements Flammable {
      * @param damage the amount of damage to be applied
      */
     @Override
-    public void burn(int damage){
+    public void burn(int damage) {
         this.hurt(damage);
-
         Display display = new Display();
         display.println(this + " is burned, losing " + damage + " HP.");
+    }
+
+    /**
+     * Applies bleed damage to the NonPlayerActor.
+     *
+     * @param damage the amount of damage to be applied
+     */
+    @Override
+    public void bleed(int damage) {
+        this.hurt(damage);
+        Display display = new Display();
+        display.println(this + " is bleeding, losing " + damage + " HP.");
     }
 }

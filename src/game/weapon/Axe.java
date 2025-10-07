@@ -3,44 +3,50 @@ package game.weapon;
 import edu.monash.fit2099.engine.actions.ActionList;
 import edu.monash.fit2099.engine.actors.Actor;
 import edu.monash.fit2099.engine.positions.GameMap;
-import edu.monash.fit2099.engine.positions.Location;
-import game.injector.AbilityInjector;
 import game.injector.StatusInjector;
 import game.interfaces.*;
 import game.ability.ItemAbility;
 import game.injector.ActionInjector;
-import game.status.BleedingStatus;
 
 import java.util.List;
 
 /**
- * Axe — a melee weapon defined in Assignment 2 REQ3.
+ * Axe: 15 dmg, 75% hit rate; melee-only weapon with a 50% chance to inflict
+ * <b>BleedingStatus</b> (10 dmg/turn for 2 turns, stackable).
  * <p>
- * Characteristics:
+ * Features:
  * <ul>
- *   <li><b>Base Damage:</b> 15</li>
+ *   <li><b>Damage:</b> 15 per hit</li>
  *   <li><b>Hit Chance:</b> 75%</li>
- *   <li><b>Bleed Effect:</b> 50% chance to inflict {@link BleedingStatus},
- *       causing 10 damage per turn for 2 turns (stackable)</li>
- *   <li>Can only target adjacent actors</li>
+ *   <li><b>Status Effect:</b> 50% chance to cause Bleeding on Bleedable targets</li>
+ *   <li><b>Range:</b> Melee (adjacent only)</li>
+ *   <li><b>Special:</b> Can be coated with effects like snow for bonus behavior</li>
  * </ul>
- * <p>
- * This weapon prioritises strong damage with a chance of applying a bleed effect.
  *
+ * <p>This weapon extends {@link GameWeaponItem} and implements {@link Coatable}, allowing
+ * it to interact with coating effects (e.g. Snow, Fire).</p>
+ *
+ * @author Farida
+ * @version 2.0
+ * @since 2025-09-29
  */
-public class Axe extends GameWeaponItem implements Coatable{
+public class Axe extends GameWeaponItem implements Coatable {
 
     /** The coating currently applied to this axe, if any. */
     private Coating currentCoating;
 
     /** Probability (in %) that the axe will inflict bleeding. */
-    private int CHANCE_TO_BLEEDING = 50;
+    private static final int CHANCE_TO_BLEEDING = 50;
+
+    /** Bleeding damage per turn. */
+    private static final int BLEED_DAMAGE = 10;
+
+    /** Bleeding duration in turns. */
+    private static final int BLEED_DURATION = 2;
 
     /**
      * Constructs a new {@code Axe} instance with predefined attributes:
      * 15 base damage, 75% hit chance, and a 50% chance to cause bleeding.
-     * <p>
-     * Initially, the axe has no coating applied.
      */
     public Axe() {
         super("Axe", 'p', 15, "chops", 75);
@@ -48,28 +54,34 @@ public class Axe extends GameWeaponItem implements Coatable{
     }
 
     /**
-     * Adds an ability to this weapon (e.g., a coating effect such as poison or frostbite).
+     * Adds an ability to this weapon (e.g., a coating effect).
      *
      * @param ability the {@link ItemAbility} to enable on this weapon
      */
     @Override
-    public void addAbility(ItemAbility ability){
+    public void addAbility(ItemAbility ability) {
         this.enableAbility(ability);
     }
 
     /**
-     * Provides melee attack actions against adjacent actors.
+     * Provides melee attack actions against adjacent actors and coating options.
+     * <p>
+     * This includes:
+     * <ul>
+     *   <li>Default melee attacks from {@link GameWeaponItem}</li>
+     *   <li>Actions to apply coatings (from held or ground sources)</li>
+     * </ul>
      *
      * @param owner the actor holding the axe
      * @param map   the current map
-     * @return a list of allowable attack actions
+     * @return a list of allowable attack and coating actions
      */
     @Override
     public ActionList allowableActions(Actor owner, GameMap map) {
         ActionList actions = super.allowableActions(owner, map);
 
         List<Coating> coatingItems = owner.getItemInventoryAs(Coating.class);
-        for(Coating coatingItem: coatingItems){
+        for (Coating coatingItem : coatingItems) {
             actions.add(ActionInjector.getCoatingAction(this, coatingItem));
         }
 
@@ -82,7 +94,7 @@ public class Axe extends GameWeaponItem implements Coatable{
     }
 
     /**
-     * Executes an axe attack, with a chance to cause bleeding.
+     * Executes an axe attack, with a chance to cause bleeding and apply coating effects.
      *
      * @param attacker the actor performing the attack
      * @param target   the actor being attacked
@@ -96,22 +108,29 @@ public class Axe extends GameWeaponItem implements Coatable{
         }
 
         target.hurt(damage);
-        String result = String.format("%s %s %s for %d damage and causes bleeding!", attacker, verb(), target, damage);
+        String result = String.format("%s %s %s for %d damage", attacker, verb(), target, damage);
 
-        // 50% chance to cause bleeding
+        // 50% chance to cause bleeding if target is Bleedable
         if (rand.nextInt(100) < CHANCE_TO_BLEEDING) {
-            target.addStatus(StatusInjector.getBleedingStatus());
+            Bleedable bleedable = target.asCapability(Bleedable.class).orElse(null);
+            if (bleedable != null) {
+                target.addStatus(StatusInjector.getBleedingStatus(bleedable, BLEED_DAMAGE, BLEED_DURATION));
+                result += " and causes bleeding!";
+            }
         }
 
-        currentCoating.applyEffect(target, map);
+        // Apply coating effect if present
+        if (currentCoating != null) {
+            currentCoating.applyEffect(target, map);
+        }
 
         return result;
     }
 
     /**
-     * Gets the current coating applied to this item.
+     * Returns the current coating applied to this item.
      *
-     * @return the current {@link Coating}
+     * @return the current {@link Coating} effect, or {@code null} if none
      */
     @Override
     public Coating getCurrentCoating() {
@@ -119,7 +138,7 @@ public class Axe extends GameWeaponItem implements Coatable{
     }
 
     /**
-     * Removes the specified ability from this item.
+     * Removes a specific ability from this item (e.g., a coating effect).
      *
      * @param ability the {@link ItemAbility} to remove
      */
@@ -129,7 +148,7 @@ public class Axe extends GameWeaponItem implements Coatable{
     }
 
     /**
-     * Sets the current coating of this item.
+     * Sets a new coating to this axe, replacing any existing one.
      *
      * @param coating the {@link Coating} to apply
      */
@@ -139,16 +158,15 @@ public class Axe extends GameWeaponItem implements Coatable{
     }
 
     /**
-     * Returns a string representation of this item.
-     * If a coating is applied, its effect is included in the string.
+     * Returns a readable string representation of this item.
+     * Includes coating details if active.
      *
-     * @return a string describing this item, including its coating if present
+     * @return a string describing this item and its coating (if any)
      */
     @Override
     public String toString() {
         if (currentCoating != null) {
-            return super.toString() + " ( " +currentCoating.getAbility() + " effect"+
-                    ")";
+            return super.toString() + " (" + currentCoating.getAbility() + " effect)";
         }
         return super.toString();
     }
