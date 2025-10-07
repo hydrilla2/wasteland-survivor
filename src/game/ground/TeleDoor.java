@@ -100,7 +100,7 @@ public class TeleDoor extends Ground implements Teleportable, Igniter {
         List<Location> nearby = destination.getNearbyLocations(1);
         for (Location nearbyLocation: nearby) {
             //can print strings of fire being added if needed
-            nearbyLocation.setGround(new Fire());
+            nearbyLocation.setGround(new Fire(3,5,5));
         }
     }
 }
