@@ -6,6 +6,7 @@ import edu.monash.fit2099.engine.actors.Actor;
 import edu.monash.fit2099.engine.actors.Behaviour;
 import edu.monash.fit2099.engine.actors.attributes.ActorAttributeOperation;
 import edu.monash.fit2099.engine.actors.attributes.BaseAttributes;
+import edu.monash.fit2099.engine.capabilities.Status;
 import edu.monash.fit2099.engine.items.Item;
 import edu.monash.fit2099.engine.displays.Display;
 import edu.monash.fit2099.engine.positions.GameMap;
@@ -62,7 +63,7 @@ public abstract class Animal extends NonPlayerActor implements Tameable {
         super(name,displayChar,hitPoints);
         this.tameProbability = tameProbability;
         this.enableAbility(AbilityInjector.getCanBeSpawn());
-
+        this.addStatus(StatusInjector.getSurvivalAttritionStatus(this));
     }
 
     /**
@@ -79,9 +80,12 @@ public abstract class Animal extends NonPlayerActor implements Tameable {
      */
     @Override
     public Action playTurn(ActionList actions, Action lastAction, GameMap map, Display display) {
-
-        this.addStatus(StatusInjector.getSurvivalAttritionStatus(this));
-
+        /*
+        if(!this.hasAbility(AbilityInjector.getColdResistant())){
+            this.modifyAttribute(Attribute.WARMTH, ActorAttributeOperation.DECREASE, 1);
+        }
+        this.modifyAttribute(Attribute.HYDRATION, ActorAttributeOperation.DECREASE, 1);
+        */
         if (!this.isConscious()){
             this.unconscious(map);
             return ActionInjector.getDoNothingAction();
