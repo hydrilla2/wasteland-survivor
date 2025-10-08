@@ -74,7 +74,7 @@ public class SpawnableGround extends Ground implements Spawnable {
     public void spawnAnimal(Location location){
         int randomNum = RNG.nextInt(inventory.size());
 
-        Actor spawnedAnimal = inventory.get(randomNum).copy();
+        Animal spawnedAnimal = inventory.get(randomNum).copy();
 
         try {
             location.addActor(spawnedAnimal);

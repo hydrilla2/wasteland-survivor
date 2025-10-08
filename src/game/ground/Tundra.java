@@ -33,7 +33,7 @@ public class Tundra extends SpawnableGround {
      * Probability (in percentage) that a spawn attempt succeeds
      * when triggered by the {@link game.status.Spawning} status.
      */
-    private final int PROBABILITY_TO_BE_SPAWN = 30;
+    private final int PROBABILITY_TO_BE_SPAWN = 5;
 
     /**
      * Additional maximum health points granted to tundra-spawned animals.
@@ -53,9 +53,10 @@ public class Tundra extends SpawnableGround {
     }
 
     /**
-     * Retrieves the next animal to be spawned, as determined by the {@link TundraSpawner}.
+     * Randomly spawns an {@link Animal} instance from this ground's internal pool
+     * onto the specified {@link Location}.
      *
-     * @return an {@link Animal} to spawn, or {@code null} if no animal should spawn this tick
+     * @param location the {@link Location} at which to spawn the new animal
      */
     @Override
     public void spawnAnimal(Location location){
