@@ -38,7 +38,5 @@ public class Dragon extends StatefulCreature{
                 FIRE_BURNING_DAMAGE, FIRE_BURNING_TURN)));
         this.addBehaviour(22, BehaviourInjector.getWanderBehaviour());
 
-        this.initState(new FireState(this));
-        this.addStatus(StatusInjector.getStateStatus(this));
     }
 }

@@ -1,5 +1,7 @@
 package game.state;
 
+import edu.monash.fit2099.engine.GameEntity;
+import edu.monash.fit2099.engine.positions.Location;
 import game.injector.AbilityInjector;
 import game.statefulCreature.StatefulCreature;
 
@@ -28,6 +30,7 @@ public class IceState extends State{
 
         if (roll < PROB_TO_GROW) {
             this.stateOwner.switchState(new GrowState(this.stateOwner));
+            this.deActive();
         }
     }
 
@@ -45,7 +48,7 @@ public class IceState extends State{
      * used when the state has been switched to this(IceState).
      */
     @Override
-    public void applyEffect() {
+    public void applyEffect(GameEntity gameEntity, Location location) {
         stateOwner.enableAbility(AbilityInjector.getCanFrostbiteTarget());
     }
 }

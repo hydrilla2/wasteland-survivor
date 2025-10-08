@@ -1,7 +1,9 @@
 package game.state;
 
+import edu.monash.fit2099.engine.GameEntity;
 import edu.monash.fit2099.engine.actors.attributes.ActorAttributeOperation;
 import edu.monash.fit2099.engine.actors.attributes.BaseAttributes;
+import edu.monash.fit2099.engine.positions.Location;
 import game.statefulCreature.StatefulCreature;
 
 /**
@@ -33,18 +35,11 @@ public class GrowState extends State{
 
         if (roll < PROB_TO_ICE) {
             this.stateOwner.switchState(new IceState(this.stateOwner));
+            this.deActive();
         } else if (roll < PROB_TO_FIRE) {
             this.stateOwner.switchState(new FireState(this.stateOwner));
+            this.deActive();
         }
-    }
-
-    /**
-     * Remove the Effect of the GrowState for the stateful creature,
-     * used when this state has been switched to another state.
-     */
-    @Override
-    public void removeEffect() {
-
     }
 
     /**
@@ -52,7 +47,7 @@ public class GrowState extends State{
      * used when the state has been switched to this(GrowState).
      */
     @Override
-    public void applyEffect() {
+    public void applyEffect(GameEntity gameEntity, Location location) {
         this.stateOwner.modifyStatsMaximum(
                 BaseAttributes.HEALTH,
                 ActorAttributeOperation.INCREASE,

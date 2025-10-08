@@ -1,5 +1,7 @@
 package game.state;
 
+import edu.monash.fit2099.engine.GameEntity;
+import edu.monash.fit2099.engine.positions.Location;
 import game.injector.AbilityInjector;
 import game.statefulCreature.StatefulCreature;
 
@@ -31,8 +33,10 @@ public class FireState extends State{
 
         if (roll < PROB_TO_ICE) {
             this.stateOwner.switchState(new IceState(this.stateOwner));
+            this.deActive();
         } else if (roll < PROB_TO_GROW) {
             this.stateOwner.switchState(new GrowState(this.stateOwner));
+            this.deActive();
         }
     }
 
@@ -51,7 +55,7 @@ public class FireState extends State{
      * used when the state has been switched to this(FireState).
      */
     @Override
-    public void applyEffect() {
+    public void applyEffect(GameEntity gameEntity, Location location) {
         stateOwner.enableAbility(AbilityInjector.getCanIgniteSurrounding());
         stateOwner.enableAbility(AbilityInjector.getCanBurnTarget());
     }
