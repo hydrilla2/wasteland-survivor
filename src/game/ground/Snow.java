@@ -23,6 +23,9 @@ public class Snow extends Ground implements Coating {
     /** Damage dealt per turn by frostbite effect. */
     private final int FROSTBITE_DAMAGE = 1;
 
+    /** The frostbite ability associated with the Snow. */
+    private final ItemAbility ability = AbilityInjector.getFrostbite();
+
     public Snow() {
         super('.', "Snow");
     }
@@ -48,7 +51,7 @@ public class Snow extends Ground implements Coating {
      */
     @Override
     public ItemAbility getAbility() {
-        return AbilityInjector.getFrostbite();
+        return ability;
     }
 
     /**
