@@ -103,9 +103,9 @@ public class Earth extends World {
 
         // Plains map setup
         List<String> map2 = Arrays.asList(
-                ".................T.......",
+                ".#...............T.......",
                 "..C......................",
-                ".......A..........w......",
+                ".O.....A..........w......",
                 ".........................",
                 "...................Y.....",
                 ".........................",
@@ -120,12 +120,11 @@ public class Earth extends World {
         Player player = GameFactory.createPlayerWithStarterItems(forest, plains);
         this.addPlayer(player, forest.at(1, 1));
 
-//        StatefulCreature phoenix = new Phoenix();
-//        phoenix.initState(new DestroyState(phoenix));
-//        forest.at(3, 2).addActor(phoenix);
+        StatefulCreature phoenix = new Phoenix();
+        forest.at(3, 2).addActor(phoenix);
 
-        StatefulCreature dragon = new Dragon();
-        forest.at(2, 3).addActor(dragon);
+//        StatefulCreature dragon = new Dragon();
+//        forest.at(2, 3).addActor(dragon);
 
 //        GameFactory.placeAnimals(forest);
 
