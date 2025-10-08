@@ -59,6 +59,6 @@ public class VerdantState extends State{
     public void applyEffect(GameEntity gameEntity, Location location){
         this.stateOwner.disableAbility(canBeAttacked);
         this.stateOwner.disableAbility(canAttack);
-        location.setGround(new HealingTree());
+        location.setGround(new HealingTree(3,10));
     }
 }

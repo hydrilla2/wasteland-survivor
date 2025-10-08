@@ -11,12 +11,14 @@ import game.injector.StatusInjector;
  */
 public class HealingTree extends Plant{
 
-    public static final int HEALING_TURN = 3;
-    public static final int HEALING_POINT = 10;
+    public final int healingTurn;
+    public final int healingPoint;
 
     /** Creates a HealingTree with display character 'H' */
-    public HealingTree(){
+    public HealingTree(int healingTurn,int healingPoint){
         super('H',"Healing Tree");
+        this.healingTurn = healingTurn;
+        this.healingPoint = healingPoint;
     }
 
     /**
@@ -27,7 +29,7 @@ public class HealingTree extends Plant{
     @Override
     public void tick(Location location) {
         if (location.containsAnActor()) {
-            location.getActor().addStatus(StatusInjector.getHealingStatus(location.getActor(),HEALING_TURN,HEALING_POINT));
+            location.getActor().addStatus(StatusInjector.getHealingStatus(location.getActor(),healingTurn, healingPoint));
         }
     }
 }
