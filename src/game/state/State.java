@@ -37,11 +37,11 @@ public abstract class State implements Status {
 
     @Override
     public boolean isStatusActive() {
-        this.removeEffect();
         return active;
     }
 
     protected void deActive(){
+        this.removeEffect();
         active = false;
     }
 
