@@ -20,20 +20,27 @@ import edu.monash.fit2099.engine.positions.Location;
 public class Fire extends Ground {
 
     /** Number of turns the fire exits on the map. */
-    private int existTurn = 3;
+    private int existTurn;
 
     /** The damage value of fire. */
-    public static final int DAMAGE = 5;
+    public int damage;
 
     /** The damage per turn while burning. */
-    public static final int DAMAGE_TURN = 5;
+    public int damageTurn;
 
     /**
      * Constructor for Fire.
      * Initializes with the display character '^' and name "Fire".
+     *
+     * @param existTurn the remaining turn of the fire
+     * @param damage the value of the damage of fire
+     * @param damageTurn the exist turn of the damage
      */
-    public Fire() {
+    public Fire(int existTurn,int damage, int damageTurn){
         super('^', "Fire");
+        this.existTurn = existTurn;
+        this.damage = damage;
+        this.damageTurn = damageTurn;
     }
 
     /**
@@ -54,7 +61,7 @@ public class Fire extends Ground {
         if (location.containsAnActor()) {
             Flammable flammable = location.getActorAs(Flammable.class);
             if(flammable != null){
-                location.getActor().addStatus(StatusInjector.getBurningStatus(flammable,DAMAGE_TURN,DAMAGE));
+                location.getActor().addStatus(StatusInjector.getBurningStatus(flammable,damage,damageTurn));
             }
         }
         // Decrease fire's remaining lifespan

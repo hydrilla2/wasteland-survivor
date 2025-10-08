@@ -102,6 +102,6 @@ public class TeleCircle extends Ground implements Teleportable, Igniter {
         int index = (int)(Math.random() * nearby.size());
         Location chosen = nearby.get(index);
         //can print strings of fire being added if needed
-        chosen.setGround(new Fire());
+        chosen.setGround(new Fire(3,5,5));
     }
 }
