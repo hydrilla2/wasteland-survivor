@@ -3,7 +3,6 @@ package game.statefulCreature;
 import game.ground.Fire;
 import game.injector.AbilityInjector;
 import game.injector.BehaviourInjector;
-import game.injector.StatusInjector;
 import game.state.FireState;
 import game.weapon.DragonBreath;
 
@@ -26,6 +25,8 @@ public class Dragon extends StatefulCreature{
      */
     public Dragon() {
         super("Dragon", 'D', 100);
+
+        this.initStatus(new FireState(this));
 
         this.enableAbility(AbilityInjector.getCanAttack());
         this.enableAbility(AbilityInjector.getCanBeAttacked());
