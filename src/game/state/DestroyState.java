@@ -1,6 +1,8 @@
 package game.state;
 
 import edu.monash.fit2099.engine.GameEntity;
+import edu.monash.fit2099.engine.displays.Display;
+import edu.monash.fit2099.engine.positions.Ground;
 import edu.monash.fit2099.engine.positions.Location;
 import game.ground.Dirt;
 import game.statefulCreature.StatefulCreature;
@@ -13,8 +15,8 @@ import game.statefulCreature.StatefulCreature;
  */
 public class DestroyState extends State {
 
-    public static final int VERDANT_STATE_PERCENTAGE = 50;
-    public static final int DRAINING_STATE_PERCENTAGE = 75;
+    public static final int VERDANT_STATE_PERCENTAGE = 25;
+    public static final int DRAINING_STATE_PERCENTAGE = 50;
 
     /**
      * Constructor.
@@ -44,6 +46,10 @@ public class DestroyState extends State {
      * Applies the effects of this state to the creature.
      */
     public void applyEffect(GameEntity gameEntity, Location location){
-        location.setGround(new Dirt());
+        Ground oldGround =  location.getGround();
+        Ground newGround = new Dirt();
+        Display display = new Display();
+        display.println(this.stateOwner + " destroys " + oldGround + " to " + newGround);
+        location.setGround(newGround);
     }
 }

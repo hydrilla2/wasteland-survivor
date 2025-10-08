@@ -3,6 +3,7 @@ package game.state;
 import edu.monash.fit2099.engine.GameEntity;
 import edu.monash.fit2099.engine.capabilities.Status;
 import edu.monash.fit2099.engine.positions.Location;
+import game.ability.TimeHandle;
 import game.statefulCreature.StatefulCreature;
 
 import java.util.Random;
@@ -20,6 +21,7 @@ public abstract class State implements Status {
 
     private boolean active = true;
 
+    protected TimeHandle delayInactive = TimeHandle.ORIGINAL_NON_DELAY;
     /**
      * Constructor
      *
@@ -31,18 +33,29 @@ public abstract class State implements Status {
 
     @Override
     public void tickStatus(GameEntity currEntity, Location location) {
+        if (delayInactive == TimeHandle.NON_DELAY){
+            this.deActive();
+            return;
+        }
         this.applyEffect(currEntity,location);
         this.nextState();
     }
 
     @Override
     public boolean isStatusActive() {
-        this.removeEffect();
+        if (!active){
+            this.removeEffect();
+        }
         return active;
     }
 
     protected void deActive(){
-        active = false;
+        if (delayInactive == TimeHandle.DELAY) {
+            active = true;
+            delayInactive = TimeHandle.NON_DELAY;
+        }
+        else
+            active = false;
     }
 
     /**

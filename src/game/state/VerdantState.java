@@ -1,8 +1,11 @@
 package game.state;
 
 import edu.monash.fit2099.engine.GameEntity;
+import edu.monash.fit2099.engine.displays.Display;
+import edu.monash.fit2099.engine.positions.Ground;
 import edu.monash.fit2099.engine.positions.Location;
 import game.ability.Abilities;
+import game.ground.Dirt;
 import game.injector.AbilityInjector;
 import game.plant.HealingTree;
 import game.statefulCreature.StatefulCreature;
@@ -17,8 +20,8 @@ public class VerdantState extends State{
 
     private final Abilities canBeAttacked = AbilityInjector.getCanBeAttacked();
     private final Abilities canAttack = AbilityInjector.getCanAttack();
-    public static final int DESTROY_STATE_PERCENTAGE = 50;
-    public static final int DRAINING_STATE_PERCENTAGE = 75;
+    public static final int DESTROY_STATE_PERCENTAGE = 25;
+    public static final int DRAINING_STATE_PERCENTAGE = 50;
 
     /**
      * Constructor.
@@ -59,6 +62,10 @@ public class VerdantState extends State{
     public void applyEffect(GameEntity gameEntity, Location location){
         this.stateOwner.disableAbility(canBeAttacked);
         this.stateOwner.disableAbility(canAttack);
-        location.setGround(new HealingTree(3,10));
+        Ground oldGround =  location.getGround();
+        Ground newGround = new HealingTree(3,10);
+        Display display = new Display();
+        display.println(this.stateOwner + " plants " + oldGround + " to " + newGround);
+        location.setGround(newGround);
     }
 }

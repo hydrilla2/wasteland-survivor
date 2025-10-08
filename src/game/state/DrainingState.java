@@ -2,6 +2,7 @@ package game.state;
 
 import edu.monash.fit2099.engine.GameEntity;
 import edu.monash.fit2099.engine.positions.Location;
+import game.ability.TimeHandle;
 import game.injector.AbilityInjector;
 import game.statefulCreature.StatefulCreature;
 import game.status.Status;
@@ -15,8 +16,8 @@ import game.status.Status;
 public class DrainingState extends State{
 
     private final Status status = AbilityInjector.getAbsorbHealth();
-    public static final int VERDANT_STATE_PERCENTAGE = 50;
-    public static final int DESTROY_STATE_PERCENTAGE = 75;
+    public static final int VERDANT_STATE_PERCENTAGE = 25;
+    public static final int DESTROY_STATE_PERCENTAGE = 50;
 
     /**
      * Constructor
@@ -25,6 +26,7 @@ public class DrainingState extends State{
      */
     public DrainingState(StatefulCreature stateOwner){
         super(stateOwner);
+        this.delayInactive = TimeHandle.NON_DELAY;
     }
 
     /**

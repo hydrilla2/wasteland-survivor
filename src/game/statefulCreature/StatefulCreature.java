@@ -105,11 +105,11 @@ public abstract class StatefulCreature extends NonPlayerActor {
      */
     @Override
     public Action playTurn(ActionList actions, Action lastAction, GameMap map, Display display) {
+        Action action = super.playTurn(actions, lastAction, map, display);
         if (isChangeState){
             display.println(this + " changes from " + this.currentState + " to " + this.nextState);
             this.changeState();
         }
-        Action action = super.playTurn(actions, lastAction, map, display);
         return action;
     }
 }
