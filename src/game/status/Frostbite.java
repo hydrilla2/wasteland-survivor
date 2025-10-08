@@ -30,7 +30,7 @@ public class Frostbite implements Status {
     private int damage;
 
     /**
-     * Display instance used to output spawn messages to the console.
+     * Display instance used to output turns remaining messages to the console.
      */
     private Display display = new Display();
 
@@ -58,7 +58,7 @@ public class Frostbite implements Status {
         if (frostable != null) {
             frostable.frostbitten(this.damage);
             duration--;
-            display.println(""+this);
+            display.println("" + this);
         }
     }
 

@@ -9,7 +9,6 @@ import game.ability.ItemAbility;
 import game.injector.AbilityInjector;
 import game.injector.StatusInjector;
 import game.interfaces.Coating;
-import game.interfaces.Frostable;
 import game.interfaces.Poissonable;
 
 
@@ -29,7 +28,7 @@ public class YewBerry extends Fruit implements Coating{
     private final int POISON_DAMAGE = 10;
 
     /** The poisoning ability associated with the Yew Berry. */
-    ItemAbility ability = AbilityInjector.getPoison();
+    private final ItemAbility ability = AbilityInjector.getPoison();
 
     /**
      * Constructor
