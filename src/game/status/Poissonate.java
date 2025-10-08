@@ -2,9 +2,8 @@ package game.status;
 
 import edu.monash.fit2099.engine.GameEntity;
 import edu.monash.fit2099.engine.capabilities.Status;
+import edu.monash.fit2099.engine.displays.Display;
 import edu.monash.fit2099.engine.positions.Location;
-import game.interfaces.Coatable;
-import game.interfaces.Flammable;
 import game.interfaces.Poissonable;
 
 /**
@@ -30,6 +29,11 @@ public class Poissonate implements Status {
     private int damage;
 
     /**
+     * Display instance used to output turns remaining messages to the console.
+     */
+    private Display display = new Display();
+
+    /**
      * Constructor
      *
      * @param poissonable the entity affected by the poison
@@ -53,7 +57,7 @@ public class Poissonate implements Status {
         if (poissonable != null) {
             poissonable.poissonate(this.damage);
             this.duration--;
-            System.out.println(this);
+            display.println("" + this);
         }
     }
 
