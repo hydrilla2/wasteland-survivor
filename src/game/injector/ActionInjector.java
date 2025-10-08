@@ -7,7 +7,6 @@ import edu.monash.fit2099.engine.actions.MoveActorAction;
 import edu.monash.fit2099.engine.actors.Actor;
 import edu.monash.fit2099.engine.items.Item;
 import edu.monash.fit2099.engine.items.PickUpAction;
-import edu.monash.fit2099.engine.positions.Ground;
 import edu.monash.fit2099.engine.positions.Location;
 import game.action.*;
 import game.animal.Tameable;
@@ -40,49 +39,7 @@ public final class ActionInjector {
      * @return a new Action that performs the attack
      */
     public static Action getAttackAction(Actor target, String direction) {
-        return new edu.monash.fit2099.engine.actions.Action() {
-            @Override
-            public String execute(Actor actor, edu.monash.fit2099.engine.positions.GameMap map) {
-                edu.monash.fit2099.engine.weapons.Weapon weapon = actor.getIntrinsicWeapon();
-                String result = weapon.attack(actor, target, map);
-                if (!target.isConscious()) {
-                    result += "\n" + target.unconscious(actor, map);
-                }
-                return result;
-            }
-
-            @Override
-            public String menuDescription(Actor actor) {
-                return actor + " attacks " + target + " at " + direction + " with Intrinsic Weapon";
-            }
-        };
-    }
-
-    /**
-     * Creates an attack Action targeting the given actor in the specified direction,
-     * using the provided weapon.
-     *
-     * @param target     the actor being attacked
-     * @param direction  the direction of the attack
-     * @param weapon     the weapon to use for the attack
-     * @return a new Action that performs the attack with the specified weapon
-     */
-    public static Action getAttackAction(Actor target, String direction, edu.monash.fit2099.engine.weapons.Weapon weapon) {
-        return new edu.monash.fit2099.engine.actions.Action() {
-            @Override
-            public String execute(Actor actor, edu.monash.fit2099.engine.positions.GameMap map) {
-                String result = weapon.attack(actor, target, map);
-                if (!target.isConscious()) {
-                    result += "\n" + target.unconscious(actor, map);
-                }
-                return result;
-            }
-
-            @Override
-            public String menuDescription(Actor actor) {
-                return actor + " attacks " + target + " at " + direction + " with " + weapon;
-            }
-        };
+        return new AttackAction(target, direction);
     }
 
     public static Action getCoatingAction(Coatable weapon, Coating coating) {
@@ -205,15 +162,4 @@ public final class ActionInjector {
         return new AbsorbHealthAction(target,absorbHealthPoint,direction);
     }
 
-    /**
-     * Creates an action to change the ground at a location.
-     *
-     * @param originalGround the current ground
-     * @param newGround the new ground to set
-     * @param action description of the action
-     * @return a new CreateGroundAction
-     */
-    public static Action getCreateGroundAction(Ground originalGround, Ground newGround, String action){
-        return new CreateGroundAction(originalGround,newGround,action);
-    }
 }

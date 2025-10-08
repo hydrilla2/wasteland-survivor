@@ -57,15 +57,6 @@ public final class AbilityInjector {
     }
 
     /**
-     * Provides the status representing creating a new ground.
-     *
-     * @return Status.CREATE_GROUND
-     */
-    public static Status getCreateGround(){
-        return Status.CREATE_GROUND;
-    }
-
-    /**
      * Provides the status representing absorb health from others.
      *
      * @return Status.ABSORB_HEALTH

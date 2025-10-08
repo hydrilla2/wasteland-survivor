@@ -21,18 +21,6 @@ public class Bow extends GameWeaponItem implements Coatable {
     /** The coating currently applied to this bow, if any. */
     private Coating currentCoating;
 
-    /** Duration (in turns) for poison effect. */
-    private final int POISON_DURATION = 3;
-
-    /** Damage dealt per turn by poison effect. */
-    private final int POISON_DAMAGE = 10;
-
-    /** Duration (in turns) for frostbite effect. */
-    private final int FROSTBITE_DURATION = 3;
-
-    /** Damage dealt per turn by frostbite effect. */
-    private final int FROSTBITE_DAMAGE = 1;
-
     /** the attack range */
     private final int RANGE = 3;
 
@@ -43,7 +31,7 @@ public class Bow extends GameWeaponItem implements Coatable {
      * The bow has no coating applied upon creation.
      */
     public Bow() {
-        super("Bow", 'c', 5, "shoots", 25);
+        super("Bow", 'c', 5, "shoots", 100);
         this.currentCoating = null;
     }
 
@@ -66,23 +54,16 @@ public class Bow extends GameWeaponItem implements Coatable {
      */
     @Override
     public ActionList allowableActions(Actor owner, GameMap map) {
-        ActionList actions = super.allowableActions(owner, map);
+        ActionList actions = new ActionList();
         Location here = map.locationOf(owner);
-        if (here == null) return actions;
 
         List<Location> inRange = here.getNearbyLocations(RANGE);
         for (Location loc : inRange) {
             Actor target = loc.getActor();
             if (target == null || target == owner) continue;
 
-            int dx = Math.abs(loc.x() - here.x());
-            int dy = Math.abs(loc.y() - here.y());
-            int manhattan = dx + dy;
+            actions.add(new AttackAction(target, loc.toString(), this));
 
-            // Add ranged options for distance 2..3 (skip adjacent which parent already added)
-            if (manhattan > 1 && manhattan <= RANGE) {
-                actions.add(new AttackAction(target, loc.toString(), this));
-            }
         }
 
         List<Coating> coatingItems = owner.getItemInventoryAs(Coating.class);
@@ -122,41 +103,30 @@ public class Bow extends GameWeaponItem implements Coatable {
         String result = String.format("%s %s %s for %d damage with %s",
                 attacker, this.verb, target, this.damage, this);
 
-        if(this.hasAbility(AbilityInjector.getPoison())){
-
-            Location locationOfTarget = map.locationOf(target);
-            Poissonable PoissonableTarget = locationOfTarget.getActorAs(Poissonable.class);
-            target.addStatus(StatusInjector.getPoissonateStatus(PoissonableTarget,POISON_DURATION,POISON_DAMAGE));
-        }
-
-        if (this.hasAbility(AbilityInjector.getFrostbite()) && !target.hasAbility(AbilityInjector.getColdResistant())){
-            Location locationOfTarget = map.locationOf(target);
-            Frostable FrostableTarget =
-                    locationOfTarget.getActorAs(Frostable.class);
-            target.addStatus(StatusInjector.getFrostbiteStatus(FrostableTarget,FROSTBITE_DURATION,FROSTBITE_DAMAGE));
+        if (hasCoating()) {
+            currentCoating.applyEffect(target, map);
         }
 
         return result;
     }
 
     /**
-     * Returns the current coating applied to this weapon.
+     * Check if there is coating applied to this weapon.
      *
-     * @return the current {@link Coating}, or {@code null} if none is applied
+     * @return true if there is coating applied to this weapon,
+     *          false otherwise
      */
     @Override
-    public Coating getCurrentCoating() {
-        return currentCoating;
+    public boolean hasCoating() {
+        return currentCoating != null;
     }
 
     /**
      * Removes the specified ability from this item.
-     *
-     * @param ability the {@link ItemAbility} to remove
      */
     @Override
-    public void removeAbility(ItemAbility ability) {
-        this.disableAbility(ability);
+    public void removeAbility() {
+        this.disableAbility(currentCoating.getAbility());
     }
 
     /**
@@ -178,7 +148,7 @@ public class Bow extends GameWeaponItem implements Coatable {
     @Override
     public String toString() {
         if (currentCoating != null) {
-            return super.toString() + " ( " +currentCoating.getAbility() + " effect"+
+            return super.toString() + " (" +currentCoating.getAbility() + " effect"+
                     ")";
         }
         return super.toString();

@@ -62,49 +62,6 @@ public class Earth extends World {
     }
 
     /**
-     * Spawns weapons on the map at random locations
-     *
-     * @param gameMap the map to spawn weapons on
-     */
-    private void spawnWeapons(GameMap gameMap) {
-        // Spawn some Axes (display char 'p')
-        for (int i = 0; i < 3; i++) {
-            Location randomLocation = getRandomGroundLocation(gameMap);
-            randomLocation.addItem(new game.weapon.Axe());
-        }
-
-        // Spawn some Torches (display char 'y')
-        for (int i = 0; i < 3; i++) {
-            Location randomLocation = getRandomGroundLocation(gameMap);
-            randomLocation.addItem(new game.weapon.Torch());
-        }
-
-        // Spawn some Bows (display char 'c')
-        for (int i = 0; i < 3; i++) {
-            Location randomLocation = getRandomGroundLocation(gameMap);
-            randomLocation.addItem(new game.weapon.Bow());
-        }
-    }
-
-    /**
-     * Gets a random passable ground location on the map
-     *
-     * @param gameMap the map to get a location from
-     * @return a random location with passable ground
-     */
-    private Location getRandomGroundLocation(GameMap gameMap) {
-        Random random = new Random();
-        Location location;
-        do {
-            int x = random.nextInt(gameMap.getXRange().max());
-            int y = random.nextInt(gameMap.getYRange().max());
-            location = gameMap.at(x, y);
-        } while (!location.getGround().canActorEnter(null) || !location.getItems().isEmpty());
-
-        return location;
-    }
-
-    /**
      * Constructs and initializes the game world.
      *
      * Registering ground symbols with their respective ground types
@@ -144,34 +101,6 @@ public class Earth extends World {
         this.addGameMap(forest);
         mapNames.put(forest, "Forest");
 
-        System.out.println("DEBUG: Added all weapons to player inventory for testing");
-
-        // Add weapons as items to locations
-        try {
-            Axe axe = new Axe();
-            forest.at(4, 1).addItem(axe);
-            System.out.println("DEBUG: Added Axe at (4,1)");
-
-            Torch torch = new Torch();
-            forest.at(5, 1).addItem(torch);
-            System.out.println("DEBUG: Added Torch at (5,1)");
-
-            Bow bow = new Bow();
-            forest.at(6, 1).addItem(bow);
-            System.out.println("DEBUG: Added Bow at (6,1)");
-
-            // Check if items were actually added
-            System.out.println("DEBUG: Items at (4,1): " + forest.at(4,1).getItems().size());
-            System.out.println("DEBUG: Items at (5,1): " + forest.at(5,1).getItems().size());
-            System.out.println("DEBUG: Items at (6,1): " + forest.at(6,1).getItems().size());
-
-        } catch (Exception e) {
-            System.out.println("ERROR adding weapons: " + e.getMessage());
-            e.printStackTrace();
-        }
-
-        System.out.println("DEBUG: REQ3 setup complete!");
-
         // Plains map setup
         List<String> map2 = Arrays.asList(
                 ".................T.......",
@@ -202,7 +131,7 @@ public class Earth extends World {
 
         GameFactory.registerTeleportLocations(forest, plains);
 
-    // REQ2: ANIMAL SPAWNER INITIALIZATION
+        // REQ2: ANIMAL SPAWNER INITIALIZATION
         GameFactory.registerSpawnAnimals(forest, plains);
 
     }

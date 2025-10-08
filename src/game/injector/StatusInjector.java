@@ -8,7 +8,6 @@ import game.interfaces.Frostable;
 import game.interfaces.Poissonable;
 import game.status.BleedingStatus;
 import game.status.Burning;
-import game.status.StateStatus;
 import game.status.*;
 import game.status.Frostbite;
 import game.status.Poissonate;
@@ -66,17 +65,6 @@ public final class StatusInjector {
         return new Healing(actor,duration,healingPoint);
     }
 
-
-    /**
-     * Creates a state status for a StatefulCreature.
-     *
-     * @param creature the creature whose state will be managed
-     * @return a new StateStatus
-     */
-    public static Status getStateStatus(StatefulCreature creature){
-        return new StateStatus(creature);
-        }
-
     /**
      * Creates a state status for a StatefulCreature.
      * Creates and returns a new {@link Frostbite} status.
@@ -84,7 +72,6 @@ public final class StatusInjector {
      * This effect deals minor damage each turn and may interact with
      * resistance abilities such as {@code COLD_RESISTANT}.
      *
-     * @param creature the creature whose state will be managed
      * @return a new StateStatus
      * @param frostable the target that can be affected by frostbite
      * @param duration  the number of turns the effect lasts
@@ -108,5 +95,20 @@ public final class StatusInjector {
      */
     public static Status getPoissonateStatus(Poissonable poissonable, int duration, int damage){
         return new Poissonate(poissonable, duration, damage);
+    }
+
+    /**
+     * Creates and returns a new {@link SurvivalAttritionStatus}.
+     * <p>
+     * This status gradually decreases the actor’s survival-related
+     * attributes (e.g. {@code HYDRATION} and {@code WARMTH})
+     * each turn to simulate environmental exhaustion or cold.
+     * </p>
+     *
+     * @param actor the actor affected by environmental attrition
+     * @return a new instance of {@link SurvivalAttritionStatus}
+     */
+    public static Status getSurvivalAttritionStatus(Actor actor){
+        return new SurvivalAttritionStatus(actor);
     }
 }

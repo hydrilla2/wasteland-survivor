@@ -56,10 +56,6 @@ public class BleedingStatus implements Status {
      */
     @Override
     public void tickStatus(GameEntity gameEntity, Location location) {
-        if (remainingTurns <= 0) {
-            return;
-        }
-
         // Use capability instead of instanceof
         Actor actor = gameEntity.asCapability(Actor.class).orElse(null);
         if (actor != null) {

@@ -2,7 +2,6 @@ package game.injector;
 
 import edu.monash.fit2099.engine.actors.Actor;
 import edu.monash.fit2099.engine.actors.Behaviour;
-import edu.monash.fit2099.engine.positions.Ground;
 import game.behaviour.*;
 import game.ground.Fire;
 
@@ -84,17 +83,6 @@ public final class BehaviourInjector {
      */
     public static Behaviour getDrainLifeBehaviour(int absorbHealthPoint){
         return new DrainLifeBehaviour(absorbHealthPoint);
-    }
-
-    /**
-     * Creates a behaviour to create ground.
-     *
-     * @param ground the type of ground to create
-     * @param action description of the action
-     * @return a new CreateGroundBehaviour
-     */
-    public static Behaviour getCreateGroundBehaviour(Ground ground,String action){
-        return new CreateGroundBehaviour(ground,action);
     }
 
     /**

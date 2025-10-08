@@ -1,4 +1,4 @@
-package game.animal;
+package game;
 
 import edu.monash.fit2099.engine.actions.Action;
 import edu.monash.fit2099.engine.actions.ActionList;
@@ -30,7 +30,7 @@ public abstract class NonPlayerActor extends Actor implements Flammable {
      */
     private Map<Integer, Behaviour> behaviours = new TreeMap<>();
 
-
+    protected final Display display = new Display();
 
     /**
      * The constructor of the NonPlayerActor class.
@@ -101,5 +101,7 @@ public abstract class NonPlayerActor extends Actor implements Flammable {
     @Override
     public void burn(int damage){
         this.hurt(damage);
+
+        display.println(this + " is burned, losing " + damage + " HP.");
     }
 }

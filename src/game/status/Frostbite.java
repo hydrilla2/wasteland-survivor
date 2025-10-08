@@ -49,10 +49,6 @@ public class Frostbite implements Status {
      */
     @Override
     public void tickStatus(GameEntity gameEntity, Location location) {
-        if (this.duration <= 0) {
-            return;
-        }
-
         if (frostable != null) {
             frostable.frostbitten(this.damage);
             duration--;

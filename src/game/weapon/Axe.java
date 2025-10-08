@@ -33,18 +33,6 @@ public class Axe extends GameWeaponItem implements Coatable{
     /** The coating currently applied to this axe, if any. */
     private Coating currentCoating;
 
-    /** Duration (in turns) for poison effect. */
-    private final int POISON_DURATION = 3;
-
-    /** Damage dealt per turn by poison effect. */
-    private final int POISON_DAMAGE = 10;
-
-    /** Duration (in turns) for frostbite effect. */
-    private final int FROSTBITE_DURATION = 3;
-
-    /** Damage dealt per turn by frostbite effect. */
-    private final int FROSTBITE_DAMAGE = 1;
-
     /** Probability (in %) that the axe will inflict bleeding. */
     private int CHANCE_TO_BLEEDING = 50;
 
@@ -95,6 +83,7 @@ public class Axe extends GameWeaponItem implements Coatable{
 
     /**
      * Executes an axe attack, with a chance to cause bleeding.
+     * If there is a coating, its coating effect is applied.
      *
      * @param attacker the actor performing the attack
      * @param target   the actor being attacked
@@ -116,18 +105,8 @@ public class Axe extends GameWeaponItem implements Coatable{
             result += " and causes bleeding!";
         }
 
-        if(this.hasAbility(AbilityInjector.getPoison())){
-
-            Location locationOfTarget = map.locationOf(target);
-            Poissonable PoissonableTarget = locationOfTarget.getActorAs(Poissonable.class);
-            target.addStatus(StatusInjector.getPoissonateStatus(PoissonableTarget,POISON_DURATION,POISON_DAMAGE));
-        }
-
-        if (this.hasAbility(AbilityInjector.getFrostbite()) && !target.hasAbility(AbilityInjector.getColdResistant())){
-            Location locationOfTarget = map.locationOf(target);
-            Frostable FrostableTarget =
-                    locationOfTarget.getActorAs(Frostable.class);
-            target.addStatus(StatusInjector.getFrostbiteStatus(FrostableTarget,FROSTBITE_DURATION,FROSTBITE_DAMAGE));
+        if (hasCoating()) {
+            currentCoating.applyEffect(target, map);
         }
         //currentcoating.applycoatingeffect
 
@@ -135,23 +114,22 @@ public class Axe extends GameWeaponItem implements Coatable{
     }
 
     /**
-     * Gets the current coating applied to this item.
+     * Check if there is coating applied to this weapon.
      *
-     * @return the current {@link Coating}
+     * @return true if there is coating applied to this weapon,
+     *          false otherwise
      */
     @Override
-    public Coating getCurrentCoating() {
-        return currentCoating;
+    public boolean hasCoating() {
+        return currentCoating != null;
     }
 
     /**
      * Removes the specified ability from this item.
-     *
-     * @param ability the {@link ItemAbility} to remove
      */
     @Override
-    public void removeAbility(ItemAbility ability) {
-        this.disableAbility(ability);
+    public void removeAbility() {
+        this.disableAbility(currentCoating.getAbility());
     }
 
     /**
@@ -173,7 +151,7 @@ public class Axe extends GameWeaponItem implements Coatable{
     @Override
     public String toString() {
         if (currentCoating != null) {
-            return super.toString() + " ( " +currentCoating.getAbility() + " effect"+
+            return super.toString() + " (" +currentCoating.getAbility() + " effect"+
                     ")";
         }
         return super.toString();

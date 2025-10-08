@@ -50,9 +50,6 @@ public class Poissonate implements Status {
      */
     @Override
     public void tickStatus(GameEntity gameEntity, Location location) {
-        if (this.duration <= 0) {
-            return;
-        }
         if (poissonable != null) {
             poissonable.poissonate(this.damage);
             this.duration--;

@@ -1,8 +1,9 @@
 package game.statefulCreature;
 
+import game.injector.AbilityInjector;
 import game.injector.BehaviourInjector;
-import game.injector.StatusInjector;
 import game.state.DestroyState;
+import game.weapon.Wing;
 
 /**
  * Phoenix that has a state which can change over time.
@@ -16,7 +17,12 @@ public class Phoenix extends StatefulCreature {
     public Phoenix(){
         super("Phoenix",'P',200);
         this.addBehaviour(22, BehaviourInjector.getWanderBehaviour());
-        this.initState(new DestroyState(this));
-        this.addStatus(StatusInjector.getStateStatus(this));
+        this.initStatus(new DestroyState(this));
+        this.setIntrinsicWeapon(new Wing());
+        this.enableAbility(AbilityInjector.getCanBeAttacked());
+        this.enableAbility(AbilityInjector.getCanAttack());
+        this.addBehaviour(1,BehaviourInjector.getDrainLifeBehaviour(50));
+        this.addBehaviour(2,BehaviourInjector.getAttackBehaviour());
+        this.addBehaviour(3,BehaviourInjector.getWanderBehaviour());
     }
 }

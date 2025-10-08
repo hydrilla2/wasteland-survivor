@@ -5,16 +5,16 @@ import edu.monash.fit2099.engine.actions.ActionList;
 import edu.monash.fit2099.engine.actors.Actor;
 import edu.monash.fit2099.engine.actors.Behaviour;
 import edu.monash.fit2099.engine.actors.attributes.ActorAttributeOperation;
-import edu.monash.fit2099.engine.actors.attributes.BaseActorAttribute;
 import edu.monash.fit2099.engine.actors.attributes.BaseAttributes;
 import edu.monash.fit2099.engine.items.Item;
 import edu.monash.fit2099.engine.displays.Display;
 import edu.monash.fit2099.engine.positions.GameMap;
-import game.ability.Abilities;
+import game.NonPlayerActor;
 import game.attribute.Attribute;
 import game.injector.AbilityInjector;
 import game.injector.ActionInjector;
-import game.interfaces.Poissonable;
+import game.injector.StatusInjector;
+import game.status.SurvivalAttritionStatus;
 
 
 /**
@@ -61,6 +61,7 @@ public abstract class Animal extends NonPlayerActor implements Tameable {
     public Animal(String name, char displayChar, int hitPoints, double tameProbability) {
         super(name,displayChar,hitPoints);
         this.tameProbability = tameProbability;
+        this.enableAbility(AbilityInjector.getCanBeSpawn());
 
     }
 
@@ -79,11 +80,7 @@ public abstract class Animal extends NonPlayerActor implements Tameable {
     @Override
     public Action playTurn(ActionList actions, Action lastAction, GameMap map, Display display) {
 
-        if (!this.hasAbility(AbilityInjector.getColdResistant())){
-            this.modifyAttribute(Attribute.WARMTH, ActorAttributeOperation.DECREASE,1);
-        }
-
-        this.modifyAttribute(Attribute.HYDRATION, ActorAttributeOperation.DECREASE,1);
+        this.addStatus(StatusInjector.getSurvivalAttritionStatus(this));
 
         if (!this.isConscious()){
             this.unconscious(map);

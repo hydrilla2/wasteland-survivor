@@ -51,8 +51,8 @@ public class CoatingAction extends Action {
     @Override
     public String execute(Actor actor, GameMap map){
 
-        if (weapon.getCurrentCoating() != null) {
-            weapon.removeAbility(weapon.getCurrentCoating().getAbility());
+        if (weapon.hasCoating()) {
+            weapon.removeAbility();
         }
 
         weapon.addAbility(coating.getAbility());

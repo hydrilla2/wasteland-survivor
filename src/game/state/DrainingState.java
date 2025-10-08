@@ -1,8 +1,8 @@
 package game.state;
 
-import edu.monash.fit2099.engine.actors.Behaviour;
+import edu.monash.fit2099.engine.GameEntity;
+import edu.monash.fit2099.engine.positions.Location;
 import game.injector.AbilityInjector;
-import game.injector.BehaviourInjector;
 import game.statefulCreature.StatefulCreature;
 import game.status.Status;
 
@@ -14,8 +14,6 @@ import game.status.Status;
  */
 public class DrainingState extends State{
 
-    private int absorbHealthPoint;
-    private final Behaviour drain;
     private final Status status = AbilityInjector.getAbsorbHealth();
     public static final int VERDANT_STATE_PERCENTAGE = 50;
     public static final int DESTROY_STATE_PERCENTAGE = 75;
@@ -24,12 +22,9 @@ public class DrainingState extends State{
      * Constructor
      *
      * @param stateOwner the creature that owns this state
-     * @param absorbHealthPoint the amount of health points to absorb per action
      */
-    public DrainingState(StatefulCreature stateOwner,int absorbHealthPoint){
+    public DrainingState(StatefulCreature stateOwner){
         super(stateOwner);
-        this.absorbHealthPoint = absorbHealthPoint;
-        this.drain = BehaviourInjector.getDrainLifeBehaviour(this.absorbHealthPoint);
     }
 
     /**
@@ -40,8 +35,10 @@ public class DrainingState extends State{
 
         if (roll < VERDANT_STATE_PERCENTAGE) {
             this.stateOwner.switchState(new VerdantState(this.stateOwner));
+            this.deActive();
         } else if (roll < DESTROY_STATE_PERCENTAGE) {
             this.stateOwner.switchState(new DestroyState(this.stateOwner));
+            this.deActive();
         }
     }
 
@@ -50,15 +47,13 @@ public class DrainingState extends State{
      */
     public void removeEffect(){
         this.stateOwner.disableAbility(status);
-        this.stateOwner.removeBehaviour(1,drain);
     }
 
     /**
      * Applies the effects of this state to the creature.
      */
-    public void applyEffect(){
+    public void applyEffect(GameEntity gameEntity, Location location){
         this.stateOwner.enableAbility(status);
-        this.stateOwner.addBehaviour(1,drain);
     }
 
 

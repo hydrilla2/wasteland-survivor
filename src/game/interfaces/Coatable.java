@@ -26,17 +26,16 @@ public interface Coatable {
 
     /**
      * Removes the given ability from this coatable entity.
-     *
-     * @param ability the {@link ItemAbility} to remove
      */
-    public void removeAbility(ItemAbility ability);
+    public void removeAbility();
 
     /**
-     * Gets the current coating applied to this entity.
+     * Check if there is coating applied to the weapon.
      *
-     * @return the active {@link Coating}, or {@code null} if none is applied
+     * @return true if there is coating applied to the weapon,
+     *          false otherwise
      */
-    public Coating getCurrentCoating();
+    public boolean hasCoating();
 
     /**
      * Sets or replaces the current coating on this entity.

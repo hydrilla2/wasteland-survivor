@@ -1,10 +1,14 @@
 package game.ground;
 
 import edu.monash.fit2099.engine.actors.Actor;
+import edu.monash.fit2099.engine.positions.GameMap;
 import edu.monash.fit2099.engine.positions.Ground;
+import edu.monash.fit2099.engine.positions.Location;
 import game.ability.ItemAbility;
 import game.injector.AbilityInjector;
+import game.injector.StatusInjector;
 import game.interfaces.Coating;
+import game.interfaces.Frostable;
 
 
 /**
@@ -12,6 +16,12 @@ import game.interfaces.Coating;
  * @author Adrian Kristanto
  */
 public class Snow extends Ground implements Coating {
+
+    /** Duration (in turns) for frostbite effect. */
+    private final int FROSTBITE_DURATION = 3;
+
+    /** Damage dealt per turn by frostbite effect. */
+    private final int FROSTBITE_DAMAGE = 1;
 
     public Snow() {
         super('.', "Snow");
@@ -39,5 +49,14 @@ public class Snow extends Ground implements Coating {
     @Override
     public ItemAbility getAbility() {
         return AbilityInjector.getFrostbite();
+    }
+
+    public void applyEffect(Actor target, GameMap map) {
+        if (!target.hasAbility(AbilityInjector.getColdResistant())) {
+            Location locationOfTarget = map.locationOf(target);
+            Frostable FrostableTarget =
+                    locationOfTarget.getActorAs(Frostable.class);
+            target.addStatus(StatusInjector.getFrostbiteStatus(FrostableTarget,FROSTBITE_DURATION,FROSTBITE_DAMAGE));
+        }
     }
 }

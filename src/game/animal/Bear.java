@@ -19,18 +19,17 @@ import game.weapon.Claw;
  * @version 1.0
  * @since 2025-09-10
  */
-public class Bear extends Animal implements Flammable, Frostable,Poissonable {
+public class Bear extends Animal implements Frostable,Poissonable {
 
     /**
      * Creates a Bear with default HP and attack and wander behaviours and hostile
      * to the player with bite intrinsic weapon.
      */
     public Bear() {
-        super("Bear", 'B', 200, 0.4);
+        super("Bear", 'B',200, 0.4);
         this.enableAbility(AbilityInjector.getCanAttack());
         this.enableAbility(AbilityInjector.getCanBeAttacked());
         this.enableAbility(AbilityInjector.getHostileToPlayer());
-        this.enableAbility(AbilityInjector.getCanBeSpawn());
         this.setIntrinsicWeapon(new Claw());
         this.addBehaviour(2, BehaviourInjector.getAttackBehaviour());
         this.addBehaviour(3, BehaviourInjector.getWanderBehaviour());
@@ -58,17 +57,6 @@ public class Bear extends Animal implements Flammable, Frostable,Poissonable {
     }
 
     /**
-     * Applies burn damage to the Bear.
-     *
-     * @param damage the amount of damage to be applied
-     */
-    @Override
-    public void burn(int damage) {
-        this.hurt(damage);
-        System.out.println(this + " takes " + damage + " burn damage!");
-    }
-
-    /**
      * Applies frostbite damage to the bear, reducing its warmth level.
      *
      * @param damage the amount of warmth reduction
@@ -76,7 +64,7 @@ public class Bear extends Animal implements Flammable, Frostable,Poissonable {
     public void frostbitten(int damage) {
         this.modifyAttribute(Attribute.WARMTH,
                 ActorAttributeOperation.DECREASE,damage);
-        System.out.println(this + " is frostbitten, decreasing warmth level " +
+        display.println(this + " is frostbitten, decreasing warmth level " +
                 "by " + damage + "!");
     }
 
@@ -88,6 +76,6 @@ public class Bear extends Animal implements Flammable, Frostable,Poissonable {
     @Override
     public void poissonate(int damage){
         this.hurt(damage);
-        System.out.println(this + " takes " + damage + " poisson damage!");
+        display.println(this + " takes " + damage + " poisson damage!");
     }
 }
