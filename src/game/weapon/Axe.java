@@ -3,8 +3,6 @@ package game.weapon;
 import edu.monash.fit2099.engine.actions.ActionList;
 import edu.monash.fit2099.engine.actors.Actor;
 import edu.monash.fit2099.engine.positions.GameMap;
-import edu.monash.fit2099.engine.positions.Location;
-import game.injector.AbilityInjector;
 import game.injector.StatusInjector;
 import game.interfaces.*;
 import game.ability.ItemAbility;
@@ -152,6 +150,15 @@ public class Axe extends GameWeaponItem implements Coatable{
     }
 
     /**
+     *return true if the weapon meets the probability to hit the bleeding effect
+     *
+     * @return boolean
+     */
+    public boolean isBled(){
+        return rand.nextInt(100) <= CHANCE_TO_BLEEDING;
+    }
+
+    /**
      * Returns a string representation of this item.
      * If a coating is applied, its effect is included in the string.
      *
@@ -159,19 +166,10 @@ public class Axe extends GameWeaponItem implements Coatable{
      */
     @Override
     public String toString() {
-        if (currentCoating != null) {
+        if (hasCoating()) {
             return super.toString() + " (" +currentCoating.getAbility() + " effect"+
                     ")";
         }
         return super.toString();
-    }
-
-    /**
-     *return true if the weapon meets the probability to hit the bleeding effect
-     *
-     * @return boolean
-     */
-    public boolean isBled(){
-        return rand.nextInt(100) <= CHANCE_TO_BLEEDING;
     }
 }

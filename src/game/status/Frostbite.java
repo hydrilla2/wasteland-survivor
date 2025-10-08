@@ -2,6 +2,7 @@ package game.status;
 
 import edu.monash.fit2099.engine.GameEntity;
 import edu.monash.fit2099.engine.capabilities.Status;
+import edu.monash.fit2099.engine.displays.Display;
 import edu.monash.fit2099.engine.positions.Location;
 import game.interfaces.Frostable;
 
@@ -29,6 +30,11 @@ public class Frostbite implements Status {
     private int damage;
 
     /**
+     * Display instance used to output spawn messages to the console.
+     */
+    private Display display = new Display();
+
+    /**
      * Constructor.
      *
      * @param frostable the frostable entity affected by the frostbite
@@ -52,7 +58,7 @@ public class Frostbite implements Status {
         if (frostable != null) {
             frostable.frostbitten(this.damage);
             duration--;
-            System.out.println(this);
+            display.println(""+this);
         }
     }
 

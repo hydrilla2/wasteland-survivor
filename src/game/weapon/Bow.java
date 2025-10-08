@@ -5,14 +5,9 @@ import edu.monash.fit2099.engine.actors.Actor;
 import edu.monash.fit2099.engine.positions.GameMap;
 import edu.monash.fit2099.engine.positions.Location;
 import game.ability.ItemAbility;
-import game.action.AttackAction;
-import game.injector.AbilityInjector;
 import game.injector.ActionInjector;
-import game.injector.StatusInjector;
 import game.interfaces.Coatable;
 import game.interfaces.Coating;
-import game.interfaces.Frostable;
-import game.interfaces.Poissonable;
 import java.util.List;
 
 
@@ -159,7 +154,7 @@ import java.util.List;
      */
     @Override
     public String toString() {
-        if (currentCoating != null) {
+        if (hasCoating()) {
             return super.toString() + " (" +currentCoating.getAbility() + " effect"+
                     ")";
         }

@@ -7,7 +7,8 @@ import edu.monash.fit2099.engine.positions.Exit;
 import edu.monash.fit2099.engine.positions.GameMap;
 import edu.monash.fit2099.engine.positions.Location;
 import edu.monash.fit2099.engine.weapons.Weapon;
-import game.action.AttackAction;
+import game.injector.ActionInjector;
+
 import java.util.Random;
 
 /**
@@ -67,7 +68,7 @@ public abstract class GameWeaponItem extends Item implements Weapon {
                 Location destination = exit.getDestination();
                 Actor target = destination.getActor();
                 if (target != null && target != owner) {
-                    actions.add(new AttackAction(target, exit.getName(), this));
+                    actions.add(ActionInjector.getAttackAction(target, exit.getName(), this));
                 }
             }
         }
@@ -119,15 +120,6 @@ public abstract class GameWeaponItem extends Item implements Weapon {
      */
     public String verb() {
         return this.verb;
-    }
-
-    /**
-     * Gets hit rate percentage.
-     *
-     * @return hit rate (0-100)
-     */
-    public int chanceToHit() {
-        return this.hitRate;
     }
 
     /**

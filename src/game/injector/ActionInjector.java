@@ -56,6 +56,13 @@ public final class ActionInjector {
         return new AttackAction(target, direction, weapon);
     }
 
+    /**
+     * Creates a {@link CoatingAction} for applying a {@link Coating} to a {@link Coatable} weapon.
+     *
+     * @param weapon  the weapon to coat
+     * @param coating the coating material to apply
+     * @return a new {@link CoatingAction}
+     */
     public static Action getCoatingAction(Coatable weapon, Coating coating) {
         return new CoatingAction(weapon, coating);
     }
@@ -157,7 +164,14 @@ public final class ActionInjector {
         return new TeleportAction(teleportable, source, destination, malfunctionChance);
     }
 
-    public static Action getIgniteSurroundingAction() {return new IgniteSurroundingAction();}
+    /**
+     * Creates an {@link IgniteSurroundingAction} that ignites all adjacent tiles.
+     *
+     * @return a new {@link IgniteSurroundingAction}
+     */
+    public static Action getIgniteSurroundingAction() {
+        return new IgniteSurroundingAction();
+    }
 
     /**
      * Creates an action to absorb health from a target.

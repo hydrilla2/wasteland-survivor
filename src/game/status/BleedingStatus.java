@@ -3,6 +3,7 @@ package game.status;
 import edu.monash.fit2099.engine.GameEntity;
 import edu.monash.fit2099.engine.actors.Actor;
 import edu.monash.fit2099.engine.capabilities.Status;
+import edu.monash.fit2099.engine.displays.Display;
 import edu.monash.fit2099.engine.positions.Location;
 import game.interfaces.Bleedable;
 
@@ -33,6 +34,11 @@ public class BleedingStatus implements Status {
     private int remainingTurns;
 
     /**
+     * Display instance used to output spawn messages to the console.
+     */
+    private Display display = new Display();
+
+    /**
      * Construct a Bleeding status with custom damage and duration values.
      *
      * @param damagePerTick damage to apply each tick
@@ -57,7 +63,7 @@ public class BleedingStatus implements Status {
         if (bleedable != null ){
             bleedable.bleed(this.damagePerTick);
             this.remainingTurns--;
-            System.out.println(this);
+            display.println(""+this);
         }
     }
 

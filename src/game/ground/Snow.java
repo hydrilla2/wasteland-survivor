@@ -51,6 +51,13 @@ public class Snow extends Ground implements Coating {
         return AbilityInjector.getFrostbite();
     }
 
+    /**
+     * Applies the poison effect to the target actor when the coating is active.
+     *
+     * @param target the {@link Actor} being poisoned
+     * @param map    the {@link GameMap} containing the target
+     */
+    @Override
     public void applyEffect(Actor target, GameMap map) {
         if (!target.hasAbility(AbilityInjector.getColdResistant())) {
             Location locationOfTarget = map.locationOf(target);
