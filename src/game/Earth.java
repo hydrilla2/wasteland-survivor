@@ -125,7 +125,7 @@ public class Earth extends World {
 //        forest.at(3, 2).addActor(phoenix);
 
         StatefulCreature dragon = new Dragon();
-        forest.at(2, 1).addActor(dragon);
+        forest.at(2, 3).addActor(dragon);
 
 //        GameFactory.placeAnimals(forest);
 
