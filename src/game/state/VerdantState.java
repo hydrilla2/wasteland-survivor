@@ -15,7 +15,7 @@ import game.status.Status;
  */
 public class VerdantState extends State{
 
-    private final Behaviour behaviour = BehaviourInjector.getCreateGroundBehaviour(new HealingTree(),"plants");
+    private final Behaviour behaviour = BehaviourInjector.getCreateGroundBehaviour(new HealingTree(3,10),"plants");
     private final Status status = AbilityInjector.getCreateGround();
     public static final int DESTROY_STATE_PERCENTAGE = 50;
     public static final int DRAINING_STATE_PERCENTAGE = 75;
