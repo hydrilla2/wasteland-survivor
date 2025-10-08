@@ -4,6 +4,7 @@ import edu.monash.fit2099.engine.actions.Action;
 import edu.monash.fit2099.engine.actors.Actor;
 import edu.monash.fit2099.engine.actors.Behaviour;
 import edu.monash.fit2099.engine.positions.GameMap;
+import game.ground.Fire;
 import game.injector.AbilityInjector;
 import game.injector.ActionInjector;
 
@@ -16,19 +17,15 @@ import game.injector.ActionInjector;
  */
 public class IgniteSurroundingBehaviour implements Behaviour {
 
-    /** Number of turns the ignited fire exits on the map. */
-    private final int fireExistTurn;
+    /** Prototype Fire instance used to ignite surroundings. */
+    private final Fire prototypeFire;
 
-    /** The damage value of ignited fire. */
-    private final int fireBurningDamage;
-
-    /** The damage per turn while burning. */
-    private final int fireBurningTurn;
-
-    public IgniteSurroundingBehaviour(int fireExistTurn, int fireBurningDamage, int fireBurningTurn) {
-        this.fireExistTurn = fireExistTurn;
-        this.fireBurningDamage = fireBurningDamage;
-        this.fireBurningTurn = fireBurningTurn;
+    /**
+     * Constructor for the igniteSurroundingAction class.
+     * @param prototypeFire to have the instance of this type of fire ignited
+     */
+    public IgniteSurroundingBehaviour(Fire prototypeFire) {
+        this.prototypeFire = prototypeFire;
     }
 
     /**
@@ -43,7 +40,7 @@ public class IgniteSurroundingBehaviour implements Behaviour {
     @Override
     public Action generateAction(Actor actor, GameMap map) {
         if (actor.hasAbility(AbilityInjector.getCanIgniteSurrounding())){
-            return ActionInjector.getIgniteSurroundingAction(fireExistTurn, fireBurningDamage, fireBurningTurn);
+            return ActionInjector.getIgniteSurroundingAction(prototypeFire);
         }
 
         return null;

@@ -11,6 +11,7 @@ import edu.monash.fit2099.engine.positions.Ground;
 import edu.monash.fit2099.engine.positions.Location;
 import game.action.*;
 import game.animal.Tameable;
+import game.ground.Fire;
 import game.interfaces.*;
 
 /**
@@ -184,8 +185,13 @@ public final class ActionInjector {
         return new TeleportAction(teleportable, source, destination, malfunctionChance);
     }
 
-    public static Action getIgniteSurroundingAction(int fireExistTurn, int fireBurningDamage, int fireBurningTurn) {
-        return new IgniteSurroundingAction(fireExistTurn, fireBurningDamage, fireBurningTurn);}
+    /**
+     * Creates an IgniteSurroundingAction for actors to teleport to ignite their surroundings
+     * @param prototypeFire the fire to be ignited
+     * @return a new igniteSurroundingAction
+     */
+    public static Action getIgniteSurroundingAction(Fire prototypeFire) {
+        return new IgniteSurroundingAction(prototypeFire);}
 
     /**
      * Creates an action to absorb health from a target.

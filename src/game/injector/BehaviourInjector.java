@@ -4,6 +4,7 @@ import edu.monash.fit2099.engine.actors.Actor;
 import edu.monash.fit2099.engine.actors.Behaviour;
 import edu.monash.fit2099.engine.positions.Ground;
 import game.behaviour.*;
+import game.ground.Fire;
 
 /**
  * Utility class that provides factory methods to inject Behaviour instances.
@@ -98,8 +99,11 @@ public final class BehaviourInjector {
 
     /**
      * Creates a behaviour to ignite surroundings on fire
+     *
+     * @param prototypeFire the fire to be ignited
+     * @return a new IgniteSurroundingBehaviour
      */
-    public static Behaviour getIgniteSurroundingBehaviour(int fireExistTurn, int fireBurningDamage, int fireBurningTurn){
-        return new IgniteSurroundingBehaviour(fireExistTurn, fireBurningDamage, fireBurningTurn);
+    public static Behaviour getIgniteSurroundingBehaviour(Fire prototypeFire){
+        return new IgniteSurroundingBehaviour(prototypeFire);
     }
 }

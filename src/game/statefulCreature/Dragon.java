@@ -1,5 +1,6 @@
 package game.statefulCreature;
 
+import game.ground.Fire;
 import game.injector.AbilityInjector;
 import game.injector.BehaviourInjector;
 import game.injector.StatusInjector;
@@ -33,8 +34,8 @@ public class Dragon extends StatefulCreature{
         this.setIntrinsicWeapon(new DragonBreath());
 
         this.addBehaviour(2, BehaviourInjector.getAttackBehaviour());
-        this.addBehaviour(3, BehaviourInjector.getIgniteSurroundingBehaviour(FIRE_EXIST_TURN,
-                FIRE_BURNING_DAMAGE, FIRE_BURNING_TURN));
+        this.addBehaviour(3, BehaviourInjector.getIgniteSurroundingBehaviour(new Fire(FIRE_EXIST_TURN,
+                FIRE_BURNING_DAMAGE, FIRE_BURNING_TURN)));
         this.addBehaviour(22, BehaviourInjector.getWanderBehaviour());
 
         this.initState(new FireState(this));
