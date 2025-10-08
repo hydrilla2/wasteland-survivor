@@ -1,32 +1,48 @@
 package game.ground;
 
 import edu.monash.fit2099.engine.GameEngineException;
-import edu.monash.fit2099.engine.actors.Actor;
-import edu.monash.fit2099.engine.positions.Ground;
 import edu.monash.fit2099.engine.positions.Location;
-import game.spawner.CaveSpawner;
+import game.injector.StatusInjector;
 import game.animal.Animal;
-import game.interfaces.Spawnable;
+import java.util.Random;
+import java.util.ArrayList;
 
 
 /**
- * A terrain type representing a Cave that can spawn animals.
+ * A terrain type representing a dark {@code Cave} that can spawn animals.
  * <p>
- * The Cave uses a {@link CaveSpawner} to manage which animals can be spawned
- * and when. Each game tick, the Cave attempts to spawn a new animal at its
- * location, provided the location is not already occupied.
+ * The {@code Cave} extends {@link SpawnableGround}, enabling it to automatically
+ * spawn animals over time according to configurable turn intervals and spawn probabilities.
+ * Caves typically act as natural shelters or lairs for certain species (e.g., bears, bats),
+ * and thus always attempt to spawn animals at a 100% probability whenever the interval elapses.
  * </p>
  *
  * @author NG MING JUN
  * @version 1.0
  * @since 2025-09-20
  */
-public class Cave extends Ground implements Spawnable {
+public class Cave extends SpawnableGround {
 
     /**
-     * Responsible for deciding which animal can spawn in this CAVE.
+     * Collection of animal types that this cave may spawn.
      */
-    private final CaveSpawner caveSpawner = new CaveSpawner();
+    private ArrayList<Animal> inventory = new ArrayList();
+
+    /**
+     * Number of turns between spawn attempts.
+     */
+    private final int TURN = 5;
+
+    /**
+     * Probability (in percentage) that an animal will spawn at each spawn check.
+     * Set to {@code 100}, meaning animals always spawn when the turn condition is met.
+     */
+    private final int PROBABILITY_TO_BE_SPAWN = 100;
+
+    /**
+     * Random number generator used for selecting which animal to spawn.
+     */
+    private Random RNG = new Random();
 
     /**
      * Constructor for the Cave terrain.
@@ -36,6 +52,7 @@ public class Cave extends Ground implements Spawnable {
      */
     public Cave() {
         super('C', "Cave");
+        this.addStatus(StatusInjector.getSpawningStatus(this, TURN, PROBABILITY_TO_BE_SPAWN));
     }
 
     /**
@@ -43,40 +60,33 @@ public class Cave extends Ground implements Spawnable {
      *
      * @param spawnableAnimal the animal type to add to the list of possible spawns
      */
-    @Override
     public void addCreature(Animal spawnableAnimal){
-        caveSpawner.addCreature(spawnableAnimal);
+        inventory.add(spawnableAnimal);
     }
 
-
     /**
-     * Called once per game tick. Updates the internal {@link CaveSpawner},
-     * and attempts to spawn an animal at this Cave’s location.
-     * @param currentLocation the {@link Location} of this Cave on the game map
+     * Attempts to spawn a new {@link Animal} at the cave’s current location.
+     * <p>
+     * This method is invoked automatically by the {@link game.status.Spawning}
+     * system when the spawn condition is met. The cave selects a random animal
+     * from its inventory, clones it, and places it in the map if the tile is free.
+     * </p>
+     *
+     * @param location the {@link Location} where the new animal will be spawned
      */
     @Override
-    public void tick(Location currentLocation){
+    public void spawnAnimal(Location location){
 
-        caveSpawner.tick();
-        Actor spawnedAnimal = spawnAnimal();
-        if (spawnedAnimal == null) return; // nowhere to put it, skip this turn
+        int randomNum = RNG.nextInt(inventory.size());
+
+        Animal spawnedAnimal = inventory.get(randomNum).copy();
 
         try {
-            currentLocation.addActor(spawnedAnimal);
-            System.out.println(spawnedAnimal + " has been spawned at " + this.getClass().getSimpleName() + " in " + currentLocation);
+            location.addActor(spawnedAnimal);
+            display.println(spawnedAnimal + " has been spawned at " + this.getClass().getSimpleName() + " in " + location);
 
         } catch (GameEngineException e) {
-            System.out.println("Can't spawn animals because the Cave is occupied!!");
+            display.println("Can't spawn animals because the Cave is occupied!!");
         }
-    }
-
-    /**
-     * Retrieves the next animal to be spawned, as determined by the {@link CaveSpawner}.
-     *
-     * @return an {@link Animal} to spawn, or {@code null} if no animal should be spawned this tick
-     */
-    @Override
-    public Animal spawnAnimal(){
-        return caveSpawner.animalToBeSpawned();
     }
 }

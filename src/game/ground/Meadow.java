@@ -1,11 +1,10 @@
 package game.ground;
 import edu.monash.fit2099.engine.GameEngineException;
-import edu.monash.fit2099.engine.actors.Actor;
-import edu.monash.fit2099.engine.positions.Ground;
 import edu.monash.fit2099.engine.positions.Location;
-import game.spawner.MeadowSpawner;
+import game.injector.AbilityInjector;
+import game.injector.BehaviourInjector;
+import game.injector.StatusInjector;
 import game.animal.Animal;
-import game.interfaces.Spawnable;
 
 /**
  * A type of Ground that represents Meadow environment.
@@ -14,62 +13,51 @@ import game.interfaces.Spawnable;
  * @version 1.0
  * @since 2025-09-20
  */
-public class Meadow extends Ground implements Spawnable {
+public class Meadow extends SpawnableGround {
 
     /**
-     * Responsible for deciding which animal can spawn in this meadow.
+     * Number of turns between spawn attempts.
      */
-    private final MeadowSpawner meadowSpawner = new MeadowSpawner();
+    private final int TURN = 7;
+
+    /**
+     * Probability (in percentage) that an animal will spawn when the turn condition is met.
+     */
+    private final int PROBABILITY_TO_BE_SPAWN = 50;
+
 
     /**
      * Constructor that create a new Meadow ground tile.
      */
     public Meadow() {
         super('w', "Meadow");
+        this.addStatus(StatusInjector.getSpawningStatus(this, TURN, PROBABILITY_TO_BE_SPAWN));
     }
 
     /**
-     * Add an animal to the internal creature pool managed by this meadow's
-     * meadowSpawner.
+     * Spawns an {@link Animal} from the internal pool if the tile is unoccupied.
+     * <p>
+     * This method is invoked by the {@link game.status.Spawning} system when
+     * the probabilistic spawning condition is satisfied.
+     * </p>
      *
-     * @param spawnableAnimal   the Animal to add
+     * @param location the {@link Location} where the animal will be spawned
      */
     @Override
-    public void addCreature(Animal spawnableAnimal){
-        meadowSpawner.addCreature(spawnableAnimal);
-    }
+    public void spawnAnimal(Location location){
+        int randomNum = RNG.nextInt(inventory.size());
 
-    /**
-     * Called once per turn to update the meadow's state.
-     *
-     * @param currentLocation The location of the Ground
-     */
-    @Override
-    public void tick(Location currentLocation){
+        Animal spawnedAnimal = inventory.get(randomNum).copy();
 
-        meadowSpawner.tick();
-        Actor spawnedAnimal = spawnAnimal();
-        if (spawnedAnimal != null) {
+        try {
+            location.addActor(spawnedAnimal);
+            spawnedAnimal.enableAbility(AbilityInjector.getConsumer());
+            spawnedAnimal.addBehaviour(1, BehaviourInjector.getConsumeBehaviour());
+            display.println(spawnedAnimal + " has been spawned at " + this.getClass().getSimpleName()
+                    + " in " + location);
 
-            try {
-                currentLocation.addActor(spawnedAnimal);
-                System.out.println(spawnedAnimal + " has been spawned at " + this.getClass().getSimpleName() + " in " + currentLocation);
-
-            } catch (GameEngineException e) {
-                System.out.println("Can't spawn animals because the meadow is " +
-                        "occupied!!");
-            }
+        } catch (GameEngineException e) {
+            display.println("Can't spawn animals because the Cave is occupied!!");
         }
-    }
-
-    /**
-     * Determine which animal should be spawned this tick.
-     *
-     * @return  the animal to be spawned,
-     *          null if no animal should spawn
-     */
-    @Override
-    public Animal spawnAnimal(){
-        return meadowSpawner.animalToBeSpawned();
     }
 }
