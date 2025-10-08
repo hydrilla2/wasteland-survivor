@@ -3,6 +3,7 @@ package game.statefulCreature;
 import game.injector.AbilityInjector;
 import game.injector.BehaviourInjector;
 import game.state.DestroyState;
+import game.state.DrainingState;
 import game.weapon.Wing;
 
 /**
@@ -17,7 +18,7 @@ public class Phoenix extends StatefulCreature {
     public Phoenix(){
         super("Phoenix",'P',200);
         this.addBehaviour(22, BehaviourInjector.getWanderBehaviour());
-        this.initStatus(new DestroyState(this));
+        this.initStatus(new DrainingState(this));
         this.setIntrinsicWeapon(new Wing());
         this.enableAbility(AbilityInjector.getCanBeAttacked());
         this.enableAbility(AbilityInjector.getCanAttack());
