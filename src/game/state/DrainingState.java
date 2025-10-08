@@ -26,7 +26,7 @@ public class DrainingState extends State{
      */
     public DrainingState(StatefulCreature stateOwner){
         super(stateOwner);
-        this.delayInactive = TimeHandle.NON_DELAY;
+        this.delayInactive = TimeHandle.DELAY;
     }
 
     /**

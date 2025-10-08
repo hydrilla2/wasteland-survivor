@@ -19,6 +19,7 @@ public abstract class StatefulCreature extends NonPlayerActor {
     private State currentState;
     private State nextState;
     private boolean isChangeState = false;
+    private String changeStateMessage;
 
     /**
      * Creates a StatefulCreature object.
@@ -69,8 +70,16 @@ public abstract class StatefulCreature extends NonPlayerActor {
      */
     @Override
     public String toString() {
-        return super.toString() + " (" + this.currentState + ")";
+        if (changeStateMessage != null) {
+            String result = super.toString() + " (" + changeStateMessage + ")";
+            result += " -> " + this.currentState;
+            changeStateMessage = null;
+            return result;
+        } else {
+            return super.toString() + " (" + this.currentState + ")";
+        }
     }
+
 
 
     /**
@@ -107,7 +116,7 @@ public abstract class StatefulCreature extends NonPlayerActor {
     public Action playTurn(ActionList actions, Action lastAction, GameMap map, Display display) {
         Action action = super.playTurn(actions, lastAction, map, display);
         if (isChangeState){
-            display.println(this + " changes from " + this.currentState + " to " + this.nextState);
+            changeStateMessage = this.currentState.toString();
             this.changeState();
         }
         return action;
