@@ -15,6 +15,7 @@ import edu.monash.fit2099.engine.positions.Location;
  * Adrian Kristanto
  *
  * @author Tan Ying Bin
+ * @modified Tan Le Han
  * @since 19/9/2025
  */
 public class Fire extends Ground {
@@ -23,10 +24,10 @@ public class Fire extends Ground {
     private int existTurn;
 
     /** The damage value of fire. */
-    public int damage;
+    private final int damage;
 
     /** The damage per turn while burning. */
-    public int damageTurn;
+    private final int damageTurn;
 
     /**
      * Constructor for Fire.
@@ -41,6 +42,30 @@ public class Fire extends Ground {
         this.existTurn = existTurn;
         this.damage = damage;
         this.damageTurn = damageTurn;
+    }
+
+    /**
+     * Copy constructor.
+     * Creates a new Fire with the same configuration as 'other', but independent state.
+     * Note: This is done to remove connascence of position(pass object instead of multiple int values)
+     *       and to provide defensive copy
+     * @param other the Fire to copy
+     */
+    public Fire(Fire other) {
+        super('^', "Fire"); // keep same display char and name
+        this.existTurn = other.existTurn;
+        this.damage = other.damage;
+        this.damageTurn = other.damageTurn;
+    }
+
+    /**
+     * Factory method that returns a fresh copy of this Fire.
+     * Subclasses should override this to return their specific type.
+     * Note: This is done to remove connascence of position(pass object instead of multiple int values)
+     *       and to provide defensive copy.
+     */
+    public Fire copy() {
+        return new Fire(this);
     }
 
     /**
