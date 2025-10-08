@@ -98,8 +98,8 @@ public final class GameFactory {
      * thrown at runtime.
      * </p>
      *
-     * @param forest the forest {@link GameMap} containing source teleport tiles
-     * @param plains the plains {@link GameMap} containing potential destinations
+     * @param forest the forest {@link GameMap} containing source teleport tiles & possible destinations
+     * @param plains the plains {@link GameMap} containing source teleport tiles & possible destinations
      * @throws NullPointerException if either {@code forest} or {@code plains} is null
      */
     public static void registerTeleportLocations(GameMap forest, GameMap plains) {
@@ -112,6 +112,16 @@ public final class GameFactory {
         Teleportable teleCircle1 = circleLocation1.getGroundAs(Teleportable.class);
         teleCircle1.addLocation(forest.at(7, 7));
         teleCircle1.addLocation(plains.at(0,0));
+
+        Location doorLocation2 = plains.at(1,0);
+        Teleportable teleDoor2 = doorLocation2.getGroundAs(Teleportable.class);
+        teleDoor2.addLocation(forest.at(0, 0));
+        teleDoor2.addLocation(plains.at(0, 0));
+
+        Location circleLocation2 = plains.at(1,2);
+        Teleportable teleCircle2 = circleLocation2.getGroundAs(Teleportable.class);
+        teleCircle2.addLocation(forest.at(0, 0));
+        teleCircle2.addLocation(plains.at(0, 0));
     }
 
     public static void registerSpawnAnimals(GameMap forest, GameMap plains) {
