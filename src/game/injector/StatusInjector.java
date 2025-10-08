@@ -2,11 +2,8 @@ package game.injector;
 
 import edu.monash.fit2099.engine.actors.Actor;
 import edu.monash.fit2099.engine.capabilities.Status;
-import game.interfaces.Bleedable;
+import game.interfaces.*;
 import game.statefulCreature.StatefulCreature;
-import game.interfaces.Flammable;
-import game.interfaces.Frostable;
-import game.interfaces.Poissonable;
 import game.status.BleedingStatus;
 import game.status.Burning;
 import game.status.StateStatus;
@@ -123,5 +120,18 @@ public final class StatusInjector {
      */
     public static Status getSurvivalAttritionStatus(Actor actor){
         return new SurvivalAttritionStatus(actor);
+    }
+
+    /**
+     * Creates and returns a {@link Spawning} status that enables periodic
+     * creature spawning behaviour for a {@link Spawnable} ground or entity.
+     *
+     * @param spawnable             the entity capable of spawning new creatures
+     * @param turn                  number of turns between spawn checks
+     * @param probabilityToBeSpawn  probability (0–100) that spawning occurs on each check
+     * @return a new instance of {@link Spawning}
+     */
+    public static Status getSpawningStatus(Spawnable spawnable, int turn, int probabilityToBeSpawn){
+        return new Spawning(spawnable, turn, probabilityToBeSpawn);
     }
 }

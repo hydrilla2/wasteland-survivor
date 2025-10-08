@@ -1,5 +1,6 @@
 package game.interfaces;
 
+import edu.monash.fit2099.engine.positions.Location;
 import game.animal.Animal;
 
 /**
@@ -17,7 +18,7 @@ public interface Spawnable {
      *
      * @return  A newly created Animal instance.
      */
-    public Animal spawnAnimal();
+    public void spawnAnimal(Location location);
 
     /**
      * Adds a creature to the collection of spawned animals.
