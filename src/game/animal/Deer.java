@@ -17,7 +17,7 @@ import game.interfaces.Poissonable;
  * @version 1.0
  * @since 2025-09-10
  */
-public class Deer extends Animal implements Frostable, Poissonable {
+public class Deer extends Animal{
 
     /**
      * Creates a Deer with default HP and wandering behaviour.
@@ -51,28 +51,5 @@ public class Deer extends Animal implements Frostable, Poissonable {
     @Override
     public Animal copy(){
         return new Deer();
-    }
-
-    /**
-     * Applies frostbite damage to the deer, reducing its warmth level.
-     *
-     * @param damage the amount of warmth reduction
-     */
-    public void frostbitten(int damage) {
-        this.modifyAttribute(Attribute.WARMTH,
-                ActorAttributeOperation.DECREASE,damage);
-        display.println(this + " is frostbitten, decreasing warmth level " +
-                "by " + damage + "!");
-    }
-
-    /**
-     * Applies poison damage to the deer.
-     *
-     * @param damage the amount of poison damage to apply
-     */
-    @Override
-    public void poissonate(int damage){
-        this.hurt(damage);
-        display.println(this + " takes " + damage + " poisson damage!");
     }
 }

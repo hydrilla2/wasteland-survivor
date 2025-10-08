@@ -75,11 +75,13 @@ import java.util.List;
 
         List<Coating> coatingItems = owner.getItemInventoryAs(Coating.class);
         for(Coating coatingItem: coatingItems){
-            actions.add(ActionInjector.getCoatingAction(this, coatingItem));
+            if(!isCoatingSame(coatingItem)){
+                actions.add(ActionInjector.getCoatingAction(this, coatingItem));
+            }
         }
 
         Coating groundSrc = map.locationOf(owner).getGroundAs(Coating.class);
-        if (groundSrc != null) {
+        if (groundSrc != null && !isCoatingSame(groundSrc)) {
             actions.add(ActionInjector.getCoatingAction(this, groundSrc));
         }
 
@@ -144,6 +146,13 @@ import java.util.List;
     @Override
     public void setCurrentCoating(Coating coating) {
         this.currentCoating = coating;
+    }
+
+    public boolean isCoatingSame(Coating coating){
+        if (currentCoating == null || coating == null){
+            return false;
+        }
+        return currentCoating.getClass().equals(coating.getClass());
     }
 
     /**

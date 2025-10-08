@@ -19,7 +19,7 @@ import game.weapon.Bite;
  * @version 1.0
  * @since 2025-09-10
  */
-public class Wolf extends Animal implements Frostable, Poissonable {
+public class Wolf extends Animal {
 
     /**
      * Creates a Wolf with default HP and attack and wander behaviours and hostile to the player with bite intrinsic weapon.
@@ -53,28 +53,5 @@ public class Wolf extends Animal implements Frostable, Poissonable {
     @Override
     public Animal copy() {
         return new Wolf();
-    }
-
-    /**
-     * Applies frostbite damage to the wolf, reducing its warmth level.
-     *
-     * @param damage the amount of warmth reduction
-     */
-    public void frostbitten(int damage) {
-        this.modifyAttribute(Attribute.WARMTH,
-                ActorAttributeOperation.DECREASE,damage);
-        display.println(this + " is frostbitten, decreasing warmth level " +
-                "by " + damage + "!");
-    }
-
-    /**
-     * Applies poison damage to the wolf.
-     *
-     * @param damage the amount of poison damage to apply
-     */
-    @Override
-    public void poissonate(int damage){
-        this.hurt(damage);
-        display.println(this + " takes " + damage + " poisson damage!");
     }
 }

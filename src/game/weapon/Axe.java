@@ -78,11 +78,14 @@ public class Axe extends GameWeaponItem implements Coatable{
 
         List<Coating> coatingItems = owner.getItemInventoryAs(Coating.class);
         for(Coating coatingItem: coatingItems){
-            actions.add(ActionInjector.getCoatingAction(this, coatingItem));
+            if(!isCoatingSame(coatingItem)){
+                actions.add(ActionInjector.getCoatingAction(this, coatingItem));
+
+            }
         }
 
         Coating groundSrc = map.locationOf(owner).getGroundAs(Coating.class);
-        if (groundSrc != null) {
+        if (groundSrc != null && !isCoatingSame(groundSrc)) {
             actions.add(ActionInjector.getCoatingAction(this, groundSrc));
         }
 
@@ -109,7 +112,7 @@ public class Axe extends GameWeaponItem implements Coatable{
 
         // 50% chance to cause bleeding
         Bleedable bleedable = target.asCapability(Bleedable.class).orElse(null);
-        if (this.isBled() && bleedable != null) {
+        if (this.isBled(bleedable)) {
             target.addStatus(StatusInjector.getBleedingStatus(bleedable,BLEEDING_DAMAGE_PER_TURN,BLEEDING_DURATION));
         }
 
@@ -154,8 +157,16 @@ public class Axe extends GameWeaponItem implements Coatable{
      *
      * @return boolean
      */
-    public boolean isBled(){
-        return rand.nextInt(100) <= CHANCE_TO_BLEEDING;
+    public boolean isBled(Bleedable bleedable){
+        return bleedable != null &&
+                rand.nextInt(100) <= CHANCE_TO_BLEEDING;
+    }
+
+    public boolean isCoatingSame(Coating coating){
+       if (currentCoating == null || coating == null){
+           return false;
+       }
+        return currentCoating.getClass().equals(coating.getClass());
     }
 
     /**
