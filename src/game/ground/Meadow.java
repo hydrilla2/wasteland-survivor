@@ -16,29 +16,19 @@ import game.animal.Animal;
 public class Meadow extends SpawnableGround {
 
     /**
-     * Number of turns between spawn attempts.
-     */
-    private final int TURN = 7;
-
-    /**
-     * Probability (in percentage) that an animal will spawn when the turn condition is met.
-     */
-    private final int PROBABILITY_TO_BE_SPAWN = 50;
-
-
-    /**
      * Constructor that create a new Meadow ground tile.
      */
     public Meadow() {
-        super('w', "Meadow");
-        this.addStatus(StatusInjector.getSpawningStatus(this, TURN, PROBABILITY_TO_BE_SPAWN));
+        super('w', "Meadow",7,50);
     }
 
     /**
      * Spawns an {@link Animal} from the internal pool if the tile is unoccupied.
      * <p>
-     * This method is invoked by the {@link game.status.Spawning} system when
-     * the probabilistic spawning condition is satisfied.
+     * This method overrides {@link SpawnableGround#spawnAnimal(Location)} to add
+     * specific post-spawn behaviour unique to {@code Meadow} creatures. After
+     * spawning, the new animal gains the {@code Consumer} ability and
+     * {@code ConsumeBehaviour}, allowing it to interact with surrounding food sources.
      * </p>
      *
      * @param location the {@link Location} where the animal will be spawned

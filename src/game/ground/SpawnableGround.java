@@ -1,7 +1,6 @@
 package game.ground;
 
 import edu.monash.fit2099.engine.GameEngineException;
-import edu.monash.fit2099.engine.actors.Actor;
 import edu.monash.fit2099.engine.displays.Display;
 import edu.monash.fit2099.engine.positions.Ground;
 import edu.monash.fit2099.engine.positions.Location;
@@ -40,13 +39,31 @@ public class SpawnableGround extends Ground implements Spawnable {
     protected final Display display = new Display();
 
     /**
+     * Counter to keep track of the number of turns passed.
+     */
+    protected int counter;
+
+    /**
+     * Number of turns between spawn attempts.
+     */
+    protected final int TURN;
+
+    /**
+     * Probability (in percentage) that an animal will spawn at each spawn check.
+     * Set to {@code 100}, meaning animals always spawn when the turn condition is met.
+     */
+    private final int PROBABILITY_TO_BE_SPAWN;
+
+    /**
      * Constructs a {@code SpawnableGround} tile with a visual representation and name.
      *
      * @param displayChar the character symbol representing this ground on the map
      * @param name        the textual name of the ground (e.g. "Meadow", "Cave")
      */
-    public SpawnableGround(char displayChar, String name) {
+    public SpawnableGround(char displayChar, String name,int TURN,int PROBABILITY_TO_BE_SPAWN) {
         super(displayChar,name);
+        this.TURN = TURN;
+        this.PROBABILITY_TO_BE_SPAWN = PROBABILITY_TO_BE_SPAWN;
     }
 
     /**
@@ -83,5 +100,40 @@ public class SpawnableGround extends Ground implements Spawnable {
         } catch (GameEngineException e) {
             display.println("Can't spawn animals because the Cave is occupied!!");
         }
+    }
+
+    /**
+     * Invoked once per game turn to update the ground’s internal counter
+     * and perform spawning checks when conditions are met.
+     *
+     * @param location the {@link Location} where this ground tile resides
+     */
+    public void tick(Location location) {
+        if (isThisTurn()) {
+            if (isSpawned()){
+                this.spawnAnimal(location);
+            }
+        }
+        counter++;
+    }
+
+    /**
+     * Determines whether the current turn satisfies the spawn interval condition.
+     *
+     * @return {@code true} if the current turn is a multiple of {@code TURN}, {@code false} otherwise
+     */
+    public boolean isThisTurn(){
+        return counter > 0 && counter % TURN == 0;
+    }
+
+    /**
+     * Determines whether the spawn attempt succeeds this turn
+     * based on the configured probability.
+     *
+     * @return {@code true} if the random roll is less than
+     *         {@code PROBABILITY_TO_BE_SPAWN}, {@code false} otherwise
+     */
+    public boolean isSpawned(){
+        return RNG.nextInt(100) < PROBABILITY_TO_BE_SPAWN;
     }
 }

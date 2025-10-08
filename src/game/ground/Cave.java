@@ -24,52 +24,24 @@ import java.util.ArrayList;
 public class Cave extends SpawnableGround {
 
     /**
-     * Collection of animal types that this cave may spawn.
-     */
-    private ArrayList<Animal> inventory = new ArrayList();
-
-    /**
-     * Number of turns between spawn attempts.
-     */
-    private final int TURN = 5;
-
-    /**
-     * Probability (in percentage) that an animal will spawn at each spawn check.
-     * Set to {@code 100}, meaning animals always spawn when the turn condition is met.
-     */
-    private final int PROBABILITY_TO_BE_SPAWN = 100;
-
-    /**
-     * Random number generator used for selecting which animal to spawn.
-     */
-    private Random RNG = new Random();
-
-    /**
      * Constructor for the Cave terrain.
      * <p>
      * Displays as 'C' on the map.
      * </p>
      */
     public Cave() {
-        super('C', "Cave");
-        this.addStatus(StatusInjector.getSpawningStatus(this, TURN, PROBABILITY_TO_BE_SPAWN));
+        super('C', "Cave",5, 100);
+
     }
 
     /**
-     * Registers a new animal that this Cave may spawn in the future.
-     *
-     * @param spawnableAnimal the animal type to add to the list of possible spawns
-     */
-    public void addCreature(Animal spawnableAnimal){
-        inventory.add(spawnableAnimal);
-    }
-
-    /**
-     * Attempts to spawn a new {@link Animal} at the cave’s current location.
+     * Attempts to spawn a new {@link Animal} from the cave’s internal pool.
      * <p>
-     * This method is invoked automatically by the {@link game.status.Spawning}
-     * system when the spawn condition is met. The cave selects a random animal
-     * from its inventory, clones it, and places it in the map if the tile is free.
+     * This method is automatically invoked by the tick
+     * system whenever the spawn timer elapses. It randomly selects an animal
+     * from the cave’s {@code inventory}, deep-copies it, and adds it to the
+     * current {@link Location}. If the tile is already occupied, the spawning
+     * attempt fails gracefully, outputting a message to the console.
      * </p>
      *
      * @param location the {@link Location} where the new animal will be spawned

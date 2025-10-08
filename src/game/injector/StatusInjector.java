@@ -121,17 +121,4 @@ public final class StatusInjector {
     public static Status getSurvivalAttritionStatus(Actor actor){
         return new SurvivalAttritionStatus(actor);
     }
-
-    /**
-     * Creates and returns a {@link Spawning} status that enables periodic
-     * creature spawning behaviour for a {@link Spawnable} ground or entity.
-     *
-     * @param spawnable             the entity capable of spawning new creatures
-     * @param turn                  number of turns between spawn checks
-     * @param probabilityToBeSpawn  probability (0–100) that spawning occurs on each check
-     * @return a new instance of {@link Spawning}
-     */
-    public static Status getSpawningStatus(Spawnable spawnable, int turn, int probabilityToBeSpawn){
-        return new Spawning(spawnable, turn, probabilityToBeSpawn);
-    }
 }
