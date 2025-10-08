@@ -31,6 +31,9 @@ public abstract class NonPlayerActor extends Actor implements Flammable, Bleedab
      */
     private Map<Integer, Behaviour> behaviours = new TreeMap<>();
 
+    /**
+     * Display instance used to output spawn messages to the console.
+     */
     protected final Display display = new Display();
 
     /**
