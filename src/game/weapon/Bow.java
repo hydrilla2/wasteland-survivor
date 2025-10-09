@@ -148,6 +148,14 @@ import java.util.List;
         this.currentCoating = coating;
     }
 
+    /**
+     * Check if the weapon is currently coated with the same Coating source
+     *
+     * @param coating the current {@link Coating}
+     * @return  true if the weapon is currently coated with the same Coating
+     *          source,
+     *          false otherwise
+     */
     public boolean isCoatingSame(Coating coating){
         if (currentCoating == null || coating == null){
             return false;
