@@ -3,6 +3,7 @@ package game.state;
 import edu.monash.fit2099.engine.GameEntity;
 import edu.monash.fit2099.engine.actors.attributes.ActorAttributeOperation;
 import edu.monash.fit2099.engine.actors.attributes.BaseAttributes;
+import edu.monash.fit2099.engine.displays.Display;
 import edu.monash.fit2099.engine.positions.Location;
 import game.statefulCreature.StatefulCreature;
 
@@ -48,6 +49,10 @@ public class GrowState extends State{
      */
     @Override
     public void applyEffect(GameEntity gameEntity, Location location) {
+        Display display = new Display();
+        display.println(this.stateOwner + " has grown bigger, " +
+                "its health has been fully restored and increased max health by "
+                + INCREASE_MAX_HEALTH_POINT);
         this.stateOwner.modifyStatsMaximum(
                 BaseAttributes.HEALTH,
                 ActorAttributeOperation.INCREASE,
