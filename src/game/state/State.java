@@ -16,12 +16,21 @@ import java.util.Random;
  */
 public abstract class State implements Status {
 
-    /** The creature that owns this state */
+    /**
+     * The creature that currently owns this state.
+     */
     protected final StatefulCreature stateOwner;
 
+    /**
+     * Show whether this state is currently active.
+     */
     private boolean active = true;
 
+    /**
+     * The definition of timing behavior for deactivation.
+     */
     protected TimeHandle delayInactive = TimeHandle.ORIGINAL_NON_DELAY;
+
     /**
      * Constructor
      *
@@ -31,6 +40,16 @@ public abstract class State implements Status {
         this.stateOwner = stateOwner;
     }
 
+    /**
+     * Handles the ticking logic for the state each turn.
+     *
+     * If the state should deactivate immediately, it becomes inactive.
+     * Otherwise, it applies its effect and possibly transitions to another state.
+     *
+     *
+     * @param currEntity the current entity affected by this state
+     * @param location the location where the entity is situated
+     */
     @Override
     public void tickStatus(GameEntity currEntity, Location location) {
         if (delayInactive == TimeHandle.NON_DELAY){
@@ -41,6 +60,14 @@ public abstract class State implements Status {
         this.nextState();
     }
 
+    /**
+     * Checks whether this state is still active.
+     *
+     * If inactive, it removes previous applied effects.
+     *
+     *
+     * @return true if the state is active, false otherwise
+     */
     @Override
     public boolean isStatusActive() {
         if (!active){
@@ -49,6 +76,13 @@ public abstract class State implements Status {
         return active;
     }
 
+    /**
+     * Deactivates this state based on its delay configuration.
+     *
+     * If the state is set to delay deactivation, it will remain active for one more turn.
+     * Otherwise, it becomes inactive immediately.
+     *
+     */
     protected void deActive(){
         if (delayInactive == TimeHandle.DELAY) {
             active = true;

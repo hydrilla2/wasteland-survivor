@@ -15,7 +15,10 @@ import game.statefulCreature.StatefulCreature;
  */
 public class DestroyState extends State {
 
+    /** The probability (in %) to transition from DestroyState to VerdantState. */
     public static final int VERDANT_STATE_PERCENTAGE = 25;
+
+    /** The probability (in %) to transition from DestroyState to DrainingState. */
     public static final int DRAINING_STATE_PERCENTAGE = 50;
 
     /**

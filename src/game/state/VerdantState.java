@@ -5,7 +5,6 @@ import edu.monash.fit2099.engine.displays.Display;
 import edu.monash.fit2099.engine.positions.Ground;
 import edu.monash.fit2099.engine.positions.Location;
 import game.ability.Abilities;
-import game.ground.Dirt;
 import game.injector.AbilityInjector;
 import game.plant.HealingTree;
 import game.statefulCreature.StatefulCreature;
@@ -18,9 +17,16 @@ import game.statefulCreature.StatefulCreature;
  */
 public class VerdantState extends State{
 
+    /** Ability that allows the creature to be attacked by others. */
     private final Abilities canBeAttacked = AbilityInjector.getCanBeAttacked();
+
+    /** Ability that allows the creature to attack other actors. */
     private final Abilities canAttack = AbilityInjector.getCanAttack();
+
+    /** The probability (in %) to transition from VerdantState to DestroyState. */
     public static final int DESTROY_STATE_PERCENTAGE = 25;
+
+    /** The probability (in %) to transition from VerdantState to DrainingState. */
     public static final int DRAINING_STATE_PERCENTAGE = 50;
 
     /**
