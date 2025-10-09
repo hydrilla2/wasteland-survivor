@@ -34,6 +34,9 @@ public abstract class GameWeaponItem extends Item implements Weapon {
     /** Shared random number generator for hit calculations. */
     protected final Random rand = new Random();
 
+    /** Indicates if the most recent attack with this weapon was successful. */
+    protected boolean attackHit;
+
     /**
      * Constructs a weapon with specified stats.
      *
@@ -88,9 +91,10 @@ public abstract class GameWeaponItem extends Item implements Weapon {
      */
     @Override
     public String attack(Actor attacker, Actor target, GameMap map) {
+        attackHit = isHit();
 
         // Check for miss
-        if (!isHit()) {
+        if (!attackHit) {
             return attacker + " misses " + target + " with " + this;
         }
 

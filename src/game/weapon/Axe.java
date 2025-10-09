@@ -103,21 +103,18 @@ public class Axe extends GameWeaponItem implements Coatable{
      */
     @Override
     public String attack(Actor attacker, Actor target, GameMap map) {
-        if (!this.isHit()) {
-            return attacker + " misses " + target + " with " + this;
-        }
+        String result = super.attack(attacker, target, map);
 
-        target.hurt(damage);
-        String result = String.format("%s %s %s for %d damage ", attacker, verb(), target, damage);
+        if (attackHit) {
+            // 50% chance to cause bleeding
+            Bleedable bleedable = target.asCapability(Bleedable.class).orElse(null);
+            if (this.isBled(bleedable)) {
+                target.addStatus(StatusInjector.getBleedingStatus(bleedable, BLEEDING_DAMAGE_PER_TURN, BLEEDING_DURATION));
+            }
 
-        // 50% chance to cause bleeding
-        Bleedable bleedable = target.asCapability(Bleedable.class).orElse(null);
-        if (this.isBled(bleedable)) {
-            target.addStatus(StatusInjector.getBleedingStatus(bleedable,BLEEDING_DAMAGE_PER_TURN,BLEEDING_DURATION));
-        }
-
-        if (hasCoating()) {
-            currentCoating.applyEffect(target, map);
+            if (hasCoating()) {
+                currentCoating.applyEffect(target, map);
+            }
         }
 
         return result;
