@@ -5,6 +5,7 @@ import edu.monash.fit2099.engine.actions.ActionList;
 import edu.monash.fit2099.engine.actors.Actor;
 import edu.monash.fit2099.engine.actors.Behaviour;
 import edu.monash.fit2099.engine.actors.attributes.ActorAttributeOperation;
+import edu.monash.fit2099.engine.actors.attributes.BaseAttributes;
 import edu.monash.fit2099.engine.displays.Display;
 import edu.monash.fit2099.engine.positions.GameMap;
 import game.attribute.Attribute;
@@ -135,10 +136,12 @@ public abstract class NonPlayerActor extends Actor implements Flammable, Bleedab
      * @param damage the amount of warmth reduction
      */
     public void frostbitten(int damage) {
-        this.modifyAttribute(Attribute.WARMTH,
-                ActorAttributeOperation.DECREASE,damage);
-        display.println(this + " is frostbitten, decreasing warmth level " +
-                "by " + damage + "!");
+        if (this.hasStatistic(Attribute.WARMTH)) {
+            this.modifyAttribute(Attribute.WARMTH,
+                    ActorAttributeOperation.DECREASE, damage);
+            display.println(this + " is frostbitten, decreasing warmth level " +
+                    "by " + damage + "!");
+        }
     }
 
     /**
