@@ -7,7 +7,8 @@ import edu.monash.fit2099.engine.positions.Exit;
 import edu.monash.fit2099.engine.positions.GameMap;
 import edu.monash.fit2099.engine.positions.Location;
 import edu.monash.fit2099.engine.weapons.Weapon;
-import game.action.AttackAction;
+import game.injector.ActionInjector;
+
 import java.util.Random;
 
 /**
@@ -31,7 +32,7 @@ public abstract class GameWeaponItem extends Item implements Weapon {
     protected final int hitRate;
 
     /** Shared random number generator for hit calculations. */
-    protected final Random rand = new java.util.Random();
+    protected final Random rand = new Random();
 
     /**
      * Constructs a weapon with specified stats.
@@ -67,7 +68,7 @@ public abstract class GameWeaponItem extends Item implements Weapon {
                 Location destination = exit.getDestination();
                 Actor target = destination.getActor();
                 if (target != null && target != owner) {
-                    actions.add(new AttackAction(target, exit.getName(), this));
+                    actions.add(ActionInjector.getAttackAction(target, exit.getName(), this));
                 }
             }
         }
@@ -89,7 +90,7 @@ public abstract class GameWeaponItem extends Item implements Weapon {
     public String attack(Actor attacker, Actor target, GameMap map) {
 
         // Check for miss
-        if (rand.nextInt(100) >= this.hitRate) {
+        if (!isHit()) {
             return attacker + " misses " + target + " with " + this;
         }
 
@@ -122,11 +123,11 @@ public abstract class GameWeaponItem extends Item implements Weapon {
     }
 
     /**
-     * Gets hit rate percentage.
+     *return true if the weapon meets the probability to hit the target
      *
-     * @return hit rate (0-100)
+     * @return boolean
      */
-    public int chanceToHit() {
-        return this.hitRate;
+    public boolean isHit(){
+        return rand.nextInt(100) <= this.hitRate;
     }
 }

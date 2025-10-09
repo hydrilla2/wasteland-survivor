@@ -1,79 +1,68 @@
-package game.ground;
-import edu.monash.fit2099.engine.GameEngineException;
-import edu.monash.fit2099.engine.actors.Actor;
-import edu.monash.fit2099.engine.positions.Ground;
-import edu.monash.fit2099.engine.positions.Location;
-import game.spawner.TundraSpawner;
-import game.animal.Animal;
-import game.interfaces.Spawnable;
-
-/**
- * A terrain type representing Tundra that can spawn animals.
- * <p>
- * The Tundra uses a {@link TundraSpawner} to manage which animals can
- * be spawned. On each game tick, the Tundra attempts to spawn an animal
- * at its location if it is unoccupied.
- * </p>
- *
- * @author NG MING JUN
- * @version 1.0
- * @since 2025-09-20
- */
-public class Tundra extends Ground implements Spawnable {
+    package game.ground;
+    import edu.monash.fit2099.engine.GameEngineException;
+    import edu.monash.fit2099.engine.actors.attributes.ActorAttributeOperation;
+    import edu.monash.fit2099.engine.actors.attributes.BaseAttributes;
+    import edu.monash.fit2099.engine.positions.Location;
+    import game.injector.AbilityInjector;
+    import game.injector.StatusInjector;
+    import game.animal.Animal;
 
     /**
-     * Responsible for deciding which animal can spawn in this TUNDRA.
-     */
-    private final TundraSpawner tundraSpawner = new TundraSpawner();
-
-    /**
-     * Constructor for the Tundra terrain.
-     * <p>
-     * Displays as '_' on the game map.
-     * </p>
-     */
-    public Tundra() {
-        super('_', "Tundra");
-    }
-
-    /**
-     * Registers a new animal type that the Tundra may spawn in the future.
+     * A terrain type representing a frigid, snow-covered {@code Tundra}
+     * environment capable of spawning cold-resistant animals.
      *
-     * @param spawnableAnimal the animal type to add to the spawner
+     * <p>
+     * This class encapsulates tundra-specific logic while reusing the spawning
+     * framework provided by {@link SpawnableGround}, thus promoting modularity
+     * and compliance with the <b>Open-Closed Principle (OCP)</b>.
+     * </p>
+     *
+     * @author NG MING JUN
+     * @version 2.0
+     * @since
+     *  2025-9-29
      */
-    @Override
-    public void addCreature(Animal spawnableAnimal){
-        tundraSpawner.addCreature(spawnableAnimal);
-    }
+    public class Tundra extends SpawnableGround {
 
-    /**
-     * Called once per game tick. Attempts to spawn an animal using
-     * the {@link TundraSpawner}. If an animal is chosen and the
-     * location is free, the animal is added to the map.
-     * @param currentLocation the location of this Tundra on the game map
-     */
-    @Override
-    public void tick(Location currentLocation){
+        /**
+         * Additional maximum health points granted to tundra-spawned animals.
+         */
+        private final int INCREASE_MAX_HEALTH_POINT = 10;
 
-        Actor spawnedAnimal = spawnAnimal();
-        if (spawnedAnimal == null) return; // nowhere to put it, skip this turn
 
-        try {
-            currentLocation.addActor(spawnedAnimal);
-            System.out.println(spawnedAnimal + " has been spawned at " + this.getClass().getSimpleName() + " in " + currentLocation);
+        /**
+         * Constructor for the Tundra terrain.
+         * <p>
+         * Displays as '_' on the game map.
+         * </p>
+         */
+        public Tundra() {
+            super('_', "Tundra",1,5);
+        }
 
-        } catch (GameEngineException e) {
-            System.out.println("Can't spawn animals because the tundra is occupied!!");
+        /**
+         * Randomly spawns an {@link Animal} instance from this ground's internal pool
+         * onto the specified {@link Location}.
+         *
+         * @param location the {@link Location} at which to spawn the new animal
+         */
+        @Override
+        public void spawnAnimal(Location location){
+            int randomNum = RNG.nextInt(inventory.size());
+
+            Animal spawnedAnimal = inventory.get(randomNum).copy();
+
+
+            try {
+                location.addActor(spawnedAnimal);
+                spawnedAnimal.enableAbility(AbilityInjector.getColdResistant());
+                spawnedAnimal.modifyStatsMaximum(BaseAttributes.HEALTH, ActorAttributeOperation.UPDATE,
+                        spawnedAnimal.getMaximumAttribute(BaseAttributes.HEALTH)+INCREASE_MAX_HEALTH_POINT);
+                display.println(spawnedAnimal + " has been spawned at " + this.getClass().getSimpleName()
+                        + " in " + location);
+
+            } catch (GameEngineException e) {
+                display.println("Can't spawn animals because the Cave is occupied!!");
+            }
         }
     }
-
-    /**
-     * Retrieves the next animal to be spawned, as determined by the {@link TundraSpawner}.
-     *
-     * @return an {@link Animal} to spawn, or {@code null} if no animal should spawn this tick
-     */
-    @Override
-    public Animal spawnAnimal(){
-        return tundraSpawner.animalToBeSpawned();
-    }
-}

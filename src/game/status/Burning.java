@@ -2,6 +2,7 @@ package game.status;
 
 import edu.monash.fit2099.engine.GameEntity;
 import edu.monash.fit2099.engine.capabilities.Status;
+import edu.monash.fit2099.engine.displays.Display;
 import edu.monash.fit2099.engine.positions.Location;
 import game.interfaces.Flammable;
 
@@ -30,6 +31,11 @@ public class Burning implements Status {
     private final int damage;
 
     /**
+     * Display instance used to output turns remaining messages to the console.
+     */
+    private Display display = new Display();
+
+    /**
      * Constructs a new Burning status effect.
      *
      * @param flammable the flammable entity affected by burning
@@ -55,7 +61,7 @@ public class Burning implements Status {
         if (flammable != null) {
             flammable.burn(this.damage);
             this.duration--;
-            System.out.println(this);
+            display.println("" + this);
         }
     }
 

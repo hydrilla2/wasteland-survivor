@@ -14,7 +14,6 @@ import game.attribute.Attribute;
 import game.injector.AbilityInjector;
 import game.injector.ActionInjector;
 import game.injector.StatusInjector;
-import game.status.SurvivalAttritionStatus;
 
 
 /**
@@ -62,7 +61,7 @@ public abstract class Animal extends NonPlayerActor implements Tameable {
         super(name,displayChar,hitPoints);
         this.tameProbability = tameProbability;
         this.enableAbility(AbilityInjector.getCanBeSpawn());
-
+        this.addStatus(StatusInjector.getSurvivalAttritionStatus(this));
     }
 
     /**
@@ -79,9 +78,12 @@ public abstract class Animal extends NonPlayerActor implements Tameable {
      */
     @Override
     public Action playTurn(ActionList actions, Action lastAction, GameMap map, Display display) {
-
-        this.addStatus(StatusInjector.getSurvivalAttritionStatus(this));
-
+        /*
+        if(!this.hasAbility(AbilityInjector.getColdResistant())){
+            this.modifyAttribute(Attribute.WARMTH, ActorAttributeOperation.DECREASE, 1);
+        }
+        this.modifyAttribute(Attribute.HYDRATION, ActorAttributeOperation.DECREASE, 1);
+        */
         if (!this.isConscious()){
             this.unconscious(map);
             return ActionInjector.getDoNothingAction();

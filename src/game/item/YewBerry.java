@@ -9,7 +9,6 @@ import game.ability.ItemAbility;
 import game.injector.AbilityInjector;
 import game.injector.StatusInjector;
 import game.interfaces.Coating;
-import game.interfaces.Frostable;
 import game.interfaces.Poissonable;
 
 
@@ -29,7 +28,7 @@ public class YewBerry extends Fruit implements Coating{
     private final int POISON_DAMAGE = 10;
 
     /** The poisoning ability associated with the Yew Berry. */
-    ItemAbility ability = AbilityInjector.getPoison();
+    private final ItemAbility ability = AbilityInjector.getPoison();
 
     /**
      * Constructor
@@ -75,6 +74,13 @@ public class YewBerry extends Fruit implements Coating{
         return ability;
     }
 
+    /**
+     * Applies the poison effect to the target actor when the coating is active.
+     *
+     * @param target the {@link Actor} being poisoned
+     * @param map    the {@link GameMap} containing the target
+     */
+    @Override
     public void applyEffect(Actor target, GameMap map) {
         Location locationOfTarget = map.locationOf(target);
         Poissonable PoissonableTarget = locationOfTarget.getActorAs(Poissonable.class);

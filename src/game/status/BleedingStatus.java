@@ -3,7 +3,9 @@ package game.status;
 import edu.monash.fit2099.engine.GameEntity;
 import edu.monash.fit2099.engine.actors.Actor;
 import edu.monash.fit2099.engine.capabilities.Status;
+import edu.monash.fit2099.engine.displays.Display;
 import edu.monash.fit2099.engine.positions.Location;
+import game.interfaces.Bleedable;
 
 /**
  * A status effect that causes the affected Actor to bleed, taking damage each turn.
@@ -16,17 +18,25 @@ import edu.monash.fit2099.engine.positions.Location;
  * This effect stacks - multiple bleeding effects can be active simultaneously,
  * each dealing their damage independently.
  *
- * @author Tan Ying Bin
+ * @author Farida Aiad
  * @version 1.0
- * @since 2025-09-10
+ * @since 2025-09-29
  */
 public class BleedingStatus implements Status {
 
     /** Damage dealt each tick */
     private final int damagePerTick;
 
+    /** The entity capable of receiving bleed damage. */
+    private Bleedable bleedable;
+
     /** Remaining ticks for the effect */
     private int remainingTurns;
+
+    /**
+     * Display instance used to output spawn messages to the console.
+     */
+    private Display display = new Display();
 
     /**
      * Construct a Bleeding status with custom damage and duration values.
@@ -34,16 +44,10 @@ public class BleedingStatus implements Status {
      * @param damagePerTick damage to apply each tick
      * @param duration number of ticks the effect lasts
      */
-    public BleedingStatus(int damagePerTick, int duration) {
+    public BleedingStatus( Bleedable bleedable,int damagePerTick, int duration) {
+        this.bleedable = bleedable;
         this.damagePerTick = damagePerTick;
         this.remainingTurns = duration;
-    }
-
-    /**
-     * Construct a Bleeding status with default values (10 dmg/tick for 2 ticks).
-     */
-    public BleedingStatus() {
-        this(10, 2);
     }
 
     /**
@@ -56,15 +60,11 @@ public class BleedingStatus implements Status {
      */
     @Override
     public void tickStatus(GameEntity gameEntity, Location location) {
-        // Use capability instead of instanceof
-        Actor actor = gameEntity.asCapability(Actor.class).orElse(null);
-        if (actor != null) {
-            actor.hurt(damagePerTick);
-            System.out.println(actor + " takes " + damagePerTick + " bleed damage!");
+        if (bleedable != null ){
+            bleedable.bleed(this.damagePerTick);
+            this.remainingTurns--;
+            display.println(""+this);
         }
-
-        remainingTurns--;
-        System.out.println(this);
     }
 
     /**

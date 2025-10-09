@@ -1,32 +1,27 @@
 package game.ground;
 
 import edu.monash.fit2099.engine.GameEngineException;
-import edu.monash.fit2099.engine.actors.Actor;
-import edu.monash.fit2099.engine.positions.Ground;
 import edu.monash.fit2099.engine.positions.Location;
-import game.spawner.CaveSpawner;
+import game.injector.StatusInjector;
 import game.animal.Animal;
-import game.interfaces.Spawnable;
+import java.util.Random;
+import java.util.ArrayList;
 
 
 /**
- * A terrain type representing a Cave that can spawn animals.
+ * A terrain type representing a dark {@code Cave} that can spawn animals.
  * <p>
- * The Cave uses a {@link CaveSpawner} to manage which animals can be spawned
- * and when. Each game tick, the Cave attempts to spawn a new animal at its
- * location, provided the location is not already occupied.
+ * The {@code Cave} extends {@link SpawnableGround}, enabling it to automatically
+ * spawn animals over time according to configurable turn intervals and spawn probabilities.
+ * Caves typically act as natural shelters or lairs for certain species (e.g., bears, bats),
+ * and thus always attempt to spawn animals at a 100% probability whenever the interval elapses.
  * </p>
  *
  * @author NG MING JUN
  * @version 1.0
  * @since 2025-09-20
  */
-public class Cave extends Ground implements Spawnable {
-
-    /**
-     * Responsible for deciding which animal can spawn in this CAVE.
-     */
-    private final CaveSpawner caveSpawner = new CaveSpawner();
+public class Cave extends SpawnableGround {
 
     /**
      * Constructor for the Cave terrain.
@@ -35,48 +30,35 @@ public class Cave extends Ground implements Spawnable {
      * </p>
      */
     public Cave() {
-        super('C', "Cave");
+        super('C', "Cave",5, 100);
+
     }
 
     /**
-     * Registers a new animal that this Cave may spawn in the future.
+     * Attempts to spawn a new {@link Animal} from the cave’s internal pool.
+     * <p>
+     * This method is automatically invoked by the tick
+     * system whenever the spawn timer elapses. It randomly selects an animal
+     * from the cave’s {@code inventory}, deep-copies it, and adds it to the
+     * current {@link Location}. If the tile is already occupied, the spawning
+     * attempt fails gracefully, outputting a message to the console.
+     * </p>
      *
-     * @param spawnableAnimal the animal type to add to the list of possible spawns
+     * @param location the {@link Location} where the new animal will be spawned
      */
     @Override
-    public void addCreature(Animal spawnableAnimal){
-        caveSpawner.addCreature(spawnableAnimal);
-    }
+    public void spawnAnimal(Location location){
 
+        int randomNum = RNG.nextInt(inventory.size());
 
-    /**
-     * Called once per game tick. Updates the internal {@link CaveSpawner},
-     * and attempts to spawn an animal at this Cave’s location.
-     * @param currentLocation the {@link Location} of this Cave on the game map
-     */
-    @Override
-    public void tick(Location currentLocation){
-
-        caveSpawner.tick();
-        Actor spawnedAnimal = spawnAnimal();
-        if (spawnedAnimal == null) return; // nowhere to put it, skip this turn
+        Animal spawnedAnimal = inventory.get(randomNum).copy();
 
         try {
-            currentLocation.addActor(spawnedAnimal);
-            System.out.println(spawnedAnimal + " has been spawned at " + this.getClass().getSimpleName() + " in " + currentLocation);
+            location.addActor(spawnedAnimal);
+            display.println(spawnedAnimal + " has been spawned at " + this.getClass().getSimpleName() + " in " + location);
 
         } catch (GameEngineException e) {
-            System.out.println("Can't spawn animals because the Cave is occupied!!");
+            display.println("Can't spawn animals because the Cave is occupied!!");
         }
-    }
-
-    /**
-     * Retrieves the next animal to be spawned, as determined by the {@link CaveSpawner}.
-     *
-     * @return an {@link Animal} to spawn, or {@code null} if no animal should be spawned this tick
-     */
-    @Override
-    public Animal spawnAnimal(){
-        return caveSpawner.animalToBeSpawned();
     }
 }

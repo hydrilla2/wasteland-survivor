@@ -19,7 +19,7 @@ import game.weapon.Claw;
  * @version 1.0
  * @since 2025-09-10
  */
-public class Bear extends Animal implements Frostable,Poissonable {
+public class Bear extends Animal {
 
     /**
      * Creates a Bear with default HP and attack and wander behaviours and hostile
@@ -54,28 +54,5 @@ public class Bear extends Animal implements Frostable,Poissonable {
     @Override
     public Animal copy(){
         return new Bear();
-    }
-
-    /**
-     * Applies frostbite damage to the bear, reducing its warmth level.
-     *
-     * @param damage the amount of warmth reduction
-     */
-    public void frostbitten(int damage) {
-        this.modifyAttribute(Attribute.WARMTH,
-                ActorAttributeOperation.DECREASE,damage);
-        display.println(this + " is frostbitten, decreasing warmth level " +
-                "by " + damage + "!");
-    }
-
-    /**
-     * Applies poison damage to the bear.
-     *
-     * @param damage the amount of poison damage to apply
-     */
-    @Override
-    public void poissonate(int damage){
-        this.hurt(damage);
-        display.println(this + " takes " + damage + " poisson damage!");
     }
 }

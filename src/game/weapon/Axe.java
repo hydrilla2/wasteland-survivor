@@ -3,8 +3,6 @@ package game.weapon;
 import edu.monash.fit2099.engine.actions.ActionList;
 import edu.monash.fit2099.engine.actors.Actor;
 import edu.monash.fit2099.engine.positions.GameMap;
-import edu.monash.fit2099.engine.positions.Location;
-import game.injector.AbilityInjector;
 import game.injector.StatusInjector;
 import game.interfaces.*;
 import game.ability.ItemAbility;
@@ -27,6 +25,9 @@ import java.util.List;
  * <p>
  * This weapon prioritises strong damage with a chance of applying a bleed effect.
  *
+ *  * @author Farida Aiad
+ *  * @version 1.0
+ *  * @since 2025-10-3
  */
 public class Axe extends GameWeaponItem implements Coatable{
 
@@ -35,6 +36,13 @@ public class Axe extends GameWeaponItem implements Coatable{
 
     /** Probability (in %) that the axe will inflict bleeding. */
     private int CHANCE_TO_BLEEDING = 50;
+
+    /** Damage dealt per tick when bleeding is inflicted. */
+    private final int BLEEDING_DAMAGE_PER_TURN = 10;
+
+    /** Number of turns the bleeding effect lasts. */
+    private final int BLEEDING_DURATION = 2;
+
 
     /**
      * Constructs a new {@code Axe} instance with predefined attributes:
@@ -70,11 +78,14 @@ public class Axe extends GameWeaponItem implements Coatable{
 
         List<Coating> coatingItems = owner.getItemInventoryAs(Coating.class);
         for(Coating coatingItem: coatingItems){
-            actions.add(ActionInjector.getCoatingAction(this, coatingItem));
+            if(!isCoatingSame(coatingItem)){
+                actions.add(ActionInjector.getCoatingAction(this, coatingItem));
+
+            }
         }
 
         Coating groundSrc = map.locationOf(owner).getGroundAs(Coating.class);
-        if (groundSrc != null) {
+        if (groundSrc != null && !isCoatingSame(groundSrc)) {
             actions.add(ActionInjector.getCoatingAction(this, groundSrc));
         }
 
@@ -92,7 +103,7 @@ public class Axe extends GameWeaponItem implements Coatable{
      */
     @Override
     public String attack(Actor attacker, Actor target, GameMap map) {
-        if (!(rand.nextInt(100) <= chanceToHit())) {
+        if (!this.isHit()) {
             return attacker + " misses " + target + " with " + this;
         }
 
@@ -100,15 +111,15 @@ public class Axe extends GameWeaponItem implements Coatable{
         String result = String.format("%s %s %s for %d damage", attacker, verb(), target, damage);
 
         // 50% chance to cause bleeding
-        if (rand.nextInt(100) < CHANCE_TO_BLEEDING) {
-            target.addStatus(StatusInjector.getBleedingStatus());
+        Bleedable bleedable = target.asCapability(Bleedable.class).orElse(null);
+        if (this.isBled(bleedable)) {
+            target.addStatus(StatusInjector.getBleedingStatus(bleedable,BLEEDING_DAMAGE_PER_TURN,BLEEDING_DURATION));
             result += " and causes bleeding!";
         }
 
         if (hasCoating()) {
             currentCoating.applyEffect(target, map);
         }
-        //currentcoating.applycoatingeffect
 
         return result;
     }
@@ -143,6 +154,23 @@ public class Axe extends GameWeaponItem implements Coatable{
     }
 
     /**
+     *return true if the weapon meets the probability to hit the bleeding effect
+     *
+     * @return boolean
+     */
+    public boolean isBled(Bleedable bleedable){
+        return bleedable != null &&
+                rand.nextInt(100) <= CHANCE_TO_BLEEDING;
+    }
+
+    public boolean isCoatingSame(Coating coating){
+       if (currentCoating == null || coating == null){
+           return false;
+       }
+        return currentCoating.getClass().equals(coating.getClass());
+    }
+
+    /**
      * Returns a string representation of this item.
      * If a coating is applied, its effect is included in the string.
      *
@@ -150,7 +178,7 @@ public class Axe extends GameWeaponItem implements Coatable{
      */
     @Override
     public String toString() {
-        if (currentCoating != null) {
+        if (hasCoating()) {
             return super.toString() + " (" +currentCoating.getAbility() + " effect"+
                     ")";
         }

@@ -7,11 +7,13 @@ import edu.monash.fit2099.engine.actions.MoveActorAction;
 import edu.monash.fit2099.engine.actors.Actor;
 import edu.monash.fit2099.engine.items.Item;
 import edu.monash.fit2099.engine.items.PickUpAction;
+import edu.monash.fit2099.engine.positions.Ground;
 import edu.monash.fit2099.engine.positions.Location;
 import game.action.*;
 import game.animal.Tameable;
 import game.ground.Fire;
 import game.interfaces.*;
+import game.weapon.GameWeaponItem;
 
 /**
  * Provides commonly used Actions via static factory methods.
@@ -42,9 +44,30 @@ public final class ActionInjector {
         return new AttackAction(target, direction);
     }
 
+    /**
+     * Creates an attack Action targeting the given actor in the specified direction,
+     * using the attacker's intrinsic weapon.
+     *
+     * @param target     the actor being attacked
+     * @param direction  the direction of the attack
+     * @param weapon the weapon used to attack
+     * @return a new Action that performs the attack
+     */
+    public static Action getAttackAction(Actor target, String direction, GameWeaponItem weapon) {
+        return new AttackAction(target, direction, weapon);
+    }
+
+    /**
+     * Creates a {@link CoatingAction} for applying a {@link Coating} to a {@link Coatable} weapon.
+     *
+     * @param weapon  the weapon to coat
+     * @param coating the coating material to apply
+     * @return a new {@link CoatingAction}
+     */
     public static Action getCoatingAction(Coatable weapon, Coating coating) {
         return new CoatingAction(weapon, coating);
     }
+
     /**
      * Creates a ConsumeAction for consuming a given Consumable.
      *

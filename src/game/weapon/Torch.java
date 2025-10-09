@@ -10,11 +10,20 @@ import game.interfaces.Flammable;
 import game.interfaces.Igniter;
 import game.status.Burning;
 
-/** Torch: 10 dmg, 50% hit; sets target Burning (7 turns, 3 dmg/turn) and ignites adjacent tiles. */
+/**
+ * A weapon that not only inflicts direct damage but also interacts dynamically
+ * with the environment by spreading fire and applying burning effects to targets.
+ *
+ * @author Farida Aiad
+ * @version 1.0
+ * @since 2025-10-3
+ */
 public class Torch extends GameWeaponItem implements Igniter {
 
-    private static final int BURN_DAMAGE_PER_TURN = 3;
-    private static final int BURN_DURATION = 7;
+    /** The damage dealt per turn by the {@link Burning} status. */
+    private final int BURN_DAMAGE_PER_TURN = 3;
+    /** The duration (in turns) for which the {@link Burning} status persists. */
+    private final int BURN_DURATION = 7;
 
     /** Turns that the ignited fire will last */
     private static final int FIRE_EXIST_TURN = 5;
@@ -23,11 +32,20 @@ public class Torch extends GameWeaponItem implements Igniter {
     /** Turns of burning caused by the ignited fire last on the actor */
     private static final int FIRE_BURNING_TURN = 5;
 
+    /**
+     * Constructs a {@code Torch} weapon with fixed damage, hit rate, and verb.
+     * The {@code Torch} visually appears as the character 'y' in the map.
+     */
     public Torch() {
         super("Torch", 'y', 10, "burns", 50);
     }
 
-    /** Convert all adjacent tiles to Fire ground. */
+    /**
+     * Ignites all adjacent ground tiles surrounding the given location by
+     * replacing them with {@link Fire} instances.
+     *
+     * @param location the central location around which fire spreads
+     */
     @Override
     public void igniteSurrounding(Location location) {
         for (Exit exit : location.getExits()) {
@@ -36,9 +54,17 @@ public class Torch extends GameWeaponItem implements Igniter {
         }
     }
 
+    /**
+     * Executes an attack on a target using the {@code Torch}.
+     *
+     * @param attacker the actor performing the attack
+     * @param target the actor being attacked
+     * @param map the current game map where the attack occurs
+     * @return a descriptive string of the combat result, including hit, burn, and fire effects
+     */
     @Override
     public String attack(Actor attacker, Actor target, GameMap map) {
-        if (rand.nextInt(100) >= this.hitRate) {
+        if (!this.isHit()) {
             return attacker + " misses " + target + " with " + this;
         }
 
@@ -61,4 +87,5 @@ public class Torch extends GameWeaponItem implements Igniter {
         result += " Fire spreads to surrounding tiles!";
         return result;
     }
+
 }

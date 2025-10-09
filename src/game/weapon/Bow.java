@@ -5,18 +5,29 @@ import edu.monash.fit2099.engine.actors.Actor;
 import edu.monash.fit2099.engine.positions.GameMap;
 import edu.monash.fit2099.engine.positions.Location;
 import game.ability.ItemAbility;
-import game.action.AttackAction;
-import game.injector.AbilityInjector;
 import game.injector.ActionInjector;
-import game.injector.StatusInjector;
 import game.interfaces.Coatable;
 import game.interfaces.Coating;
-import game.interfaces.Frostable;
-import game.interfaces.Poissonable;
 import java.util.List;
 
-/** Bow: 5 dmg, 25% hit; melee via parent + ranged up to Manhattan distance 3. */
-public class Bow extends GameWeaponItem implements Coatable {
+
+/**
+ * A ranged weapon that enables both short-distance combat and coating-based enhancements.
+ * <p>
+ * The {@code Bow} is a versatile weapon designed to perform ranged attacks up to a
+ * Manhattan distance of 3 tiles. It deals moderate base damage (5 HP) with a 100% hit rate
+ * and can be enhanced using environmental or item-based {@link Coating} effects such as
+ * {@code Snow} or {@code Yewberry}.
+ * </p>
+ * The bow integrates with the {@link Coatable} interface, allowing temporary elemental or
+ * poisonous enhancements that modify its behavior when attacking. This design ensures
+ * extensibility and clean separation between weapon logic and coating effect management,
+ * supporting the Open–Closed Principle (OCP).
+ *
+ * @author Farida Aiad
+ * @version 1.0
+ * @since 2025-10-3
+ */public class Bow extends GameWeaponItem implements Coatable {
 
     /** The coating currently applied to this bow, if any. */
     private Coating currentCoating;
@@ -25,10 +36,7 @@ public class Bow extends GameWeaponItem implements Coatable {
     private final int RANGE = 3;
 
     /**
-     * Constructs a {@code Bow} with default properties:
-     * 5 base damage, 100% hit chance, and a maximum range of 3 tiles.
-     * <p>
-     * The bow has no coating applied upon creation.
+     * Constructs a {@code Bow} with fixed damage, hit rate, and range values.
      */
     public Bow() {
         super("Bow", 'c', 5, "shoots", 100);
@@ -61,18 +69,19 @@ public class Bow extends GameWeaponItem implements Coatable {
         for (Location loc : inRange) {
             Actor target = loc.getActor();
             if (target == null || target == owner) continue;
-
-            actions.add(new AttackAction(target, loc.toString(), this));
+            actions.add(ActionInjector.getAttackAction(target, loc.toString(), this));
 
         }
 
         List<Coating> coatingItems = owner.getItemInventoryAs(Coating.class);
         for(Coating coatingItem: coatingItems){
-            actions.add(ActionInjector.getCoatingAction(this, coatingItem));
+            if(!isCoatingSame(coatingItem)){
+                actions.add(ActionInjector.getCoatingAction(this, coatingItem));
+            }
         }
 
         Coating groundSrc = map.locationOf(owner).getGroundAs(Coating.class);
-        if (groundSrc != null) {
+        if (groundSrc != null && !isCoatingSame(groundSrc)) {
             actions.add(ActionInjector.getCoatingAction(this, groundSrc));
         }
 
@@ -92,7 +101,7 @@ public class Bow extends GameWeaponItem implements Coatable {
      */
     @Override
     public String attack(Actor attacker, Actor target, GameMap map) {
-        if (rand.nextInt(100) >= this.hitRate) {
+        if(!this.isHit()) {
             return attacker + " misses " + target + " with " + this;
         }
 
@@ -139,6 +148,13 @@ public class Bow extends GameWeaponItem implements Coatable {
         this.currentCoating = coating;
     }
 
+    public boolean isCoatingSame(Coating coating){
+        if (currentCoating == null || coating == null){
+            return false;
+        }
+        return currentCoating.getClass().equals(coating.getClass());
+    }
+
     /**
      * Returns a string representation of this item.
      * If a coating is applied, its effect is included in the string.
@@ -147,7 +163,7 @@ public class Bow extends GameWeaponItem implements Coatable {
      */
     @Override
     public String toString() {
-        if (currentCoating != null) {
+        if (hasCoating()) {
             return super.toString() + " (" +currentCoating.getAbility() + " effect"+
                     ")";
         }

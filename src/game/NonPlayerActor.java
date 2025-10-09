@@ -4,10 +4,15 @@ import edu.monash.fit2099.engine.actions.Action;
 import edu.monash.fit2099.engine.actions.ActionList;
 import edu.monash.fit2099.engine.actors.Actor;
 import edu.monash.fit2099.engine.actors.Behaviour;
+import edu.monash.fit2099.engine.actors.attributes.ActorAttributeOperation;
 import edu.monash.fit2099.engine.displays.Display;
 import edu.monash.fit2099.engine.positions.GameMap;
+import game.attribute.Attribute;
 import game.injector.ActionInjector;
+import game.interfaces.Bleedable;
 import game.interfaces.Flammable;
+import game.interfaces.Frostable;
+import game.interfaces.Poissonable;
 
 import java.util.Map;
 import java.util.TreeMap;
@@ -23,13 +28,16 @@ import java.util.TreeMap;
  * @version 1.0
  * @since 2025-10-01
  */
-public abstract class NonPlayerActor extends Actor implements Flammable {
+public abstract class NonPlayerActor extends Actor implements Flammable, Bleedable, Frostable, Poissonable {
 
     /**
      * the behaviour based on the priority
      */
     private Map<Integer, Behaviour> behaviours = new TreeMap<>();
 
+    /**
+     * Display instance used to output spawn messages to the console.
+     */
     protected final Display display = new Display();
 
     /**
@@ -103,5 +111,44 @@ public abstract class NonPlayerActor extends Actor implements Flammable {
         this.hurt(damage);
 
         display.println(this + " is burned, losing " + damage + " HP.");
+    }
+
+    /**
+     * Applies bleed damage to this actor, simulating sustained blood loss from weapons like the {@link game.weapon.Axe}.
+     * <p>
+     * This method is typically invoked once per turn by {@link game.status.BleedingStatus}.
+     * It reduces the actor’s hit points and displays a bleeding message.
+     * </p>
+     *
+     * @param damage the amount of bleed damage to apply
+     */
+    @Override
+    public void bleed(int damage){
+        this.hurt(damage);
+
+        display.println(this + " is bleeding, losing " + damage + " HP.");
+    }
+
+    /**
+     * Applies frostbite damage to the wolf, reducing its warmth level.
+     *
+     * @param damage the amount of warmth reduction
+     */
+    public void frostbitten(int damage) {
+        this.modifyAttribute(Attribute.WARMTH,
+                ActorAttributeOperation.DECREASE,damage);
+        display.println(this + " is frostbitten, decreasing warmth level " +
+                "by " + damage + "!");
+    }
+
+    /**
+     * Applies poison damage to the wolf.
+     *
+     * @param damage the amount of poison damage to apply
+     */
+    @Override
+    public void poissonate(int damage){
+        this.hurt(damage);
+        display.println(this + " takes " + damage + " poisson damage!");
     }
 }

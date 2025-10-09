@@ -23,6 +23,9 @@ public class Snow extends Ground implements Coating {
     /** Damage dealt per turn by frostbite effect. */
     private final int FROSTBITE_DAMAGE = 1;
 
+    /** The frostbite ability associated with the Snow. */
+    private final ItemAbility ability = AbilityInjector.getFrostbite();
+
     public Snow() {
         super('.', "Snow");
     }
@@ -48,9 +51,16 @@ public class Snow extends Ground implements Coating {
      */
     @Override
     public ItemAbility getAbility() {
-        return AbilityInjector.getFrostbite();
+        return ability;
     }
 
+    /**
+     * Applies the poison effect to the target actor when the coating is active.
+     *
+     * @param target the {@link Actor} being poisoned
+     * @param map    the {@link GameMap} containing the target
+     */
+    @Override
     public void applyEffect(Actor target, GameMap map) {
         if (!target.hasAbility(AbilityInjector.getColdResistant())) {
             Location locationOfTarget = map.locationOf(target);
