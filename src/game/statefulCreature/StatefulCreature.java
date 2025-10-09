@@ -16,9 +16,24 @@ import game.state.State;
  */
 public abstract class StatefulCreature extends NonPlayerActor {
 
+    /**
+     * The current state that determines the creature’s effects.
+     */
     private State currentState;
+
+    /**
+     * The next state that the creature will switch to.
+     */
     private State nextState;
+
+    /**
+     * Show whether the creature should change to the next state.
+     */
     private boolean isChangeState = false;
+
+    /**
+     * Message describes the state transition.
+     */
     private String changeStateMessage;
 
     /**

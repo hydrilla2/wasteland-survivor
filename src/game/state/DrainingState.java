@@ -15,9 +15,14 @@ import game.status.Status;
  */
 public class DrainingState extends State{
 
-    private final Status status = AbilityInjector.getAbsorbHealth();
+    /** The probability (in %) to transition from DrainingState to VerdantState. */
     public static final int VERDANT_STATE_PERCENTAGE = 25;
+
+    /** The probability (in %) to transition from DrainingState to DestroyState. */
     public static final int DESTROY_STATE_PERCENTAGE = 50;
+
+    /** Status ensures the ability to absorb health from nearby actors. */
+    private final Status status = AbilityInjector.getAbsorbHealth();
 
     /**
      * Constructor
