@@ -2,6 +2,7 @@ package game.state;
 
 import edu.monash.fit2099.engine.GameEntity;
 import edu.monash.fit2099.engine.positions.Location;
+import game.ability.TimeHandle;
 import game.injector.AbilityInjector;
 import game.statefulCreature.StatefulCreature;
 
@@ -22,6 +23,7 @@ public class FireState extends State{
      */
     public FireState(StatefulCreature stateOwner) {
         super(stateOwner);
+        this.delayInactive = TimeHandle.DELAY;
     }
 
     /**
