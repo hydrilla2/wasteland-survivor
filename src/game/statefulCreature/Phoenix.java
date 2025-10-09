@@ -3,6 +3,7 @@ package game.statefulCreature;
 import game.injector.AbilityInjector;
 import game.injector.BehaviourInjector;
 import game.state.DestroyState;
+import game.state.DrainingState;
 import game.weapon.Wing;
 
 /**
