@@ -27,6 +27,9 @@ public class Torch extends GameWeaponItem implements Igniter {
     /** The duration (in turns) for which the {@link Burning} status persists. */
     private final int BURN_DURATION = 7;
 
+    /** ignite surrounding range */
+    private final int IGNITE_RANGE = 1;
+
     /** Turns that the ignited fire will last */
     private static final int FIRE_EXIST_TURN = 5;
     /** Damage of burning of the ignited fire will inflict on the actor */

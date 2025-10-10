@@ -34,6 +34,9 @@ public class TeleDoor extends Ground implements Teleportable, Igniter {
     /** Turns of burning caused by the ignited fire last on the actor */
     private static final int FIRE_BURNING_TURN = 5;
 
+    /** ignite surrounding range */
+    private final int IGNITE_RANGE = 1;
+
     /**
      * Constructor for TeleDoor.
      * Initializes with the display character '#' and name "Tele-door".
@@ -104,7 +107,7 @@ public class TeleDoor extends Ground implements Teleportable, Igniter {
      */
     @Override
     public void igniteSurrounding(Location destination) {
-        List<Location> nearby = destination.getNearbyLocations(1);
+        List<Location> nearby = destination.getNearbyLocations(IGNITE_RANGE);
         for (Location nearbyLocation: nearby) {
             //can print strings of fire being added if needed
             nearbyLocation.setGround(new Fire(FIRE_EXIST_TURN, FIRE_BURNING_DAMAGE, FIRE_BURNING_TURN));

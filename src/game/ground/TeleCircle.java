@@ -34,6 +34,9 @@ public class TeleCircle extends Ground implements Teleportable, Igniter {
     /** Turns of burning caused by the ignited fire last on the actor */
     private static final int FIRE_BURNING_TURN = 5;
 
+    /** ignite surrounding range */
+    private final int IGNITE_RANGE = 1;
+
     /**
      * Constructor for TeleCircle.
      * Initializes with the display character 'O' and name "Teleportation circle".
@@ -105,7 +108,7 @@ public class TeleCircle extends Ground implements Teleportable, Igniter {
      */
     @Override
     public void igniteSurrounding(Location source) {
-        List<Location> nearby = source.getNearbyLocations(1);
+        List<Location> nearby = source.getNearbyLocations(IGNITE_RANGE);
         int index = (int)(Math.random() * nearby.size());
         Location chosen = nearby.get(index);
         //can print strings of fire being added if needed
