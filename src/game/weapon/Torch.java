@@ -10,6 +10,8 @@ import game.interfaces.Flammable;
 import game.interfaces.Igniter;
 import game.status.Burning;
 
+import java.util.List;
+
 /**
  * A weapon that not only inflicts direct damage but also interacts dynamically
  * with the environment by spreading fire and applying burning effects to targets.
@@ -64,27 +66,20 @@ public class Torch extends GameWeaponItem implements Igniter {
      */
     @Override
     public String attack(Actor attacker, Actor target, GameMap map) {
-        if (!this.isHit()) {
-            return attacker + " misses " + target + " with " + this;
+        String result = super.attack(attacker, target, map);
+
+        if (attackHit) {
+            // Apply Burning if target is Flammable (no instanceof; use capability)
+            Flammable flammable = target.asCapability(Flammable.class).orElse(null);
+            if (flammable != null) {
+                target.addStatus(StatusInjector.getBurningStatus(flammable, BURN_DURATION, BURN_DAMAGE_PER_TURN));
+                result += " and sets them on fire!";
+            }
+
+            // Spread fire around attacker
+            igniteSurrounding(map.locationOf(attacker));
+            result += " Fire spreads to surrounding tiles!";
         }
-
-        // Deal damage
-        target.hurt(this.damage);
-
-        // Build result string (can be extended by subclasses)
-        String result = String.format("%s %s %s for %d damage with %s",
-                attacker, this.verb, target, this.damage, this);
-
-        // Apply Burning if target is Flammable (no instanceof; use capability)
-        Flammable flammable = target.asCapability(Flammable.class).orElse(null);
-        if (flammable != null) {
-            target.addStatus(StatusInjector.getBurningStatus(flammable, BURN_DURATION, BURN_DAMAGE_PER_TURN));
-            result += " and sets them on fire!";
-        }
-
-        // Spread fire around attacker
-        igniteSurrounding(map.locationOf(attacker));
-        result += " Fire spreads to surrounding tiles!";
         return result;
     }
 

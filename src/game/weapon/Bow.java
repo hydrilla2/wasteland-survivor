@@ -39,7 +39,7 @@ import java.util.List;
      * Constructs a {@code Bow} with fixed damage, hit rate, and range values.
      */
     public Bow() {
-        super("Bow", 'c', 5, "shoots", 100);
+        super("Bow", 'c', 5, "shoots", 25);
         this.currentCoating = null;
     }
 
@@ -101,18 +101,9 @@ import java.util.List;
      */
     @Override
     public String attack(Actor attacker, Actor target, GameMap map) {
-        if(!this.isHit()) {
-            return attacker + " misses " + target + " with " + this;
-        }
+        String result = super.attack(attacker, target, map);
 
-        // Deal damage
-        target.hurt(this.damage);
-
-        // Build result string (can be extended by subclasses)
-        String result = String.format("%s %s %s for %d damage with %s",
-                attacker, this.verb, target, this.damage, this);
-
-        if (hasCoating()) {
+        if (attackHit && hasCoating()) {
             currentCoating.applyEffect(target, map);
         }
 
@@ -148,6 +139,14 @@ import java.util.List;
         this.currentCoating = coating;
     }
 
+    /**
+     * Check if the weapon is currently coated with the same Coating source
+     *
+     * @param coating the current {@link Coating}
+     * @return  true if the weapon is currently coated with the same Coating
+     *          source,
+     *          false otherwise
+     */
     public boolean isCoatingSame(Coating coating){
         if (currentCoating == null || coating == null){
             return false;

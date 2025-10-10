@@ -103,22 +103,18 @@ public class Axe extends GameWeaponItem implements Coatable{
      */
     @Override
     public String attack(Actor attacker, Actor target, GameMap map) {
-        if (!this.isHit()) {
-            return attacker + " misses " + target + " with " + this;
-        }
+        String result = super.attack(attacker, target, map);
 
-        target.hurt(damage);
-        String result = String.format("%s %s %s for %d damage", attacker, verb(), target, damage);
+        if (attackHit) {
+            // 50% chance to cause bleeding
+            Bleedable bleedable = target.asCapability(Bleedable.class).orElse(null);
+            if (this.isBled(bleedable)) {
+                target.addStatus(StatusInjector.getBleedingStatus(bleedable, BLEEDING_DAMAGE_PER_TURN, BLEEDING_DURATION));
+            }
 
-        // 50% chance to cause bleeding
-        Bleedable bleedable = target.asCapability(Bleedable.class).orElse(null);
-        if (this.isBled(bleedable)) {
-            target.addStatus(StatusInjector.getBleedingStatus(bleedable,BLEEDING_DAMAGE_PER_TURN,BLEEDING_DURATION));
-            result += " and causes bleeding!";
-        }
-
-        if (hasCoating()) {
-            currentCoating.applyEffect(target, map);
+            if (hasCoating()) {
+                currentCoating.applyEffect(target, map);
+            }
         }
 
         return result;
@@ -163,6 +159,14 @@ public class Axe extends GameWeaponItem implements Coatable{
                 rand.nextInt(100) <= CHANCE_TO_BLEEDING;
     }
 
+    /**
+     * Check if the weapon is currently coated with the same Coating source
+     *
+     * @param coating the current {@link Coating}
+     * @return  true if the weapon is currently coated with the same Coating
+     *          source,
+     *          false otherwise
+     */
     public boolean isCoatingSame(Coating coating){
        if (currentCoating == null || coating == null){
            return false;

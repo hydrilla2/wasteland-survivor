@@ -21,7 +21,7 @@ import java.util.Random;
  * @version 1.0
  * @since 2025-10-08
  */
-public class SpawnableGround extends Ground implements Spawnable {
+public abstract class SpawnableGround extends Ground implements Spawnable {
 
     /**
      * Internal pool of animal templates that this ground can spawn.
