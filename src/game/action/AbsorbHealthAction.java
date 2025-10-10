@@ -55,6 +55,6 @@ public class AbsorbHealthAction extends Action {
      */
     @Override
     public String menuDescription(Actor actor) {
-        return actor + " absorbs the health from " + target + " at " + direction + "by " + absorbHealthPoint;
+        return actor + " absorbs the health from " + target + " at " + direction + " by " + absorbHealthPoint;
     }
 }
