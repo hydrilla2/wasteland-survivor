@@ -1,15 +1,10 @@
 package game.animal;
 
 import edu.monash.fit2099.engine.actors.Actor;
-import edu.monash.fit2099.engine.actors.attributes.ActorAttributeOperation;
 import edu.monash.fit2099.engine.actors.attributes.BaseActorAttribute;
-import game.ability.Abilities;
 import game.attribute.Attribute;
 import game.injector.AbilityInjector;
 import game.injector.BehaviourInjector;
-import game.interfaces.Flammable;
-import game.interfaces.Frostable;
-import game.interfaces.Poissonable;
 import game.weapon.Bite;
 
 /**
