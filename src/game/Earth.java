@@ -2,29 +2,16 @@ package game;
 
 import edu.monash.fit2099.engine.displays.Display;
 import edu.monash.fit2099.engine.positions.*;
-import game.GameFactory;
-import game.animal.Animal;
-import game.animal.Bear;
-import game.animal.Deer;
-import game.animal.Wolf;
 import game.ground.*;
-import game.interfaces.Spawnable;
-import game.interfaces.Teleportable;
 import game.plant.*;
-import game.state.DestroyState;
-import game.state.FireState;
 import game.statefulCreature.Dragon;
 import game.statefulCreature.Phoenix;
 import game.statefulCreature.StatefulCreature;
-import game.weapon.Axe;
-import game.weapon.Torch;
-import game.weapon.Bow;
 
 import java.util.Arrays;
 import java.util.HashMap;
 import java.util.List;
 import java.util.Map;
-import java.util.Random;
 
 /**
  * Represents and builds the Earth-themed world where the player, animals, and plants interact.
