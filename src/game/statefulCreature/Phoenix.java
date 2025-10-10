@@ -8,6 +8,10 @@ import game.weapon.Wing;
 /**
  * Phoenix that has a state which can change over time.
  * The state can apply effects and be switched dynamically.
+ *
+ * @author TAN YING BIN
+ * @version 1.0
+ * @since 2025-10-9
  */
 public class Phoenix extends StatefulCreature {
 

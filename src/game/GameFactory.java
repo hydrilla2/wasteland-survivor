@@ -1,7 +1,6 @@
 package game;
 
 import edu.monash.fit2099.engine.positions.*;
-import game.ground.*;
 import game.animal.*;
 import game.interfaces.Spawnable;
 import game.item.Bedroll;
@@ -31,23 +30,10 @@ import game.weapon.Torch;
  */
 public final class GameFactory {
 
+    /**
+     * Private constructor to prevent instantiation.
+     */
     private GameFactory() {}
-
-//    public static DefaultGroundCreator createDefaultGroundCreator() {
-//        DefaultGroundCreator gc = new DefaultGroundCreator();
-//        // centralise registrations
-//        gc.registerGround('.', Snow::new);
-//        gc.registerGround('T', WildAppleTree::new);
-//        gc.registerGround('A', HazelnutTree::new);
-//        gc.registerGround('Y', YewBerryTree::new);
-//        gc.registerGround('#', TeleDoor::new);
-//        gc.registerGround('O', TeleCircle::new);
-//        return gc;
-//    }
-
-//    public static GameMap createMap(String name, DefaultGroundCreator gc, List<String> layout) throws Exception {
-//        return new GameMap(name, gc, layout);
-//    }
 
     /**
      * Create a {@link Player} instance with a default starter inventory.

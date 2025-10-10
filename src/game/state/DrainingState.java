@@ -12,6 +12,10 @@ import game.status.Status;
  *
  * When active, the creature can absorb health. It can randomly transition
  * to VerdantState or DestroyState based on a random percentage.
+ *
+ * @author TAN YING BIN
+ * @version 1.0
+ * @since 2025-10-09
  */
 public class DrainingState extends State{
 

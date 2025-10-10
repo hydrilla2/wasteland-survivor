@@ -14,6 +14,10 @@ import game.interfaces.Frostable;
 /**
  * A class representing snow on the ground.
  * @author Adrian Kristanto
+ *
+ * Modified by NG MING JUN
+ * VERSION: 1.0
+ * SINCE: 10/1/2025
  */
 public class Snow extends Ground implements Coating {
 

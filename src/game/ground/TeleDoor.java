@@ -7,7 +7,6 @@ import edu.monash.fit2099.engine.positions.Location;
 import game.injector.ActionInjector;
 import game.interfaces.Igniter;
 import game.interfaces.Teleportable;
-
 import java.util.ArrayList;
 import java.util.List;
 

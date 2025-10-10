@@ -18,7 +18,7 @@ import java.util.Random;
  *
  * @author FARIDA
  * @version 4.0
- * @since 2025-09-10
+ * @since 2025-09-30
  */
 public abstract class GameWeaponItem extends Item implements Weapon {
 

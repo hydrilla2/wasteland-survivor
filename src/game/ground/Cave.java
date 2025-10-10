@@ -2,10 +2,7 @@ package game.ground;
 
 import edu.monash.fit2099.engine.GameEngineException;
 import edu.monash.fit2099.engine.positions.Location;
-import game.injector.StatusInjector;
 import game.animal.Animal;
-import java.util.Random;
-import java.util.ArrayList;
 
 
 /**

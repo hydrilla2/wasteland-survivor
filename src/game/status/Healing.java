@@ -8,11 +8,20 @@ import edu.monash.fit2099.engine.positions.Location;
 
 /**
  * A status that heals an actor over a fixed duration.
+ *
+ * @author TAN YING BIN
+ * @version 1.0
+ * @since 2025-10-9
  */
 public class Healing implements Status {
 
+    /** Amount of health restored per tick. */
     private int healingPoint;
+
+    /** Remaining number of ticks before the effect expires. */
     private int duration;
+
+    /** The actor currently being healed. */
     private Actor actor;
 
     /**

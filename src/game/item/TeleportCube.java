@@ -19,8 +19,10 @@ import java.util.ArrayList;
  * @since 20/9/2025
  */
 public class TeleportCube extends Item implements Teleportable {
+
     /** Chance of malfunction (0-1) */
     private static final double MALFUNCTION_CHANCE = 0.5;
+
     /** Locations that it can teleport to */
     private final ArrayList<Location> locations = new ArrayList<>();
 

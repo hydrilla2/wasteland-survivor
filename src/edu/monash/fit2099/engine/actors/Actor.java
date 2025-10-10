@@ -294,7 +294,7 @@ public abstract class Actor extends GameEntity implements Printable {
     }
 
     /**
-     * Hurt the current actor with the given damage points.
+     *  the current actor with the given damage points.
      *
      * @param damage the damage points that the actor receives
      */

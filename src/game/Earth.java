@@ -4,10 +4,8 @@ import edu.monash.fit2099.engine.displays.Display;
 import edu.monash.fit2099.engine.positions.*;
 import game.ground.*;
 import game.plant.*;
-import game.statefulCreature.Dragon;
 import game.statefulCreature.Phoenix;
 import game.statefulCreature.StatefulCreature;
-
 import java.util.Arrays;
 import java.util.HashMap;
 import java.util.List;

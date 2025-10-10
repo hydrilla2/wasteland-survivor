@@ -13,6 +13,9 @@ import game.state.State;
 /**
  * A creature that has a state which can change over time.
  * The state can apply effects and be switched dynamically.
+ * @author TAN YING BIN
+ * @version 1.0
+ * @since 2025-10-10
  */
 public abstract class StatefulCreature extends NonPlayerActor {
 
