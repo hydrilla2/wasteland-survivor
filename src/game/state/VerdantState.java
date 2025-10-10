@@ -17,11 +17,11 @@ import game.statefulCreature.StatefulCreature;
  */
 public class VerdantState extends State{
 
-    /** Ability that allows the creature to be attacked by others. */
-    private final Abilities canBeAttacked = AbilityInjector.getCanBeAttacked();
+    /** The healing turn from VerdantState for the Healing Tree. */
+    public static final int HEALING_TURN = 3;
 
-    /** Ability that allows the creature to attack other actors. */
-    private final Abilities canAttack = AbilityInjector.getCanAttack();
+    /** The healing point from VerdantState for the Healing Tree. */
+    public static final int HEALING_POINT = 10;
 
     /** The probability (in %) to transition from VerdantState to DestroyState. */
     public static final int DESTROY_STATE_PERCENTAGE = 25;
@@ -54,22 +54,12 @@ public class VerdantState extends State{
     }
 
     /**
-     * Removes the effects of this state from the creature.
-     */
-    public void removeEffect(){
-        this.stateOwner.enableAbility(canBeAttacked);
-        this.stateOwner.enableAbility(canAttack);
-    }
-
-    /**
      * Applies the effects of this state to the creature.
      */
     @Override
     public void applyEffect(GameEntity gameEntity, Location location){
-        this.stateOwner.disableAbility(canBeAttacked);
-        this.stateOwner.disableAbility(canAttack);
         Ground oldGround =  location.getGround();
-        Ground newGround = new HealingTree(3,10);
+        Ground newGround = new HealingTree(HEALING_TURN,HEALING_POINT);
         Display display = new Display();
         display.println(this.stateOwner + " plants " + oldGround + " to " + newGround);
         location.setGround(newGround);
