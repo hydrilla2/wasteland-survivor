@@ -22,10 +22,10 @@ import game.interfaces.Poissonable;
 public class YewBerry extends Fruit implements Coating{
 
     /** Duration (in turns) for poison effect. */
-    private final int POISON_DURATION = 3;
+    private final int POISON_DURATION = 5;
 
     /** Damage dealt per turn by poison effect. */
-    private final int POISON_DAMAGE = 10;
+    private final int POISON_DAMAGE = 4;
 
     /** The poisoning ability associated with the Yew Berry. */
     private final ItemAbility ability = AbilityInjector.getPoison();
