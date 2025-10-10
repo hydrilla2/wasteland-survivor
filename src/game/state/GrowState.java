@@ -10,11 +10,19 @@ import game.statefulCreature.StatefulCreature;
 /**
  * GrowState is a state that have its respective effect to the owner
  * It increases the max health of the owner by 5 everytime they reach this state.
+ * @author Tan Le Han
+ * @version 1.0
+ * @since 2025-10-9
  */
 public class GrowState extends State{
+
+    /** The increase in maximum health points upon growth. */
     public static final int INCREASE_MAX_HEALTH_POINT = 5;
 
+    /** Probability (in %) to transition into the IceState. */
     private static final double PROB_TO_ICE = 50;
+
+    /** Probability (in %) to transition into the FireState. */
     private static final double PROB_TO_FIRE = 100;
 
 

@@ -3,7 +3,6 @@ package game.injector;
 import edu.monash.fit2099.engine.actors.Actor;
 import edu.monash.fit2099.engine.capabilities.Status;
 import game.interfaces.*;
-import game.statefulCreature.StatefulCreature;
 import game.status.BleedingStatus;
 import game.status.Burning;
 import game.status.*;

@@ -9,6 +9,10 @@ import game.statefulCreature.StatefulCreature;
 /**
  * FireState is a state that have its respective effect to the owner
  * It can apply frostbite effect when attacking
+ *
+ * @author Tan Le Han
+ * @version 1.0
+ * @since 2025-10-8
  */
 public class IceState extends State{
 

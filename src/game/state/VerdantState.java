@@ -14,6 +14,10 @@ import game.statefulCreature.StatefulCreature;
  *
  * When active, the creature can plant HealingTrees. It can randomly transition
  * to DestroyState or DrainingState each tick.
+ *
+ * @author TAN YING BIN
+ * @version 1.0
+ * @since 2025-10-8
  */
 public class VerdantState extends State{
 

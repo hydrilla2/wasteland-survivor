@@ -10,8 +10,6 @@ import game.interfaces.Flammable;
 import game.interfaces.Igniter;
 import game.status.Burning;
 
-import java.util.List;
-
 /**
  * A weapon that not only inflicts direct damage but also interacts dynamically
  * with the environment by spreading fire and applying burning effects to targets.
@@ -24,16 +22,16 @@ public class Torch extends GameWeaponItem implements Igniter {
 
     /** The damage dealt per turn by the {@link Burning} status. */
     private final int BURN_DAMAGE_PER_TURN = 3;
+
     /** The duration (in turns) for which the {@link Burning} status persists. */
     private final int BURN_DURATION = 7;
 
-    /** ignite surrounding range */
-    private final int IGNITE_RANGE = 1;
-
     /** Turns that the ignited fire will last */
     private static final int FIRE_EXIST_TURN = 5;
+
     /** Damage of burning of the ignited fire will inflict on the actor */
     private static final int FIRE_BURNING_DAMAGE = 5;
+
     /** Turns of burning caused by the ignited fire last on the actor */
     private static final int FIRE_BURNING_TURN = 5;
 

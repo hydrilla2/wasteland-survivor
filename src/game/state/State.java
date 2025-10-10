@@ -13,6 +13,10 @@ import java.util.Random;
  *
  * Each state can apply and remove effects and determine the next state
  * based on random chance.
+ *
+ * @author TAN YING BIN
+ * @version 1.0
+ * @since 2025-10-8
  */
 public abstract class State implements Status {
 

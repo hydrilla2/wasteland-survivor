@@ -10,6 +10,10 @@ import game.weapon.DragonBreath;
  * Dragon class is a class that can changed state between
  * Fire, Ice, Grow overtime by predetermined chances.
  * Each state has their responding effect on the Dragon.
+ *
+ * @author Tan Le Han
+ * @version 1.0
+ * @since 2025-10-8
  */
 public class Dragon extends StatefulCreature{
 

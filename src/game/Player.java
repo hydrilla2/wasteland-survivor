@@ -16,8 +16,6 @@ import game.interfaces.Bleedable;
 import game.interfaces.Flammable;
 import game.interfaces.Frostable;
 import game.interfaces.Poissonable;
-import edu.monash.fit2099.engine.displays.Display;
-import game.item.*;
 import game.weapon.BareFist;
 
 /**
@@ -27,7 +25,8 @@ import game.weapon.BareFist;
  * @version 1.0
  * @since 2025-09-08
  */
-public class Player extends Actor implements Flammable, Bleedable, Frostable, Poissonable {
+public class Player extends Actor implements Flammable, Bleedable, Frostable,
+        Poissonable {
 
     /**
      * The min value of the health of player

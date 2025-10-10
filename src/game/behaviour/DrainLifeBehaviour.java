@@ -11,9 +11,14 @@ import game.injector.ActionInjector;
 /**
  * Behaviour that allows an actor to drain health points from nearby actors
  * if it has the required ability.
+ *
+ * @author Tan Ying Bin
+ * @version 1.0
+ * @since 2025-09-29
  */
 public class DrainLifeBehaviour implements Behaviour {
 
+    /** Amount of health to absorb from the target per successful action. */
     private int absorbHealthPoint;
 
     /**

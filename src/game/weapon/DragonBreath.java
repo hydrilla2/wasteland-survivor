@@ -19,9 +19,16 @@ import game.interfaces.Frostable;
  */
 public class DragonBreath extends IntrinsicWeapon {
 
+    /** Duration (in turns) of the burning effect. */
     public static final int BURN_DURATION = 5;
+
+    /** Damage dealt per turn by the burning effect. */
     public static final int BURN_DAMAGE = 3;
+
+    /** Duration (in turns) of the frostbite effect. */
     public static final int FROSTBITE_DURATION = 5;
+
+    /** Damage dealt per turn by the frostbite effect. */
     public static final int FROSTBITE_DAMAGE = 1;
 
     /**

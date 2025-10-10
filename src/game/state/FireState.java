@@ -10,10 +10,17 @@ import game.statefulCreature.StatefulCreature;
  * FireState is a state that have its respective effect to the owner
  * It can apply Burning effect when attacking
  * and has a new behaviour that ignites the surroundings.
+ *
+ * @author Tan Le Han
+ * @version 1.0
+ * @since 2025-10-09
  */
 public class FireState extends State{
 
+    /** Probability (in %) to transition to the IceState. */
     private static final double PROB_TO_ICE = 50;
+
+    /** Probability (in %) to transition to the GrowState. */
     private static final double PROB_TO_GROW = 75;
 
 

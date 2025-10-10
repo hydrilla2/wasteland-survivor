@@ -4,7 +4,6 @@
     import edu.monash.fit2099.engine.actors.attributes.BaseAttributes;
     import edu.monash.fit2099.engine.positions.Location;
     import game.injector.AbilityInjector;
-    import game.injector.StatusInjector;
     import game.animal.Animal;
 
     /**

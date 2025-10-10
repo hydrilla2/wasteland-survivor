@@ -5,7 +5,6 @@ import edu.monash.fit2099.engine.actions.ActionList;
 import edu.monash.fit2099.engine.actors.Actor;
 import edu.monash.fit2099.engine.actors.Behaviour;
 import edu.monash.fit2099.engine.actors.attributes.ActorAttributeOperation;
-import edu.monash.fit2099.engine.actors.attributes.BaseAttributes;
 import edu.monash.fit2099.engine.displays.Display;
 import edu.monash.fit2099.engine.positions.GameMap;
 import game.attribute.Attribute;
@@ -29,7 +28,8 @@ import java.util.TreeMap;
  * @version 1.0
  * @since 2025-10-01
  */
-public abstract class NonPlayerActor extends Actor implements Flammable, Bleedable, Frostable, Poissonable {
+public abstract class NonPlayerActor extends Actor implements Flammable,
+        Bleedable, Frostable, Poissonable {
 
     /**
      * the behaviour based on the priority
