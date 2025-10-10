@@ -17,6 +17,12 @@ import game.statefulCreature.StatefulCreature;
  */
 public class VerdantState extends State{
 
+    /** The healing turn from VerdantState for the Healing Tree. */
+    public static final int HEALING_TURN = 3;
+
+    /** The healing point from VerdantState for the Healing Tree. */
+    public static final int HEALING_POINT = 10;
+
     /** The probability (in %) to transition from VerdantState to DestroyState. */
     public static final int DESTROY_STATE_PERCENTAGE = 25;
 
@@ -53,7 +59,7 @@ public class VerdantState extends State{
     @Override
     public void applyEffect(GameEntity gameEntity, Location location){
         Ground oldGround =  location.getGround();
-        Ground newGround = new HealingTree(3,10);
+        Ground newGround = new HealingTree(HEALING_TURN,HEALING_POINT);
         Display display = new Display();
         display.println(this.stateOwner + " plants " + oldGround + " to " + newGround);
         location.setGround(newGround);

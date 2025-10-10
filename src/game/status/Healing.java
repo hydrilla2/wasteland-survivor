@@ -3,6 +3,7 @@ package game.status;
 import edu.monash.fit2099.engine.GameEntity;
 import edu.monash.fit2099.engine.actors.Actor;
 import edu.monash.fit2099.engine.capabilities.Status;
+import edu.monash.fit2099.engine.displays.Display;
 import edu.monash.fit2099.engine.positions.Location;
 
 /**
@@ -37,6 +38,8 @@ public class Healing implements Status {
     public void tickStatus(GameEntity gameEntity, Location location) {
         actor.heal(healingPoint);
         duration--;
+        Display display = new Display();
+        display.println(actor + " heals " + healingPoint + ", Healing remaining " + duration +" turns." );
     }
 
     /**
