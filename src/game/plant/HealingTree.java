@@ -11,8 +11,14 @@ import game.injector.StatusInjector;
  */
 public class HealingTree extends Plant{
 
-    public final int healingTurn;
-    public final int healingPoint;
+    /**
+     *The turn will be passed to healing tree
+     */
+    private final int healingTurn;
+    /**
+     *The heal point will be passed to healing tree
+     */
+    private final int healingPoint;
 
     /** Creates a HealingTree with display character 'H' */
     public HealingTree(int healingTurn,int healingPoint){
