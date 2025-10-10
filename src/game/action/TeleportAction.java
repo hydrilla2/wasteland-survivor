@@ -70,14 +70,6 @@ public class TeleportAction extends Action {
         }
     }
 
-    /**
-     * Handles teleportation malfunction, sending the actor to a random
-     * location within the current map’s boundaries.
-     *
-     * @param actor the actor affected by the malfunction
-     * @param map the game map where the malfunction occurs
-     * @return a string describing the malfunction and its outcome
-     */
     private String malfunction(Actor actor, GameMap map) {
         String result = teleportable + " has malfunctioned! Teleporting "
                 + actor + " to random location...";
