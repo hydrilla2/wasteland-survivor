@@ -39,10 +39,10 @@ GrowState: 50% each to other states
 
 The effect for each State:
 
-FireState: Ignite surroundings around it if no enemies are nearby, 
+FireState: Ignite surroundings around it if no enemies are nearby(new IgniteSurroundingBehaviour), 
 apply burning effect to the target when attacking(3 damage per turn, last 5 turns)
 
-IceState: Apply frostbite effect to the target when attacking(1 damage per turn, last 5 turns)
+IceState: Apply frostbite effect to the target when attacking(minus 1 warmth per turn, last 5 turns)
 
 GrowState: Restore health to max and increase max health by 5.
 
