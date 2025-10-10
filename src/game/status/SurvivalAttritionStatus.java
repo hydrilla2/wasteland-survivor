@@ -67,7 +67,6 @@ public class SurvivalAttritionStatus implements Status {
             actor.modifyAttribute(Attribute.WARMTH, ActorAttributeOperation.DECREASE, WARMTH_DECAY);
         }
         actor.modifyAttribute(Attribute.HYDRATION, ActorAttributeOperation.DECREASE, HYDRATION_DECAY);
-        System.out.print("asda//////////////////////////////////////////////////////////////");
     }
 
     /**

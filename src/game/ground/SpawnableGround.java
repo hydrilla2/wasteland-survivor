@@ -108,6 +108,7 @@ public abstract class SpawnableGround extends Ground implements Spawnable {
      *
      * @param location the {@link Location} where this ground tile resides
      */
+    @Override
     public void tick(Location location) {
         if (isThisTurn()) {
             if (isSpawned()){
