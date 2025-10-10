@@ -1,7 +1,6 @@
 package game.weapon;
 
 import edu.monash.fit2099.engine.actors.Actor;
-import edu.monash.fit2099.engine.positions.Exit;
 import edu.monash.fit2099.engine.positions.GameMap;
 import edu.monash.fit2099.engine.positions.Location;
 import game.ground.Fire;
@@ -9,6 +8,8 @@ import game.injector.StatusInjector;
 import game.interfaces.Flammable;
 import game.interfaces.Igniter;
 import game.status.Burning;
+
+import java.util.List;
 
 /**
  * A weapon that not only inflicts direct damage but also interacts dynamically
@@ -42,9 +43,9 @@ public class Torch extends GameWeaponItem implements Igniter {
      */
     @Override
     public void igniteSurrounding(Location location) {
-        for (Exit exit : location.getExits()) {
-            Location adjacent = exit.getDestination();
-            adjacent.setGround(new Fire());
+        List<Location> nearby = location.getNearbyLocations(1);
+        for (Location nearbyLocation: nearby) {
+            nearbyLocation.setGround(new Fire());
         }
     }
 
