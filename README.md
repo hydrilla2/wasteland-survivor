@@ -45,3 +45,6 @@ apply burning effect to the target when attacking(3 damage per turn, last 5 turn
 IceState: Apply frostbite effect to the target when attacking(1 damage per turn, last 5 turns)
 
 GrowState: Restore health to max and increase max health by 5.
+
+Contribution Log:
+https://docs.google.com/spreadsheets/d/16ePII8UrmL9jQURRNBG12nkbc75r4hQvJ4nVbP08CKc/edit?gid=1582995291#gid=1582995291
