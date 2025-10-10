@@ -110,10 +110,9 @@ public abstract class SpawnableGround extends Ground implements Spawnable {
      */
     @Override
     public void tick(Location location) {
-        if (isThisTurn()) {
-            if (isSpawned()){
+        if (isThisTurn() && isSpawned()) {
                 this.spawnAnimal(location);
-            }
+
         }
         counter++;
     }
