@@ -46,6 +46,11 @@ public class Bear extends Animal {
         this.addBehaviour(4, BehaviourInjector.getWanderBehaviour());
     }
 
+    /**
+     * Creates a deep copy of this Bear instance.
+     *
+     * @return a new {@code Bear} instance with identical configuration
+     */
     @Override
     public Animal copy(){
         return new Bear();

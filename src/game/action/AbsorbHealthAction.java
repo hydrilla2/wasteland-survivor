@@ -7,11 +7,20 @@ import edu.monash.fit2099.engine.positions.GameMap;
 /**
  * An action that allows an actor to absorb health from a target actor.
  * The actor heals by the amount of health absorbed.
+ *
+ * @author Tan YING BIN
+ * @version 1.0
+ * @since 2025-10-8
  */
 public class AbsorbHealthAction extends Action {
 
+    /** The target actor whose health will be absorbed. */
     private final Actor target;
+
+    /** The direction of the target relative to the performer. */
     private String direction;
+
+    /** The amount of health to drain from the target. */
     private int absorbHealthPoint;
 
     /**

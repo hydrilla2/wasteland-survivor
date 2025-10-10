@@ -45,6 +45,11 @@ public class Wolf extends Animal {
         this.addBehaviour(4, BehaviourInjector.getWanderBehaviour());
     }
 
+    /**
+     * Creates a deep copy of this wolf instance.
+     *
+     * @return a new {@code Wolf} instance with identical configuration
+     */
     @Override
     public Animal copy() {
         return new Wolf();

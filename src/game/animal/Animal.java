@@ -42,10 +42,13 @@ public abstract class Animal extends NonPlayerActor implements Tameable {
      */
     private Actor owner = null;
 
+    /** Minimum health thresholds before the animal becomes unconscious. */
     public static final int MIN_HEALTH = 0;
 
+    /** Minimum warmth thresholds before the animal becomes unconscious. */
     public static final int MIN_WARMTH = 0;
 
+    /** Minimum hydration thresholds before the animal becomes unconscious. */
     public static final int MIN_HYDRATION = 0;
 
     /**
@@ -77,12 +80,6 @@ public abstract class Animal extends NonPlayerActor implements Tameable {
      */
     @Override
     public Action playTurn(ActionList actions, Action lastAction, GameMap map, Display display) {
-        /*
-        if(!this.hasAbility(AbilityInjector.getColdResistant())){
-            this.modifyAttribute(Attribute.WARMTH, ActorAttributeOperation.DECREASE, 1);
-        }
-        this.modifyAttribute(Attribute.HYDRATION, ActorAttributeOperation.DECREASE, 1);
-        */
         if (!this.isConscious()){
             this.unconscious(map);
             return ActionInjector.getDoNothingAction();
@@ -139,6 +136,15 @@ public abstract class Animal extends NonPlayerActor implements Tameable {
         return actions;
     }
 
+    /**
+     * Creates a deep copy of this animal instance.
+     * <p>
+     * Used by spawning systems to duplicate species with identical
+     * attributes and abilities.
+     * </p>
+     *
+     * @return a new {@code Animal} instance of the same type
+     */
     public abstract Animal copy();
 
 
@@ -197,6 +203,11 @@ public abstract class Animal extends NonPlayerActor implements Tameable {
                 this.getAttribute(Attribute.WARMTH) > MIN_WARMTH;
     }
 
+    /**
+     * Returns a string representation of this animal including warmth and hydration values.
+     *
+     * @return formatted string describing this animal’s condition
+     */
     @Override
     public String toString() {
         return super.toString() + " with Warmth ("

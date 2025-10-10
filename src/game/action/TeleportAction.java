@@ -20,9 +20,17 @@ import java.util.concurrent.ThreadLocalRandom;
  * Tan Ying Bin
  */
 public class TeleportAction extends Action {
+
+    /** The teleport-capable source (e.g., a door, portal, or cube). */
     private final Teleportable teleportable;
+
+    /** The origin location of the teleportation. */
     private final Location source;
+
+    /** The target destination of the teleportation. */
     private final Location destination;
+
+    /** Whether the teleportation has malfunctioned. */
     private final boolean malfunction;
 
     /**
@@ -62,6 +70,14 @@ public class TeleportAction extends Action {
         }
     }
 
+    /**
+     * Handles teleportation malfunction, sending the actor to a random
+     * location within the current map’s boundaries.
+     *
+     * @param actor the actor affected by the malfunction
+     * @param map the game map where the malfunction occurs
+     * @return a string describing the malfunction and its outcome
+     */
     private String malfunction(Actor actor, GameMap map) {
         String result = teleportable + " has malfunctioned! Teleporting "
                 + actor + " to random location...";
