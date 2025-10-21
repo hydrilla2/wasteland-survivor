@@ -22,7 +22,13 @@ public class ZombieBite extends IntrinsicWeapon implements Infectious {
     private final double INFECT_ZOMBIFY_CHANCE;
 
     /**
-     * Creates a BareFist with 25 damage, 50% hit rate, and "punches" as verb and the name is "bare fist".
+     * Creates a ZombieBite with 10 damage, 80% hit rate, and "bites" as verb
+     * and the name is "zombie bite".
+     * This also stores the infection duration and zombify chance that the target
+     * will receive the infection status accordingly.
+     *
+     * @param infectDuration duration of the infection status
+     * @param infectZombifyChance chance of the zombification(0-1)
      */
     public ZombieBite(int infectDuration, double infectZombifyChance) {
         super(10, "bites", 80, "zombie bite");
@@ -30,6 +36,17 @@ public class ZombieBite extends IntrinsicWeapon implements Infectious {
         this.INFECT_ZOMBIFY_CHANCE = infectZombifyChance;
     }
 
+    /**
+     * Sample implementation of the attack method of the zombie bite.
+     * If the hit rate is not met, the attacker misses the target.
+     * Otherwise, the target is hit, hurting the target by the zombie bite damage,
+     * and it will inflict the infection status.
+     *
+     * @param attacker the actor who performed the attack
+     * @param target   the actor who is the target of the attack
+     * @param map      the map on which the attack was executed
+     * @return the description once the attack is done
+     */
     @Override
     public String attack(Actor attacker, Actor target, GameMap map){
         String result = super.attack(attacker, target, map);
