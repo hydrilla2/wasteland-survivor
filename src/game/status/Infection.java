@@ -23,6 +23,9 @@ import edu.monash.fit2099.engine.positions.Location;
  */
 public class Infection implements Status{
 
+    /** The minimum of max hp the actor needed to zombify into Tank Zombie */
+    private static final int MINIMUM_HP_THRESHOLD_TO_TANK_ZOMBIE = 200;
+
     /** The remaining number of turns the infection effect will last. */
     private int duration;
 
@@ -37,7 +40,7 @@ public class Infection implements Status{
      */
     private Display display = new Display();
 
-    public Infection(Actor actor, int duration, int zombifyChance) {
+    public Infection(Actor actor, int duration, double zombifyChance) {
         this.duration = duration;
         this.zombifyChance = zombifyChance;
         this.actor = actor;
@@ -52,13 +55,18 @@ public class Infection implements Status{
     @Override
     public void tickStatus(GameEntity gameEntity, Location location) {
         this.duration--;
-        //Math.random calculate chances from 0 to 1
-        if (Math.random() < zombifyChance) {
-            // actor becomes a zombie
-            display.println(actor + " have been zombified!");
-        } else {
-            // actor resists infection
-            display.println(actor + " resisted the infection, for now");
+        try {
+            //Math.random calculate chances from 0 to 1
+            if (Math.random() < zombifyChance) {
+                // actor becomes a zombie
+                zombify(location);
+                display.println(actor + " have been zombified!");
+            } else {
+                // actor resists infection
+                display.println(actor + " resisted the infection, for now");
+            }
+        } catch (GameEngineException e) {
+            display.println("Error while zombifying " + actor + ": " + e.getMessage());
         }
 
     }
@@ -88,9 +96,15 @@ public class Infection implements Status{
      *
      * @param location the location of the entity
      */
-    private void zombify(Location location){
-        actor.modifyAttribute(BaseAttributes.HEALTH, ActorAttributeOperation.UPDATE, 0);
-        location.addActor(//blabla);
+    private void zombify(Location location) throws GameEngineException {
+        //actor.modifyAttribute(BaseAttributes.HEALTH, ActorAttributeOperation.UPDATE, 0);
+        display.println(actor.unconscious(location.map()));
+        if (actor.getMaximumAttribute(BaseAttributes.HEALTH) >= MINIMUM_HP_THRESHOLD_TO_TANK_ZOMBIE){
+            location.addActor(new ZombieTank());
+        }
+        else{
+            location.addActor(new ZombieInfector());
+        }
     }
 }
 
