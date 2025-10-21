@@ -108,4 +108,21 @@ public final class StatusInjector {
     public static Status getSurvivalAttritionStatus(Actor actor){
         return new SurvivalAttritionStatus(actor);
     }
+
+    /**
+     * Creates and returns a new {@link Infection} status.
+     *
+     * <p>
+     * This status cause on each turn the infected might be zombified(based on chance)
+     * each turn, where the actor will turn into a zombie.
+     * </p>
+     *
+     * @param actor the target that is infected with zombie virus
+     * @param duration  the number of turns the effect lasts
+     * @param zombifyChance    the chance of zombification per turn
+     * @return a new instance of {@link Infection}
+     */
+    public static Status getInfectionStatus(Actor actor, int duration, double zombifyChance) {
+        return new Infection(actor, duration, zombifyChance);
+    }
 }
