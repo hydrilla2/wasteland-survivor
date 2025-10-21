@@ -5,6 +5,7 @@ import edu.monash.fit2099.engine.positions.GameMap;
 import edu.monash.fit2099.engine.weapons.IntrinsicWeapon;
 import game.injector.StatusInjector;
 import game.interfaces.Infectious;
+import game.status.Infection;
 
 /**
  * Represents a zombie bite attack as an intrinsic weapon that can infect other actor.
@@ -52,8 +53,9 @@ public class ZombieBite extends IntrinsicWeapon implements Infectious {
         String result = super.attack(attacker, target, map);
         if (result.contains("misses")) return result;
 
-        result += infect(target);
-        return result;
+        if (!target.hasStatus(Infection.class))
+            result += infect(target);
+            return result;
     }
 
     /**
