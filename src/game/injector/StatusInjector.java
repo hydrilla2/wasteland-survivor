@@ -125,4 +125,13 @@ public final class StatusInjector {
     public static Status getInfectionStatus(Actor actor, int duration, double zombifyChance) {
         return new Infection(actor, duration, zombifyChance);
     }
+
+    /**
+     * Checks if the given actor is infected
+     * @param actor to check if they're infected
+     * @return boolean whether they're infected or not
+     */
+    public static boolean isInfected(Actor actor) {
+        return actor.hasStatus(Infection.class);
+    }
 }

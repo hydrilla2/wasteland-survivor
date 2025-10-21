@@ -53,7 +53,7 @@ public class ZombieBite extends IntrinsicWeapon implements Infectious {
         String result = super.attack(attacker, target, map);
         if (result.contains("misses")) return result;
 
-        if (!target.hasStatus(Infection.class))
+        if (!StatusInjector.isInfected(target))
             result += infect(target);
 
         return result;
