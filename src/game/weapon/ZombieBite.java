@@ -1,0 +1,50 @@
+package game.weapon;
+
+import edu.monash.fit2099.engine.actors.Actor;
+import edu.monash.fit2099.engine.positions.GameMap;
+import edu.monash.fit2099.engine.weapons.IntrinsicWeapon;
+import game.injector.StatusInjector;
+import game.interfaces.Infectious;
+
+/**
+ * Represents a zombie bite attack as an intrinsic weapon that can infect other actor.
+ *
+ * @author Tan Le Han
+ * @version 3.0
+ * @since 2025-10-21
+ */
+public class ZombieBite extends IntrinsicWeapon implements Infectious {
+
+    /** The remaining number of turns the infection effect will last. */
+    private final int INFECT_DURATION = 5;
+
+    /** The chance of zombification for the actor each turn */
+    private final double INFECT_ZOMBIFY_CHANCE = 0.8;
+
+    /**
+     * Creates a BareFist with 25 damage, 50% hit rate, and "punches" as verb and the name is "bare fist".
+     */
+    public ZombieBite() {
+        super(10, "bites", 80, "zombie bite");
+    }
+
+    @Override
+    public String attack(Actor attacker, Actor target, GameMap map){
+        String result = super.attack(attacker, target, map);
+        result += infect(target);
+        return result;
+    }
+
+    /**
+     * Describe the process of infecting the target actor.
+     *
+     * @param target the actor to be infected with zombie virus
+     */
+    @Override
+    public String infect(Actor target) {
+        target.addStatus(
+                StatusInjector.getInfectionStatus(
+                        target,INFECT_DURATION,INFECT_ZOMBIFY_CHANCE));
+        return ", " + target + " is now infected!";
+    }
+}
