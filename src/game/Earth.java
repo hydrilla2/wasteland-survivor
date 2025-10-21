@@ -2,10 +2,14 @@ package game;
 
 import edu.monash.fit2099.engine.displays.Display;
 import edu.monash.fit2099.engine.positions.*;
+import game.animal.Deer;
 import game.ground.*;
 import game.plant.*;
 import game.statefulCreature.Phoenix;
 import game.statefulCreature.StatefulCreature;
+import game.zombies.Zombie;
+import game.zombies.ZombieTank;
+
 import java.util.Arrays;
 import java.util.HashMap;
 import java.util.List;
@@ -105,11 +109,19 @@ public class Earth extends World {
         Player player = GameFactory.createPlayerWithStarterItems(forest, plains);
         this.addPlayer(player, forest.at(1, 1));
 
-        StatefulCreature phoenix = new Phoenix();
-        forest.at(3, 2).addActor(phoenix);
+//        StatefulCreature phoenix = new Phoenix();
+//        forest.at(3, 2).addActor(phoenix);
 
 //        StatefulCreature dragon = new Dragon();
 //        forest.at(2, 3).addActor(dragon);
+
+        Zombie zombietank = new ZombieTank();
+        forest.at(5,5).addActor(zombietank);
+//        forest.at(5,4).addActor(new Deer());
+        List<Exit> zombieexits = forest.at(5,5).getExits();
+        for (Exit exit : zombieexits){
+            exit.getDestination().addActor(new Deer());
+        }
 
 //        GameFactory.placeAnimals(forest);
 
