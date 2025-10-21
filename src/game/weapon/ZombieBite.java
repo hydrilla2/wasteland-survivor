@@ -55,7 +55,8 @@ public class ZombieBite extends IntrinsicWeapon implements Infectious {
 
         if (!target.hasStatus(Infection.class))
             result += infect(target);
-            return result;
+
+        return result;
     }
 
     /**
