@@ -1,12 +1,13 @@
 package game.status;
 
+import edu.monash.fit2099.engine.GameEngineException;
 import edu.monash.fit2099.engine.GameEntity;
 import edu.monash.fit2099.engine.actors.Actor;
-import edu.monash.fit2099.engine.actors.attributes.ActorAttributeOperation;
 import edu.monash.fit2099.engine.actors.attributes.BaseAttributes;
 import edu.monash.fit2099.engine.capabilities.Status;
 import edu.monash.fit2099.engine.displays.Display;
 import edu.monash.fit2099.engine.positions.Location;
+import game.zombies.*;
 
 /**
  * A status effect that might zombify the status receiver by chance over time.
@@ -33,7 +34,7 @@ public class Infection implements Status{
     private final double zombifyChance;
 
     /** The actor that's currently infected. */
-    private Actor actor;
+    private final Actor actor;
 
     /**
      * Display instance used to output turns remaining messages to the console.
