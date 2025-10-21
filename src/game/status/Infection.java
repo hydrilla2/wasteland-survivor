@@ -61,7 +61,7 @@ public class Infection implements Status{
             if (Math.random() < zombifyChance) {
                 // actor becomes a zombie
                 zombify(location);
-                display.println(actor + " have been zombified!");
+
             } else {
                 // actor resists infection
                 display.println(actor + " resisted the infection, for now");
@@ -101,9 +101,11 @@ public class Infection implements Status{
         //actor.modifyAttribute(BaseAttributes.HEALTH, ActorAttributeOperation.UPDATE, 0);
         display.println(actor.unconscious(location.map()));
         if (actor.getMaximumAttribute(BaseAttributes.HEALTH) >= MINIMUM_HP_THRESHOLD_TO_TANK_ZOMBIE){
+            display.println(actor + " have been zombified into a Zombie Tank!");
             location.addActor(new ZombieTank());
         }
         else{
+            display.println(actor + " have been zombified into a Zombie Infector!");
             location.addActor(new ZombieInfector());
         }
     }
