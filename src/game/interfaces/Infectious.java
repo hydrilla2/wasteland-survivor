@@ -16,6 +16,7 @@ public interface Infectious {
     /**
      * Describe the process of infecting the target actor.
      * @param target the actor to be infected with zombie virus
+     * @return string as description about the target being infected
      */
-    void infect(Actor target);
+    String infect(Actor target);
 }
