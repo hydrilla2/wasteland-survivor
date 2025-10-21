@@ -16,16 +16,18 @@ import game.interfaces.Infectious;
 public class ZombieBite extends IntrinsicWeapon implements Infectious {
 
     /** The remaining number of turns the infection effect will last. */
-    private final int INFECT_DURATION = 5;
+    private final int INFECT_DURATION;
 
     /** The chance of zombification for the actor each turn */
-    private final double INFECT_ZOMBIFY_CHANCE = 0.8;
+    private final double INFECT_ZOMBIFY_CHANCE;
 
     /**
      * Creates a BareFist with 25 damage, 50% hit rate, and "punches" as verb and the name is "bare fist".
      */
-    public ZombieBite() {
+    public ZombieBite(int infectDuration, double infectZombifyChance) {
         super(10, "bites", 80, "zombie bite");
+        this.INFECT_DURATION = infectDuration;
+        this.INFECT_ZOMBIFY_CHANCE = infectZombifyChance;
     }
 
     @Override
