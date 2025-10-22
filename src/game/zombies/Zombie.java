@@ -21,9 +21,6 @@ import game.injector.BehaviourInjector;
  */
 public abstract class Zombie extends NonPlayerActor {
 
-    /** Minimum health thresholds before the animal becomes unconscious. */
-    public static final int MIN_HEALTH = 0;
-
     /**
      * The constructor of the zombie class.
      *
