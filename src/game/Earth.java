@@ -2,6 +2,7 @@ package game;
 
 import edu.monash.fit2099.engine.displays.Display;
 import edu.monash.fit2099.engine.positions.*;
+import game.animal.Bear;
 import game.animal.Deer;
 import game.ground.*;
 import game.plant.*;
@@ -120,7 +121,7 @@ public class Earth extends World {
 //        forest.at(5,4).addActor(new Deer());
         List<Exit> zombieexits = forest.at(5,5).getExits();
         for (Exit exit : zombieexits){
-            exit.getDestination().addActor(new Deer());
+            exit.getDestination().addActor(new Bear());
         }
 
 //        GameFactory.placeAnimals(forest);
