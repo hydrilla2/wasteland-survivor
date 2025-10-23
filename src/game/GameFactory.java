@@ -1,5 +1,6 @@
 package game;
 
+import edu.monash.fit2099.engine.GameEngineException;
 import edu.monash.fit2099.engine.positions.*;
 import game.animal.*;
 import game.interfaces.Spawnable;
@@ -10,6 +11,10 @@ import game.interfaces.Teleportable;
 import game.weapon.Axe;
 import game.weapon.Bow;
 import game.weapon.Torch;
+import game.zombies.Zombie;
+import game.zombies.ZombieTank;
+
+import java.util.List;
 
 /**
  * Factory helper for creating and wiring common game objects used by the
@@ -187,5 +192,18 @@ public final class GameFactory {
         forest.at(19, 8).addActor(wolf3);
         Animal bear3= new Bear();
         forest.at(30, 2).addActor(bear3);
+    }
+
+    public static void placeZombieWithAnimals(GameMap forest) throws GameEngineException {
+        Zombie zombietank = new ZombieTank();
+        forest.at(5,5).addActor(zombietank);
+//        forest.at(5,4).addActor(new Deer());
+        List<Exit> zombieexits = forest.at(5,5).getExits();
+        for (Exit exit : zombieexits){
+            //test <200 max hp can turn into infector zombie
+            exit.getDestination().addActor(new Bear());
+            //test 200 max hp can turn into tank zombie
+            //exit.getDestination().addActor(new Deer());
+        }
     }
 }
