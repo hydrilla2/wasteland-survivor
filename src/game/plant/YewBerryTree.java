@@ -1,31 +1,24 @@
 package game.plant;
 
-import edu.monash.fit2099.engine.items.Item;
-import game.item.YewBerry;
-
 /**
- * Producing yew berry every few turns.
- *
- * @author Tan Ying Bin
- * @version 1.0
- * @since 2025-09-11
+ * Represents a Yew Berry Tree Plant in the game.
+ * This plant can have different behaviour.
  */
-public class YewBerryTree extends DroppablePlant {
+public class YewBerryTree extends Plant {
 
     /**
-     * Creates a yew berry tree that drops apple every 5 turns.
+     * Constructs a Yew Berry Tree with its default display char and name.
      */
     public YewBerryTree() {
-        super('Y',"Yew Berry Tree",5);
+        super('Y',"Yew Berry Tree");
+        this.plantType = PlantType.YEW_BERRY_TREE;
     }
 
     /**
-     * Returns a new Yew Berry.
-     *
-     * @return a Yew Berry item
+     * Sets the behaviour of the Yew Berry Tree based on the map type.
      */
     @Override
-    public Item getDropItem() {
-        return new YewBerry();
+    protected void setBehaviour() {
+        this.behaviour = PlantTypeManager.YEW_BERRY_TREE.getBehaviour(mapType);
     }
 }

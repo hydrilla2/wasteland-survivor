@@ -1,31 +1,25 @@
 package game.plant;
 
-import edu.monash.fit2099.engine.items.Item;
-import game.item.Apple;
-
 /**
- * Producing apple every few turns.
- *
- * @author Tan Ying Bin
- * @version 1.0
- * @since 2025-09-11
+ * Represents a Wild Apple Tree in the game.
+ * This plant can have different behaviour.
  */
-public class WildAppleTree extends DroppablePlant {
+public class WildAppleTree extends Plant {
 
     /**
-     * Creates a wild apple tree that drops apple every 3 turns.
+     * Constructs a Wild Apple Sprout with its default display char and name.
      */
     public WildAppleTree() {
-        super('T',"Wild Apple Tree",3);
+        super('T',"Wild Apple Tree");
+        this.plantType = PlantType.WILD_APPLE_TREE;
     }
 
+
     /**
-     * Returns a new Apple.
-     *
-     * @return an Apple item
+     * Sets the behaviour of the Wild Apple Tree based on the map type.
      */
     @Override
-    public Item getDropItem() {
-        return new Apple();
+    protected void setBehaviour() {
+        this.behaviour = PlantTypeManager.WILD_APPLE_TREE.getBehaviour(mapType);
     }
 }
