@@ -4,6 +4,7 @@ import edu.monash.fit2099.engine.actors.Actor;
 import edu.monash.fit2099.engine.positions.GameMap;
 import edu.monash.fit2099.engine.positions.Ground;
 import edu.monash.fit2099.engine.positions.Location;
+import game.ability.GroundAbility;
 import game.ability.ItemAbility;
 import game.injector.AbilityInjector;
 import game.injector.StatusInjector;
@@ -32,6 +33,7 @@ public class Snow extends Ground implements Coating {
 
     public Snow() {
         super('.', "Snow");
+        this.enableAbility(GroundAbility.CAN_PLANT);
     }
 
     /**
