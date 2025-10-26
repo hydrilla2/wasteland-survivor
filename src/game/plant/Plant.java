@@ -54,7 +54,7 @@ public abstract class Plant extends Ground{
             this.setBehaviour();
         }
         behaviour.apply(mapType,plantType,counter,location);
-        System.out.println(counter);
+        //System.out.println(counter);
     }
 
     /**
