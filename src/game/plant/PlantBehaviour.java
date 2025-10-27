@@ -89,11 +89,13 @@ public class PlantBehaviour {
         if (abilities.containsKey(PlantAbility.CAN_PRODUCE_SEED)){
             PlantAbilitySetting abilitySetting = getSetting(PlantAbility.CAN_PRODUCE_SEED);
             if (counter % abilitySetting.getInterval() == 0 ){
-                ItemType seedType = PlantReproduceRule.getSeed(plantType);
-                if (seedType != null) {
-                    Item seed = ItemFactory.create(seedType);
-                    Location chosen = chosenNearByLocation(location);
-                    chosen.addItem(seed);
+                if (Math.random() <abilitySetting.getProbability()) {
+                    ItemType seedType = PlantReproduceRule.getSeed(plantType);
+                    if (seedType != null) {
+                        Item seed = ItemFactory.create(seedType);
+                        Location chosen = chosenNearByLocation(location);
+                        chosen.addItem(seed);
+                    }
                 }
             }
         }
