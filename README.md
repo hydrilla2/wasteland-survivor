@@ -91,41 +91,31 @@ Interface: Infectious(for ZombieBite)
 
 ## REQ4: Day/Night Cycle - Survival After Dark!
 
-The frozen wasteland is no longer static! Time flows and brings terror with the darkness. When night falls, zombies become unstoppable hunters, animals flee in panic, and the Explorer must fight to survive until dawn!
+The frozen wasteland is no longer static! Time flows in the game world. The world alternates between Day and Night phases every 10 turns, affecting gameplay conditions.
 
 Now, there will be a day and night cycle in the game, where the world alternates between Day and Night phases every 10 turns.
 
-During Daytime, zombies are sluggish and have a 50% chance to skip their turn. Animals behave normally, and the Explorer's warmth decreases by 1 per turn as usual.
+During Daytime, the game displays a sun symbol (☀) and conditions are normal.
 
-During Nighttime, zombies become enhanced predators that move twice per turn and never skip. Animals become frightened and flee from all actors. The Explorer's warmth decreases by 2 per turn because of the harsh cold.
+During Nighttime, the game displays a moon symbol (☾) and the Explorer's warmth decreases by 2 per turn instead of 1 due to the harsh cold.
 
 Campfires can be lit during the day using LightCampfireAction. At night, campfires provide +2 warmth per turn to adjacent actors. Campfires last for 5 turns and leave behind Ash when they burn out.
 
-Shadow Pools spawn randomly at night (10% chance per empty ground). Zombies standing on Shadow Pools regenerate 5 HP per turn. Shadow Pools disappear completely when day returns.
-
-The Sleep Mechanic (using existing SleepAction, modified for nighttime-only) allows the Explorer to rest at a Bedroll or adjacent to Campfire during nighttime only. Sleeping takes 3 turns and restores 50 HP, 10 Hydration, and 10 Warmth. However, if attacked during sleep, the Explorer wakes immediately and loses 50 HP from surprise attack.
-
-All actors implement TimeAware interface to respond to day or night transitions. Zombies implement Nocturnal interface to gain night bonuses, while animals implement Diurnal interface to flee at night (they don't function well at night),
+The Sleep Mechanic allows the Explorer to rest at a Bedroll during nighttime only (using modified SleepAction). Sleeping takes 3 turns and restores 50 HP, 10 Hydration, and 10 Warmth as usual.
 
 The following provides a summary of each concrete class mentioned in this requirement:
 
-TimeManager: Singleton that tracks current turn and phase. Changes phase every 10 turns.lets all TimeAware actors when time changes. 
+TimeManager: Singleton that tracks current turn and phase. Changes phase every 10 turns. Display shows ☀ for day, ☾ for night.
 
-Campfire: Ground type that can be lit during daytime. At night provides +2 warmth per turn to adjacent actors. Lasts 5 turns then becomes Ash. Implements TimeAware. 
+Campfire: Ground type that can be lit during daytime. At night provides +2 warmth per turn to adjacent actors. Lasts 5 turns then becomes Ash. Its character is '✦'
 
-ShadowPool: Ground type that spawns randomly at night (10% chance per ground). Zombies on Shadow Pools regenerate 5 HP per turn. Disappears at dawn. Implements TimeAware. 
+Ash: Ground type left behind after Campfire burns out. No special properties. Its display character is '░'
 
-Ash: Ground type left behind after Campfire burns out. No special properties. 
-
-NocturnalBehaviour: Behaviour that makes zombies more aggressive at night by enabling double movement. Applied to Nocturnal creatures when night begins.
-
-FleeNightBehaviour: Behaviour that makes animals flee from nearby actors during nighttime. Applied to Diurnal creatures at night.
-
-SleepBehaviour: Multi-turn behaviour that handles 3-turn sleep sequence. Restores 50 HP, 10 Hydration, 10 Warmth after completion. If interrupted, applies 50 HP penalty.
+DayNightDisplay: Helper class that shows the current time phase symbol in the game display.
 
 LightCampfireAction: Action that places Campfire at Explorer's location. Only available during daytime.
 
-New classes: High-level class: TimeManager (singleton) Interfaces: Nocturnal, Diurnal, TimeAware Low-level classes: Campfire, ShadowPool, Ash (ground types); NocturnalBehaviour, FleeNightBehaviour, SleepBehaviour (behaviours); LightCampfireAction (action)
+New classes: High-level class: TimeManager (singleton), DayNightDisplay Low-level classes: Campfire, Ash (ground types); LightCampfireAction (action)
 
 ## Contribution Log:
 https://docs.google.com/spreadsheets/d/16ePII8UrmL9jQURRNBG12nkbc75r4hQvJ4nVbP08CKc/edit?gid=1582995291#gid=1582995291
