@@ -4,6 +4,7 @@ import edu.monash.fit2099.engine.actions.Action;
 import edu.monash.fit2099.engine.actors.Actor;
 import edu.monash.fit2099.engine.positions.GameMap;
 import game.interfaces.Sleepable;
+import game.time.TimeManager;
 
 /**
  * An action handles the sleeping process of the actor
@@ -35,6 +36,9 @@ public class SleepAction extends Action {
      */
     @Override
     public String execute(Actor actor, GameMap map) {
+        if (!TimeManager.getInstance().isNight()) {
+            return actor + " can only sleep at night!";
+        }
         return sleepable.sleepBy(actor);
     }
 
@@ -64,6 +68,4 @@ public class SleepAction extends Action {
 
         return null;
     }
-
-
 }
