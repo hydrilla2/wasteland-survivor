@@ -48,8 +48,7 @@ public class Earth extends World {
 
     /**
      * Constructs and initializes the game world.
-     *
-     * Registering ground symbols with their respective ground types
+     * Registering ground symbols with their respective ground types.
      * Creating the map layout
      * Adding the player at a fixed location
      * Initialising multiple animals across the map
@@ -68,8 +67,8 @@ public class Earth extends World {
         groundCreator.registerGround('w', Meadow::new);
         groundCreator.registerGround('#', TeleDoor::new);
         groundCreator.registerGround('O', TeleCircle::new);
-        groundCreator.registerGround('✦', Campfire::new);  // REQ4: NEW
-        groundCreator.registerGround('░', Ash::new);       // REQ4: NEW
+        groundCreator.registerGround('✦', Campfire::new);
+        groundCreator.registerGround('░', Ash::new);
 
         List<String> map1 = Arrays.asList(
                 ".#....................T..........Y......",
@@ -88,7 +87,6 @@ public class Earth extends World {
         this.addGameMap(forest);
         mapNames.put(forest, "Forest");
 
-        // Plains map setup
         List<String> map2 = Arrays.asList(
                 ".#...............T.......",
                 "..C......................",
@@ -110,15 +108,13 @@ public class Earth extends World {
         StatefulCreature phoenix = new Phoenix();
         forest.at(3, 2).addActor(phoenix);
 
-//        StatefulCreature dragon = new Dragon();
-//        forest.at(2, 3).addActor(dragon);
-
-//        GameFactory.placeAnimals(forest);
-
         GameFactory.registerTeleportLocations(forest, plains);
-
-        // REQ2: ANIMAL SPAWNER INITIALIZATION
         GameFactory.registerSpawnAnimals(forest, plains);
+    }
 
+    @Override
+    protected void gameLoop() throws edu.monash.fit2099.engine.GameEngineException {
+        game.time.TimeManager.getInstance().advanceTurn();
+        super.gameLoop();
     }
 }

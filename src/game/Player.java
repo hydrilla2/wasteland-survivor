@@ -58,7 +58,6 @@ public class Player extends Actor implements Flammable, Bleedable, Frostable,
      *   <li>Has Ability to be Attacked</li>
      *   <li>Has Ability to Tame</li>
      * </ul>
-     * </p>
      * @param name        Name to call the player in the UI
      * @param displayChar Character to represent the player in the UI
      * @param hitPoints   Player's starting number of hitpoints
@@ -75,12 +74,10 @@ public class Player extends Actor implements Flammable, Bleedable, Frostable,
 
     /**
      * Select and return an action to perform on the current turn.
-     *
      * Each turn:
      * <ul>
      *   <li>Continues the last action if applicable.</li>
-     *   <li>Decreases hydration by 1.</li>
-     *   <li>REQ4: Decreases warmth by 2 at night, 1 during day.</li>
+     *   <li>Decreases hydration and warmth by 1.</li>
      *   <li>Handles unconscious state if one of hydration or warmth reaches zero.</li>
      *   <li>Displays the player's current information.</li>
      *   <li>Returns a chosen action via {@link Menu}.</li>
@@ -97,16 +94,13 @@ public class Player extends Actor implements Flammable, Bleedable, Frostable,
     @Override
     public Action playTurn(ActionList actions, Action lastAction, GameMap map, Display display) {
 
-        // Handle multi-turn Actions
         if (lastAction.getNextAction() != null)
             return lastAction.getNextAction();
 
-        // return/print the console menu
         Menu menu = new Menu(actions);
 
         this.modifyAttribute(Attribute.HYDRATION, ActorAttributeOperation.DECREASE,1);
 
-        // REQ4: Warmth drains faster at night
         int warmthDrain = game.time.TimeManager.getInstance().isNight() ? 2 : 1;
         this.modifyAttribute(Attribute.WARMTH, ActorAttributeOperation.DECREASE, warmthDrain);
 
@@ -121,8 +115,7 @@ public class Player extends Actor implements Flammable, Bleedable, Frostable,
     }
 
     /**
-     * Concatenate the information of player
-     * REQ4: Modified to show day/night phase
+     * Concetenate the information of player
      *
      * @return A string value about the information of player
      */
@@ -135,14 +128,12 @@ public class Player extends Actor implements Flammable, Bleedable, Frostable,
 
     /**
      * Determines whether the player is conscious.
-     *
      * The player conscious if:
-     *
      * BaseAttributes.HEALTH > MIN_HEALTH
      * Attribute.HYDRATION > MIN_HYDRATION
      * Attribute.WARMTH > MIN_WARMTH
      *
-     * @return true if the player is conscious; false otherwise
+     * @return true if the player is conscious, false otherwise
      */
     @Override
     public boolean isConscious() {
