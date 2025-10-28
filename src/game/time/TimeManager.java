@@ -15,7 +15,7 @@ public class TimeManager {
     private static final int TURNS_PER_PHASE = 10;
 
     /**
-     * Private constructor for singleton pattern.
+     * Private constructor for the singleton pattern.
      */
     private TimeManager() {}
 

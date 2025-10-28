@@ -55,7 +55,7 @@ public class SleepAction extends Action {
 
     /**
      * Determines the next action in a multiple turn.
-     * Regenerate the sleep time when ends
+     * Regenerate the sleep when time ends
      *
      * @return the next {@link Action} if sleeping continues, or {@link null} when finish sleeping
      */
