@@ -2,7 +2,7 @@ package game.item;
 
 import edu.monash.fit2099.engine.items.Item;
 import edu.monash.fit2099.engine.positions.Location;
-import game.ability.GroundAbility;
+import game.ground.GroundAbility;
 import game.map.MapRegister;
 import game.map.MapType;
 import game.plant.PlantAbilitySetting;

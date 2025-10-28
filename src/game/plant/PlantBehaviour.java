@@ -80,12 +80,11 @@ public class PlantBehaviour {
      * Attempts to produce seeds around the plant based on its reproduction interval and settings.
      * The seed type is determined by {@link PlantReproduceRule}.
      *
-     * @param mapType   the current map type
      * @param plantType the current plant type
      * @param counter   the number of turns this plant has existed
      * @param location  the current location of the plant
      */
-    public void reproduce(MapType mapType,PlantType plantType, int counter, Location location){
+    public void reproduce(PlantType plantType, int counter, Location location){
         if (abilities.containsKey(PlantAbility.CAN_PRODUCE_SEED)){
             PlantAbilitySetting abilitySetting = getSetting(PlantAbility.CAN_PRODUCE_SEED);
             if (counter % abilitySetting.getInterval() == 0 ){
@@ -137,7 +136,7 @@ public class PlantBehaviour {
     public void apply(MapType mapType, PlantType plantType, int counter, Location location){
         grow(mapType,plantType,counter,location);
         produceFruit(plantType,counter,location);
-        reproduce(mapType,plantType,counter,location);
+        reproduce(plantType,counter,location);
     }
 
     /**

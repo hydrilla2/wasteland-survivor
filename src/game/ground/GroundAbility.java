@@ -1,4 +1,4 @@
-package game.ability;
+package game.ground;
 
 /**
  * Represents abilities that certain ground types can have.
