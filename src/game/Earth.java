@@ -68,6 +68,8 @@ public class Earth extends World {
         groundCreator.registerGround('w', Meadow::new);
         groundCreator.registerGround('#', TeleDoor::new);
         groundCreator.registerGround('O', TeleCircle::new);
+        groundCreator.registerGround('✦', Campfire::new);  // REQ4: NEW
+        groundCreator.registerGround('░', Ash::new);       // REQ4: NEW
 
         List<String> map1 = Arrays.asList(
                 ".#....................T..........Y......",
