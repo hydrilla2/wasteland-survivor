@@ -79,7 +79,8 @@ public class Player extends Actor implements Flammable, Bleedable, Frostable,
      * Each turn:
      * <ul>
      *   <li>Continues the last action if applicable.</li>
-     *   <li>Decreases hydration and warmth by 1.</li>
+     *   <li>Decreases hydration by 1.</li>
+     *   <li>REQ4: Decreases warmth by 2 at night, 1 during day.</li>
      *   <li>Handles unconscious state if one of hydration or warmth reaches zero.</li>
      *   <li>Displays the player's current information.</li>
      *   <li>Returns a chosen action via {@link Menu}.</li>
@@ -104,7 +105,10 @@ public class Player extends Actor implements Flammable, Bleedable, Frostable,
         Menu menu = new Menu(actions);
 
         this.modifyAttribute(Attribute.HYDRATION, ActorAttributeOperation.DECREASE,1);
-        this.modifyAttribute(Attribute.WARMTH, ActorAttributeOperation.DECREASE,1);
+
+        // REQ4: Warmth drains faster at night
+        int warmthDrain = game.time.TimeManager.getInstance().isNight() ? 2 : 1;
+        this.modifyAttribute(Attribute.WARMTH, ActorAttributeOperation.DECREASE, warmthDrain);
 
         if (!this.isConscious()){
             this.unconscious(map);
