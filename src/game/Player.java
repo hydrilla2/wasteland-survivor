@@ -117,12 +117,13 @@ public class Player extends Actor implements Flammable, Bleedable, Frostable,
     }
 
     /**
-     * Concetenate the information of player
+     * Concatenate the information of player
+     * REQ4: Modified to show day/night phase
      *
      * @return A string value about the information of player
      */
     public String showInformation(){
-        String result = this + "\n";
+        String result = game.time.DayNightDisplay.getTimeDisplay() + " " + this + "\n";
         result += "Hydration: " + this.getAttribute(Attribute.HYDRATION)+ "\n";
         result += "Warmth: " + this.getAttribute(Attribute.WARMTH)+ "\n";
         return result;
@@ -162,7 +163,7 @@ public class Player extends Actor implements Flammable, Bleedable, Frostable,
      * Applies bleed damage to this actor, simulating sustained blood loss from weapons like the {@link game.weapon.Axe}.
      * <p>
      * This method is typically invoked once per turn by {@link game.status.BleedingStatus}.
-     * It reduces the actor’s hit points and displays a bleeding message.
+     * It reduces the actor's hit points and displays a bleeding message.
      * </p>
      *
      * @param damage the amount of bleed damage to apply
