@@ -112,7 +112,7 @@ public enum PlantTypeManager {
      */
     private static PlantBehaviour createForestAppleTree() {
         PlantBehaviour b = new PlantBehaviour();
-        b.addAbility(PlantAbility.CAN_PRODUCE_FRUIT, 3, 1.0); // every 3 turns
+        b.addAbility(PlantAbility.CAN_PRODUCE_FRUIT, 4, 1.0); // every 3 turns
         b.addAbility(PlantAbility.CAN_PRODUCE_SEED, 4, 1.0);
         return b;
     }
