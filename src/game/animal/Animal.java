@@ -13,6 +13,7 @@ import game.attribute.Attribute;
 import game.injector.AbilityInjector;
 import game.injector.ActionInjector;
 import game.injector.StatusInjector;
+import game.interfaces.Spawning;
 
 
 /**
@@ -26,7 +27,7 @@ import game.injector.StatusInjector;
  * @version 1.0
  * @since 2025-09-10
  */
-public abstract class Animal extends NonPlayerActor implements Tameable {
+public abstract class Animal extends NonPlayerActor implements Tameable, Spawning {
 
 
     /**
@@ -65,6 +66,9 @@ public abstract class Animal extends NonPlayerActor implements Tameable {
         this.enableAbility(AbilityInjector.getCanBeSpawn());
         this.addStatus(StatusInjector.getSurvivalAttritionStatus(this));
     }
+
+    @Override
+    public void applySpawningEffect(){}
 
     /**
      * Adds new behaviour to the animal based on the priority when be tamed.
