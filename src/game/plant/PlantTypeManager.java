@@ -72,7 +72,7 @@ public enum PlantTypeManager {
      */
     private static PlantBehaviour createForestSprout() {
         PlantBehaviour b = new PlantBehaviour();
-        b.addAbility(PlantAbility.CAN_GROW, 3, 1.0); // grows into sapling
+        b.addAbility(PlantAbility.CAN_GROW, 4, 1.0); // grows into sapling
         return b;
     }
 
@@ -84,7 +84,7 @@ public enum PlantTypeManager {
      */
     private static PlantBehaviour createPlainSprout() {
         PlantBehaviour b = new PlantBehaviour();
-        b.addAbility(PlantAbility.CAN_GROW, 3, 1.0); // grows directly into tree
+        b.addAbility(PlantAbility.CAN_GROW, 4, 1.0); // grows directly into tree
         b.addAbility(PlantAbility.CAN_PRODUCE_FRUIT, 1, 1.0);
         return b;
     }
