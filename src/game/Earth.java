@@ -3,9 +3,9 @@ package game;
 import edu.monash.fit2099.engine.displays.Display;
 import edu.monash.fit2099.engine.positions.*;
 import game.ground.*;
+import game.map.MapRegister;
+import game.map.MapType;
 import game.plant.*;
-import game.statefulCreature.Phoenix;
-import game.statefulCreature.StatefulCreature;
 import java.util.Arrays;
 import java.util.HashMap;
 import java.util.List;
@@ -58,28 +58,24 @@ public class Earth extends World {
      * @throws Exception if there is an error happens
      */
     public void constructWorld() throws Exception {
+
         DefaultGroundCreator groundCreator = new DefaultGroundCreator();
         groundCreator.registerGround('.', Snow::new);
-        groundCreator.registerGround('T', WildAppleTree::new);
-        groundCreator.registerGround('A', HazelnutTree::new);
-        groundCreator.registerGround('Y', YewBerryTree::new);
-        groundCreator.registerGround('_', Tundra::new);
-        groundCreator.registerGround('C', Cave::new);
-        groundCreator.registerGround('w', Meadow::new);
-        groundCreator.registerGround('#', TeleDoor::new);
-        groundCreator.registerGround('O', TeleCircle::new);
+        groundCreator.registerGround(',', WildAppleSprout::new);
+        groundCreator.registerGround('b', YewBerrySapling::new);
+
 
         List<String> map1 = Arrays.asList(
-                ".#....................T..........Y......",
-                "....T.A.Y..................A............",
-                ".O......................................",
-                "..............................T.........",
-                "...w.....T..............................",
-                "................................A.......",
-                ".............A................Y.........",
-                ".....T...........Y......................",
-                "..............A..........Y..............",
-                ".._....C................................"
+                "........................................",
+                "........................................",
+                "......,.................................",
+                "........................................",
+                ".........b..............................",
+                "........................................",
+                "........................................",
+                "........................................",
+                "........................................",
+                "........................................"
         );
 
         GameMap forest = new GameMap("Forest", groundCreator, map1);
@@ -88,13 +84,13 @@ public class Earth extends World {
 
         // Plains map setup
         List<String> map2 = Arrays.asList(
-                ".#...............T.......",
-                "..C......................",
-                ".O.....A..........w......",
                 ".........................",
-                "...................Y.....",
+                ".....,...................",
                 ".........................",
-                "..._.....................",
+                ".........................",
+                ".........b...............",
+                ".........................",
+                ".........................",
                 "........................."
         );
 
@@ -102,21 +98,11 @@ public class Earth extends World {
         this.addGameMap(plains);
         mapNames.put(plains, "Plains");
 
-        Player player = GameFactory.createPlayerWithStarterItems(forest, plains);
-        this.addPlayer(player, forest.at(1, 1));
+        Player player = new Player("explorer",'@',1000);
+        this.addPlayer(player, plains.at(1, 1));
 
-        StatefulCreature phoenix = new Phoenix();
-        forest.at(3, 2).addActor(phoenix);
-
-//        StatefulCreature dragon = new Dragon();
-//        forest.at(2, 3).addActor(dragon);
-
-//        GameFactory.placeAnimals(forest);
-
-        GameFactory.registerTeleportLocations(forest, plains);
-
-        // REQ2: ANIMAL SPAWNER INITIALIZATION
-        GameFactory.registerSpawnAnimals(forest, plains);
+        MapRegister.register(forest,MapType.FOREST);
+        MapRegister.register(plains,MapType.PLAINS);
 
     }
 }

@@ -28,4 +28,12 @@ public class HazelnutTree extends DroppablePlant {
     public Item getDropItem() {
         return new Hazelnut();
     }
+
+    /**
+     * define own behaviour
+     */
+    @Override
+    protected void setBehaviour() {
+
+    }
 }

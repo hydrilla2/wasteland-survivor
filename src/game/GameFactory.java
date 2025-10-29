@@ -55,7 +55,7 @@ public final class GameFactory {
      * @return a fully initialised {@link Player} ready to be added to a map
      */
     public static Player createPlayerWithStarterItems(GameMap forest, GameMap plains) {
-        Player player = new Player("Explorer", 'ඞ', 100);
+        Player player = new Player("Explorer", 'ඞ', 1000000);
         player.addItemToInventory(new Bedroll());
         player.addItemToInventory(new Bottle());
 
