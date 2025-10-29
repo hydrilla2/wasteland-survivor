@@ -8,6 +8,7 @@ import edu.monash.fit2099.engine.actors.attributes.BaseAttributes;
 import edu.monash.fit2099.engine.items.Item;
 import edu.monash.fit2099.engine.displays.Display;
 import edu.monash.fit2099.engine.positions.GameMap;
+import edu.monash.fit2099.engine.positions.Location;
 import game.NonPlayerActor;
 import game.attribute.Attribute;
 import game.injector.AbilityInjector;
@@ -68,7 +69,7 @@ public abstract class Animal extends NonPlayerActor implements Tameable, Spawnin
     }
 
     @Override
-    public void applySpawningEffect(){}
+    public void applySpawningEffect(Location location){}
 
     /**
      * Adds new behaviour to the animal based on the priority when be tamed.
