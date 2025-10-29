@@ -2,9 +2,18 @@ package game.animal;
 
 import edu.monash.fit2099.engine.actors.Actor;
 import edu.monash.fit2099.engine.actors.attributes.BaseActorAttribute;
+import edu.monash.fit2099.engine.items.Item;
+import edu.monash.fit2099.engine.positions.Location;
 import game.attribute.Attribute;
 import game.injector.AbilityInjector;
 import game.injector.BehaviourInjector;
+import game.item.ItemFactory;
+import game.item.ItemType;
+import game.plant.PlantProduceRule;
+
+import java.util.List;
+
+import static game.plant.PlantType.YEW_BERRY_TREE;
 
 /**
  * A deer can be attacked and wanders around.
@@ -27,8 +36,14 @@ public class Deer extends Animal{
     }
 
     @Override
-    public void applySpawningEffect(){
-        System.out.println("Asdad");
+    public void applySpawningEffect(Location location){
+        Item yewBerry = ItemFactory.create(ItemType.APPLE);
+        if (yewBerry != null){
+            List<Location> nearby = location.getNearbyLocations(1);
+            int index = (int)(Math.random() * nearby.size());
+            Location chosen = nearby.get(index);
+            chosen.addItem(yewBerry);
+        }
     }
 
     /**

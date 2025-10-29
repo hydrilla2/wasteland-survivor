@@ -2,9 +2,14 @@ package game.animal;
 
 import edu.monash.fit2099.engine.actors.Actor;
 import edu.monash.fit2099.engine.actors.attributes.BaseActorAttribute;
+import edu.monash.fit2099.engine.items.Item;
+import edu.monash.fit2099.engine.positions.Exit;
+import edu.monash.fit2099.engine.positions.Location;
 import game.attribute.Attribute;
 import game.injector.AbilityInjector;
 import game.injector.BehaviourInjector;
+import game.item.ItemFactory;
+import game.item.ItemType;
 import game.weapon.Claw;
 
 /**
@@ -30,6 +35,29 @@ public class Bear extends Animal {
         this.addBehaviour(3, BehaviourInjector.getWanderBehaviour());
         this.addNewStatistic(Attribute.WARMTH, new BaseActorAttribute(50));
         this.addNewStatistic(Attribute.HYDRATION, new BaseActorAttribute(30));
+    }
+
+    /**
+     * Applies a spawning effect when the Bear appears in the world.
+     * <p>
+     * Each adjacent tile has a 50% chance to receive an {@link ItemType#APPLE},
+     * simulating the natural spread of fruit in the forest ecosystem.
+     * </p>
+     *
+     * @param location the {@link Location} where the Bear has spawned
+     */
+    @Override
+    public void applySpawningEffect(Location location){
+
+            for(Exit exit: location.getExits()) {
+                Location exitLoc = exit.getDestination();
+                if (Math.random() < 0.5) {
+                    Item apple = ItemFactory.create(ItemType.APPLE);
+                    if (apple != null) {
+                        exitLoc.addItem(apple);
+                    }
+                }
+            }
     }
 
     /**

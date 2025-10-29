@@ -2,13 +2,39 @@ package game.animal;
 
 import edu.monash.fit2099.engine.actors.Actor;
 import edu.monash.fit2099.engine.actors.attributes.BaseActorAttribute;
+import edu.monash.fit2099.engine.items.Item;
+import edu.monash.fit2099.engine.positions.Exit;
+import edu.monash.fit2099.engine.positions.Location;
 import game.attribute.Attribute;
 import game.injector.AbilityInjector;
 import game.injector.BehaviourInjector;
+import game.injector.StatusInjector;
+import game.interfaces.Poissonable;
+import game.item.ItemFactory;
+import game.item.ItemType;
+import game.plant.PlantProduceRule;
 import game.weapon.Bite;
 
+import static game.plant.PlantType.YEW_BERRY_TREE;
+
+/**
+ * Represents a Crocodile animal in the game world.
+ * <p>
+ * Crocodiles are hostile creatures that can attack nearby actors,
+ * wander the map, and apply a poison effect to surrounding entities
+ * when spawned.
+ * </p>
+ *
+ * @author NG MING JUN
+ * @version 1.0
+ * @since 2025-10-28
+ */
 public class Crocodile extends Animal{
 
+
+    /**
+     * Constructs a new Crocodile with default stats and behaviours.
+     */
     public Crocodile(){
         super("Crocodile", 'B',300, 0.4);
         this.enableAbility(AbilityInjector.getCanAttack());
@@ -20,6 +46,36 @@ public class Crocodile extends Animal{
         this.addNewStatistic(Attribute.WARMTH, new BaseActorAttribute(55));
 
     }
+
+    /**
+     * Applies spawning effects to the surrounding area when a Crocodile spawns.
+     * <p>
+     * For each adjacent tile, if an actor implementing {@link Poissonable}
+     * is present, it will be inflicted with a poison status effect
+     * for 10 turns, dealing 5 damage per turn.
+     * </p>
+     *
+     * @param location the location where the Crocodile has spawned
+     */
+    @Override
+    public void applySpawningEffect(Location location){
+        for (Exit exit : location.getExits()) {
+            Location adjacent = exit.getDestination();
+            if (adjacent.containsAnActor()){
+                Actor target = adjacent.getActor();
+                Poissonable PoissonableTarget = adjacent.getActorAs(Poissonable.class);
+                target.addStatus(StatusInjector.getPoissonateStatus(PoissonableTarget, 3,10));
+            }
+
+        }
+    }
+
+    /**
+     * Adds new behaviour to the animal based on the priority when be tamed.
+     * Crocodile can guard, collect, follow and wander.
+     *
+     * @param tamer the actor that tames the animal successfully
+     */
     @Override
     public void addNewBehaviour(Actor tamer) {
         this.addBehaviour(1, BehaviourInjector.getGuardBehaviour());
@@ -29,12 +85,12 @@ public class Crocodile extends Animal{
     }
 
     /**
-     * Creates a deep copy of this Bear instance.
+     * Creates a deep copy of this Crocodile instance.
      *
      * @return a new {@code Bear} instance with identical configuration
      */
     @Override
     public Animal copy(){
-        return new Bear();
+        return new Crocodile();
     }
 }

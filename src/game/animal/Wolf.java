@@ -2,10 +2,20 @@ package game.animal;
 
 import edu.monash.fit2099.engine.actors.Actor;
 import edu.monash.fit2099.engine.actors.attributes.BaseActorAttribute;
+import edu.monash.fit2099.engine.items.Item;
+import edu.monash.fit2099.engine.positions.Exit;
+import edu.monash.fit2099.engine.positions.Location;
 import game.attribute.Attribute;
 import game.injector.AbilityInjector;
 import game.injector.BehaviourInjector;
+import game.item.ItemFactory;
+import game.item.ItemType;
+import game.plant.Plant;
+import game.plant.PlantFactory;
+import game.plant.PlantType;
 import game.weapon.Bite;
+
+import java.util.List;
 
 /**
  * A wolf attacks players, and hostile to the player, and can wander.
@@ -30,6 +40,29 @@ public class Wolf extends Animal {
         this.addNewStatistic(Attribute.WARMTH, new BaseActorAttribute(25));
         this.addNewStatistic(Attribute.HYDRATION, new BaseActorAttribute(30));
     }
+
+    /**
+     * Applies a spawning effect when the Wolf appears in the world.
+     * <p>
+     * A random adjacent tile is selected, and a {@link PlantType#YEW_BERRY_TREE}
+     * is planted on it if possible. This visually links the wolf’s appearance
+     * with the environment’s growth cycle.
+     * </p>
+     *
+     * @param location the {@link Location} where the Wolf has spawned
+     */
+    @Override
+    public void applySpawningEffect(Location location) {
+
+        List<Exit> exits = location.getExits();
+        int index = (int)(Math.random() * exits.size());
+        Location chosen = exits.get(index).getDestination();
+        Plant yewBerryTree = PlantFactory.create(PlantType.YEW_BERRY_TREE);
+        if (yewBerryTree != null) {
+            chosen.setGround(yewBerryTree);
+        }
+    }
+
 
     /**
      * Adds new behaviour to the animal based on the priority when be tamed.
