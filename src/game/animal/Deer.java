@@ -26,6 +26,11 @@ public class Deer extends Animal{
         this.addNewStatistic(Attribute.HYDRATION, new BaseActorAttribute(30));
     }
 
+    @Override
+    public void applySpawningEffect(){
+        System.out.println("Asdad");
+    }
+
     /**
      * Adds new behaviour to the animal based on the priority when be tamed.
      * Deer can collect,follow and wander
