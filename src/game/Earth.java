@@ -63,7 +63,7 @@ public class Earth extends World {
         groundCreator.registerGround('.', Snow::new);
         groundCreator.registerGround(',', WildAppleSprout::new);
         groundCreator.registerGround('b', YewBerrySapling::new);
-
+        groundCreator.registerGround('Y', YewBerryTree::new);
 
         List<String> map1 = Arrays.asList(
                 "........................................",
@@ -90,7 +90,7 @@ public class Earth extends World {
                 ".........................",
                 ".........b...............",
                 ".........................",
-                ".........................",
+                ".................Y.......",
                 "........................."
         );
 
