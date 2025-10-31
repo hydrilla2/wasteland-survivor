@@ -9,7 +9,7 @@ import edu.monash.fit2099.engine.positions.Location;
  * High-level code (e.g. Infection) depends on this interface, not on a concrete implementation.
  *
  * @author Tan Le Han
- * @since 21/10/2025
+ * @since 31/10/2025
  * @version 3.0
  */
 public interface Zombifier {
