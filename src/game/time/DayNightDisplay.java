@@ -1,7 +1,6 @@
 package game.time;
 
 /**
- * Helper class that formats day/night display information.
  *
  * @author FARIDA
  * @version 1.0
@@ -9,13 +8,9 @@ package game.time;
  */
 public class DayNightDisplay {
 
-    /**
-     * Gets the formatted time display string.
-     *
-     * @return formatted string showing phase symbol and turn count
-     */
     public static String getTimeDisplay() {
         TimeManager tm = TimeManager.getInstance();
-        return tm.getPhaseSymbol() + " Turn " + (tm.getCurrentTurn() + 1) + "/10";
+        String symbol = tm.isNight() ? "☾" : "☀";
+        return symbol + " Turn " + tm.getTurnInPhase() + "/10";
     }
 }

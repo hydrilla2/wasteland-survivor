@@ -101,7 +101,7 @@ During Nighttime, the game displays a moon symbol (☾) and the Explorer's warmt
 
 Campfires can be lit during the day using LightCampfireAction. At night, campfires provide +2 warmth per turn to adjacent actors. Campfires last for 5 turns and leave behind Ash when they burn out.
 
-The Sleep Mechanic allows the Explorer to rest at a Bedroll during nighttime only (using modified SleepAction). Sleeping takes 3 turns and restores 50 HP, 10 Hydration, and 10 Warmth as usual.
+The Sleep Mechanic allows the Explorer to rest at a Bedroll during nighttime only. Sleeping takes 3 turns and restores 50 HP, 10 Hydration, and 10 Warmth as usual.
 
 The following provides a summary of each concrete class mentioned in this requirement:
 
@@ -115,7 +115,7 @@ DayNightDisplay: Helper class that shows the current time phase symbol in the ga
 
 LightCampfireAction: Action that places Campfire at Explorer's location. Only available during daytime.
 
-New classes: High-level class: TimeManager (singleton), DayNightDisplay Low-level classes: Campfire, Ash (ground types); LightCampfireAction (action)
+New classes: High-level class: TimeManager, DayNightDisplay Low-level classes: Campfire, Ash (ground types); LightCampfireAction (action)
 
 ## Contribution Log:
 https://docs.google.com/spreadsheets/d/16ePII8UrmL9jQURRNBG12nkbc75r4hQvJ4nVbP08CKc/edit?gid=1582995291#gid=1582995291

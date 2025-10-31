@@ -1,28 +1,41 @@
 package game.time;
 
 /**
- * Singleton manager that tracks game time and day/night cycles.
- * Changes phase every 10 turns between day and night.
+ * Singleton class that manages the day/night cycle in the game world.
+ * The cycle alternates between day and night phases, with each phase lasting 10 turns.
+ * This class tracks the current turn and provides methods to determine the current phase.
  *
  * @author FARIDA
  * @version 1.0
  * @since 2025-10-28
  */
 public class TimeManager {
+
+    /**
+     * Singleton instance of TimeManager
+     */
     private static TimeManager instance;
-    private int currentTurn = 0;
-    private boolean isNight = false;
+
+    /**
+     * Total number of turns elapsed since game start
+     */
+    private int turnCount = 0;
+
+    /**
+     * Number of turns in each phase (day or night)
+     */
     private static final int TURNS_PER_PHASE = 10;
 
     /**
-     * Private constructor for the singleton pattern.
+     * Private constructor to prevent instantiation
      */
     private TimeManager() {}
 
     /**
      * Gets the singleton instance of TimeManager.
+     * Creates the instance if it doesn't exist.
      *
-     * @return the TimeManager instance
+     * @return the singleton TimeManager instance
      */
     public static TimeManager getInstance() {
         if (instance == null) {
@@ -32,50 +45,37 @@ public class TimeManager {
     }
 
     /**
-     * Checks if it is currently nighttime.
-     *
-     * @return true if night, false if day
-     */
-    public boolean isNight() {
-        return isNight;
-    }
-
-    /**
-     * Gets the current turn number within the phase (0-9).
-     *
-     * @return current turn in phase
-     */
-    public int getCurrentTurn() {
-        return currentTurn % TURNS_PER_PHASE;
-    }
-
-    /**
-     * Gets the phase indicator symbol for UI display.
-     *
-     * @return "☾" for night, "☀" for day
-     */
-    public String getPhaseSymbol() {
-        return isNight ? "☾" : "☀";
-    }
-
-    /**
-     * Advances the turn counter and checks for phase transitions.
-     * Call this once per game loop iteration.
+     * Advances the turn counter by one.
+     * This method should be called once per game turn.
      */
     public void advanceTurn() {
-        currentTurn++;
-
-        // Check if phase should change (every 10 turns)
-        if (currentTurn % TURNS_PER_PHASE == 0) {
-            isNight = !isNight; // Toggle phase
-        }
+        turnCount++;
     }
 
     /**
-     * Resets the time manager (useful for testing).
+     * Determines if it is currently nighttime.
+     * The game alternates between day (turns 1-10, 21-30, etc.) and night (turns 11-20, 31-40, etc.).
+     *
+     * @return true if it is currently night, false if it is day
+     */
+    public boolean isNight() {
+        return ((turnCount / TURNS_PER_PHASE) % 2) == 1;
+    }
+
+    /**
+     * Gets the current turn number within the current phase.
+     *
+     * @return a number between 1 and 10 representing the turn within the current day or night phase
+     */
+    public int getTurnInPhase() {
+        return (turnCount % TURNS_PER_PHASE) + 1;
+    }
+
+    /**
+     * Resets the turn counter to zero.
+     * Used primarily for testing purposes.
      */
     public void reset() {
-        currentTurn = 0;
-        isNight = false;
+        turnCount = 0;
     }
 }

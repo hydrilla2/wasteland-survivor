@@ -11,51 +11,14 @@ import java.util.HashMap;
 import java.util.List;
 import java.util.Map;
 
-/**
- * Represents and builds the Earth-themed world where the player, animals, and plants interact.
- * <p>
- * Responsibilities include:
- * <ul>
- *   <li>Registering ground symbols to their concrete ground types</li>
- *   <li>Constructing one or more maps from ASCII layouts</li>
- *   <li>Placing the player, enemies, and items</li>
- *   <li>Initializing teleportation endpoints and creature spawners</li>
- * </ul>
- * This class is a concrete World configured for the Earth environment.
- *
- * <h2>Usage</h2>
- * Invoke {@code constructWorld()} once from the application entry point, then run the world loop.
- *
- * @author Adrian Kristanto, Tan Ying Bin, Tan Le Han
- * @version 1.0
- * @since 2025-09-10
- */
 public class Earth extends World {
 
-    /**
-     * Human-readable names for each map, useful for debugging and UI.
-     */
     private static final Map<GameMap, String> mapNames = new HashMap<>();
 
-    /**
-     * Creates an Earth world bound to the given display.
-     *
-     * @param display the display used for rendering output
-     */
     public Earth(Display display) {
         super(display);
     }
 
-    /**
-     * Constructs and initializes the game world.
-     * Registering ground symbols with their respective ground types.
-     * Creating the map layout
-     * Adding the player at a fixed location
-     * Initialising multiple animals across the map
-     *
-     *
-     * @throws Exception if there is an error happens
-     */
     public void constructWorld() throws Exception {
         DefaultGroundCreator groundCreator = new DefaultGroundCreator();
         groundCreator.registerGround('.', Snow::new);
@@ -110,6 +73,9 @@ public class Earth extends World {
 
         GameFactory.registerTeleportLocations(forest, plains);
         GameFactory.registerSpawnAnimals(forest, plains);
+
+        // Place campfire for testing - at position (4, 4) - middle of map
+        forest.at(4, 4).setGround(new Campfire());
     }
 
     @Override
