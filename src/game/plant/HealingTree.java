@@ -38,12 +38,4 @@ public class HealingTree extends Plant{
             location.getActor().addStatus(StatusInjector.getHealingStatus(location.getActor(),healingTurn, healingPoint));
         }
     }
-
-    /**
-     * define own behaviour
-     */
-    @Override
-    protected void setBehaviour() {
-
-    }
 }

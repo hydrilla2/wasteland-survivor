@@ -72,7 +72,7 @@ public enum PlantTypeManager {
      */
     private static PlantBehaviour createForestSprout() {
         PlantBehaviour b = new PlantBehaviour();
-        b.addAbility(PlantAbility.CAN_GROW, 3, 1.0); // grows into sapling
+        b.addAbility(PlantAbility.CAN_GROW, 4, 1.0); // grows into sapling
         return b;
     }
 
@@ -84,7 +84,7 @@ public enum PlantTypeManager {
      */
     private static PlantBehaviour createPlainSprout() {
         PlantBehaviour b = new PlantBehaviour();
-        b.addAbility(PlantAbility.CAN_GROW, 3, 1.0); // grows directly into tree
+        b.addAbility(PlantAbility.CAN_GROW, 4, 1.0); // grows directly into tree
         b.addAbility(PlantAbility.CAN_PRODUCE_FRUIT, 1, 1.0);
         return b;
     }
@@ -99,7 +99,7 @@ public enum PlantTypeManager {
     private static PlantBehaviour createForestAppleSapling() {
         PlantBehaviour b = new PlantBehaviour();
         b.addAbility(PlantAbility.CAN_PRODUCE_FRUIT, 2, 1.0); // produce every 2 turns
-        b.addAbility(PlantAbility.CAN_GROW, 5, 1.0); // grows into tree after 5 turns
+        b.addAbility(PlantAbility.CAN_GROW, 6, 1.0); // grows into tree after 5 turns
         return b;
     }
 
@@ -183,6 +183,24 @@ public enum PlantTypeManager {
         b.addAbility(PlantAbility.CAN_PRODUCE_SEED, 2, 0.8);
         return b;
     }
+
+
+    /**
+     * find the enum value based on the plant type
+     *
+     * @param type the type of the plant which is enum value
+     *
+     * @return plantTypeManager the enum value of it
+     */
+    public static PlantTypeManager searchPlantType(PlantType type) {
+        for (PlantTypeManager manager : PlantTypeManager.values()) {
+            if (manager.name().equals(type.name())) {
+                return manager;
+            }
+        }
+        return null; // or throw an exception if not found
+    }
+
 }
 
 

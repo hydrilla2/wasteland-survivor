@@ -13,12 +13,4 @@ public class WildAppleSprout extends Plant{
         super(',',"Wild Apple Sprout");
         this.plantType = PlantType.WILD_APPLE_SPROUT;
     }
-
-    /**
-     * Sets the behaviour of the Wild Apple Sprout based on the map type.
-     */
-    @Override
-    protected void setBehaviour() {
-        this.behaviour = PlantTypeManager.WILD_APPLE_SPROUT.getBehaviour(mapType);
-    }
 }

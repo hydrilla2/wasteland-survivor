@@ -1,5 +1,7 @@
 package game.plant;
 
+import game.map.MapType;
+
 /**
  * Represents a Yew Berry Tree Plant in the game.
  * This plant can have different behaviour.
@@ -14,11 +16,9 @@ public class YewBerryTree extends Plant {
         this.plantType = PlantType.YEW_BERRY_TREE;
     }
 
-    /**
-     * Sets the behaviour of the Yew Berry Tree based on the map type.
-     */
-    @Override
-    protected void setBehaviour() {
-        this.behaviour = PlantTypeManager.YEW_BERRY_TREE.getBehaviour(mapType);
+    public YewBerryTree(PlantType plantType, MapType mapType) {
+        super('Y',"Yew Berry Tree");
+        this.plantType = plantType;
+        this.mapType = mapType;
     }
 }

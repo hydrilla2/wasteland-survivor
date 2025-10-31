@@ -13,13 +13,4 @@ public class YewBerrySapling extends Plant{
         super('b',"Yew Berry Sapling");
         this.plantType = PlantType.YEW_BERRY_SAPLING;
     }
-
-
-    /**
-     * Sets the behaviour of the Yew Berry Sapling based on the map type.
-     */
-    @Override
-    protected void setBehaviour() {
-        this.behaviour = PlantTypeManager.YEW_BERRY_SAPLING.getBehaviour(mapType);
-    }
 }

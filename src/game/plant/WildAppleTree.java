@@ -14,12 +14,4 @@ public class WildAppleTree extends Plant {
         this.plantType = PlantType.WILD_APPLE_TREE;
     }
 
-
-    /**
-     * Sets the behaviour of the Wild Apple Tree based on the map type.
-     */
-    @Override
-    protected void setBehaviour() {
-        this.behaviour = PlantTypeManager.WILD_APPLE_TREE.getBehaviour(mapType);
-    }
 }
