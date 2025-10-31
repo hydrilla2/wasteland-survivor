@@ -83,6 +83,6 @@ public class TriviaChallengeAction extends Action {
      */
     @Override
     public String menuDescription (Actor actor) {
-        return "Talk to the Mystery Scholar";
+        return actor + " talk to the Mystery Scholar";
     }
 }
