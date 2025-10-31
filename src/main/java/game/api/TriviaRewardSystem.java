@@ -1,4 +1,4 @@
-package game;
+package game.api;
 
 import edu.monash.fit2099.engine.actors.Actor;
 import edu.monash.fit2099.engine.displays.Display;
