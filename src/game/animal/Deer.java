@@ -7,6 +7,7 @@ import edu.monash.fit2099.engine.positions.Location;
 import game.attribute.Attribute;
 import game.injector.AbilityInjector;
 import game.injector.BehaviourInjector;
+import game.interfaces.Poissonable;
 import game.item.ItemFactory;
 import game.item.ItemType;
 import game.plant.PlantProduceRule;
@@ -35,14 +36,22 @@ public class Deer extends Animal{
         this.addNewStatistic(Attribute.HYDRATION, new BaseActorAttribute(30));
     }
 
+    /**
+     * Applies spawning effects to the surrounding area when a Deer spawns.
+     * <p>
+     * While spawning a deer, an apple will be spawned in one “exit” of its spawner
+     * </p>
+     *
+     * @param location the location of the spawner that spawns the Deer
+     */
     @Override
     public void applySpawningEffect(Location location){
-        Item yewBerry = ItemFactory.create(ItemType.APPLE);
-        if (yewBerry != null){
+        Item apple = ItemFactory.create(ItemType.APPLE);
+        if (apple != null){
             List<Location> nearby = location.getNearbyLocations(1);
             int index = (int)(Math.random() * nearby.size());
             Location chosen = nearby.get(index);
-            chosen.addItem(yewBerry);
+            chosen.addItem(apple);
         }
     }
 

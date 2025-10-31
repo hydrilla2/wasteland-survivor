@@ -12,5 +12,8 @@ public enum PlantAbility {
     CAN_PRODUCE_FRUIT,
 
     /** Allows a plant to reproduce by dropping seeds nearby. */
-    CAN_PRODUCE_SEED
+    CAN_PRODUCE_SEED,
+
+    /** Allows a plant to produce fruit when an actor is nearby*/
+    CAN_PRODUCE_FRUIT_SURROUNDED
 }

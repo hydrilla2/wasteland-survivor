@@ -165,6 +165,7 @@ public enum PlantTypeManager {
      */
     private static PlantBehaviour createForestYewTree() {
         PlantBehaviour b = new PlantBehaviour();
+        b.addAbility(PlantAbility.CAN_PRODUCE_FRUIT_SURROUNDED, 1, 1.0); //triggered when actor is nearby
         b.addAbility(PlantAbility.CAN_PRODUCE_FRUIT, 5, 1.0); // every 5 turns
         return b;
     }
@@ -177,6 +178,7 @@ public enum PlantTypeManager {
      */
     private static PlantBehaviour createPlainYewTree() {
         PlantBehaviour b = new PlantBehaviour();
+        b.addAbility(PlantAbility.CAN_PRODUCE_FRUIT_SURROUNDED, 1, 1.0); //triggered when actor is nearby
         b.addAbility(PlantAbility.CAN_PRODUCE_FRUIT, 5, 1.0);
         b.addAbility(PlantAbility.CAN_PRODUCE_SEED, 2, 0.8);
         return b;
