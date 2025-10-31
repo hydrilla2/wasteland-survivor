@@ -103,13 +103,6 @@ public class Player extends Actor implements Flammable, Bleedable, Frostable,
 
         Menu menu = new Menu(actions);
 
-        // Removed manual hydration/warmth drain — handled by SurvivalAttritionStatus
-        /*
-        this.modifyAttribute(Attribute.HYDRATION, ActorAttributeOperation.DECREASE,1);
-        int warmthDrain = game.time.TimeManager.getInstance().isNight() ? 2 : 1;
-        this.modifyAttribute(Attribute.WARMTH, ActorAttributeOperation.DECREASE, warmthDrain);
-        */
-
         if (!this.isConscious()){
             this.unconscious(map);
             return ActionInjector.getDoNothingAction();

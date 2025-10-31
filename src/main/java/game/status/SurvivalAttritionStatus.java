@@ -76,45 +76,11 @@ public class SurvivalAttritionStatus implements Status {
         actor.modifyAttribute(Attribute.HYDRATION, ActorAttributeOperation.DECREASE, HYDRATION_DECAY);
 
         boolean isNight = TimeManager.getInstance().isNight();
-        int warmthChange = isNight ? -WARMTH_DECAY_NIGHT : -WARMTH_DECAY_DAY;
-
-        // Apply campfire warmth bonus at night
-        if (isNight && isNearCampfire(location)) {
-            //System.out.println(actor + " detected a campfire nearby!");
-            warmthChange += CAMPFIRE_WARMTH_BONUS;
-        }
+        int warmthChange = isNight ? WARMTH_DECAY_NIGHT : WARMTH_DECAY_DAY;
 
         if (!actor.hasAbility(AbilityInjector.getColdResistant())) {
-            if (warmthChange > 0)
-                actor.modifyAttribute(Attribute.WARMTH, ActorAttributeOperation.INCREASE, warmthChange);
-            else
-                actor.modifyAttribute(Attribute.WARMTH, ActorAttributeOperation.DECREASE, -warmthChange);
+            actor.modifyAttribute(Attribute.WARMTH, ActorAttributeOperation.DECREASE, warmthChange);
         }
-    }
-
-    /**
-     * Checks if the actor is near or on a campfire (3x3 radius check).
-     *
-     * @param location current actor location
-     * @return true if a campfire is under or adjacent to the actor
-     */
-    private boolean isNearCampfire(Location location) {
-        for (int dx = -1; dx <= 1; dx++) {
-            for (int dy = -1; dy <= 1; dy++) {
-                int newX = location.x() + dx;
-                int newY = location.y() + dy;
-
-                if (newX >= 0 && newY >= 0
-                        && newX < location.map().getXRange().max()
-                        && newY < location.map().getYRange().max()) {
-                    Location nearby = location.map().at(newX, newY);
-                    if (nearby.getGround() instanceof Campfire) {
-                        return true;
-                    }
-                }
-            }
-        }
-        return false;
     }
 
     /**
@@ -135,6 +101,8 @@ public class SurvivalAttritionStatus implements Status {
      */
     @Override
     public String toString() {
-        return "SurvivalAttritionStatus (reduces hydration 1 and warmth 1/2 per turn, +2 if near campfire at night)";
+        return "SurvivalAttritionStatus (reduces hydration " + HYDRATION_DECAY +
+        " and warmth " + WARMTH_DECAY_DAY + "/" + WARMTH_DECAY_NIGHT +
+                " per turn on day/night";
     }
 }

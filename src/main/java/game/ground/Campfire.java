@@ -4,8 +4,10 @@ import edu.monash.fit2099.engine.actors.Actor;
 import edu.monash.fit2099.engine.actors.attributes.ActorAttributeOperation;
 import edu.monash.fit2099.engine.positions.Ground;
 import edu.monash.fit2099.engine.positions.Location;
+import edu.monash.fit2099.engine.displays.Display;
 import game.attribute.Attribute;
 import game.time.TimeManager;
+
 
 /**
  * Campfire ground type that can be lit during daytime.
@@ -65,11 +67,14 @@ public class Campfire extends Ground {
 
                         if (nearby.containsAnActor()) {
                             Actor actor = nearby.getActor();
-                            actor.modifyAttribute(Attribute.WARMTH,
-                                    ActorAttributeOperation.INCREASE,
-                                    NIGHT_WARMTH_BONUS);
-                            // optional: comment out if you don’t want the message
-                            // System.out.println(actor + " feels the warmth of the campfire (+2).");
+
+                            if (actor.hasStatistic(Attribute.WARMTH)) {
+                                actor.modifyAttribute(Attribute.WARMTH,
+                                        ActorAttributeOperation.INCREASE,
+                                        NIGHT_WARMTH_BONUS);
+                            }
+                                // optional: comment out if you don’t want the message
+                                // System.out.println(actor + " feels the warmth of the campfire (+2).");
                         }
                     }
                 }
@@ -82,7 +87,8 @@ public class Campfire extends Ground {
         // 💨 3. When lifespan expires, replace with Ash
         if (remainingTurns <= 0) {
             location.setGround(new Ash());
-            System.out.println("The campfire at (" + location.x() + ", " + location.y() + ") burned out and turned into ash.");
+            Display display = new Display();
+            display.println("The campfire at (" + location.x() + ", " + location.y() + ") burned out and turned into ash.");
         }
     }
 
