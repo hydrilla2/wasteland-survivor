@@ -62,4 +62,15 @@ public abstract class Plant extends Ground{
      * Must be implemented by each plant subclass.
      */
     protected abstract void setBehaviour();
+
+    /**
+     * Add a new ability to the behaviour of plant
+     *
+     * @param ability     the type of plant ability (e.g. CAN_GROW, CAN_PRODUCE_FRUIT)
+     */
+    public void addPlantAbility(PlantAbility ability){
+        if (this.behaviour != null){
+            this.behaviour.addAbility(ability);
+        }
+    }
 }

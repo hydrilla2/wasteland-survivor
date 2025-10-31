@@ -43,6 +43,15 @@ public class PlantBehaviour {
     }
 
     /**
+     * Registers a new ability for this plant behaviour.
+     *
+     * @param ability     the type of plant ability (e.g. CAN_GROW, CAN_PRODUCE_FRUIT)
+     */
+    public void addAbility(PlantAbility ability) {
+        abilities.put(ability, null);
+    }
+
+    /**
      * Retrieves the configuration settings for a specific ability.
      *
      * @param ability the plant ability to look up
