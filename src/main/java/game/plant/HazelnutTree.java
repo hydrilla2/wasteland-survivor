@@ -16,7 +16,7 @@ public class HazelnutTree extends DroppablePlant {
      * Creates a hazelnut tree that drops hazelnuts every 10 turns.
      */
     public HazelnutTree() {
-        super('A',"Hazelnut Tree",10);
+        super('A', "Hazelnut Tree", 10);
     }
 
     /**

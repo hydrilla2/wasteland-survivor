@@ -5,6 +5,8 @@ import edu.monash.fit2099.engine.displays.Display;
 import edu.monash.fit2099.engine.positions.*;
 import game.animal.Bear;
 import game.ground.*;
+import game.map.MapRegister;
+import game.map.MapType;
 import game.plant.*;
 import game.zombies.Zombie;
 import game.zombies.ZombieTank;
@@ -61,10 +63,11 @@ public class Earth extends World {
      * @throws Exception if there is an error happens
      */
     public void constructWorld() throws Exception {
+
         DefaultGroundCreator groundCreator = new DefaultGroundCreator();
         groundCreator.registerGround('.', Snow::new);
-        groundCreator.registerGround('T', WildAppleTree::new);
-        groundCreator.registerGround('A', HazelnutTree::new);
+        groundCreator.registerGround(',', WildAppleSprout::new);
+        groundCreator.registerGround('b', YewBerrySapling::new);
         groundCreator.registerGround('Y', YewBerryTree::new);
         groundCreator.registerGround('_', Tundra::new);
         groundCreator.registerGround('C', Cave::new);
@@ -119,10 +122,8 @@ public class Earth extends World {
 
 //        GameFactory.placeAnimals(forest);
 
-        GameFactory.registerTeleportLocations(forest, plains);
-
-        // REQ2: ANIMAL SPAWNER INITIALIZATION
-        GameFactory.registerSpawnAnimals(forest, plains);
+        MapRegister.register(forest,MapType.FOREST);
+        MapRegister.register(plains,MapType.PLAINS);
 
         // Assignment 3 REQ3: Test Zombie functionality
         GameFactory.placeZombieWithAnimals(forest);

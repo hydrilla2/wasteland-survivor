@@ -32,6 +32,7 @@ public class Snow extends Ground implements Coating {
 
     public Snow() {
         super('.', "Snow");
+        this.enableAbility(GroundAbility.CAN_PLANT);
     }
 
     /**
