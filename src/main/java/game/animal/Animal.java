@@ -45,13 +45,13 @@ public abstract class Animal extends NonPlayerActor implements Tameable, Spawnin
     private Actor owner = null;
 
     /** Minimum health thresholds before the animal becomes unconscious. */
-    public static final int MIN_HEALTH = 0;
+    protected static final int MIN_HEALTH = 0;
 
     /** Minimum warmth thresholds before the animal becomes unconscious. */
-    public static final int MIN_WARMTH = 0;
+    protected static final int MIN_WARMTH = 0;
 
     /** Minimum hydration thresholds before the animal becomes unconscious. */
-    public static final int MIN_HYDRATION = 0;
+    protected static final int MIN_HYDRATION = 0;
 
     /**
      * Constructors
