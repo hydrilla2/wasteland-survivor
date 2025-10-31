@@ -56,10 +56,10 @@ public class Bedroll extends Item implements Sleepable {
 
     /**
      * Generates the duration of sleep time.
-     *
+     * Fixed at 3 turns as per REQ4 specification.
      */
     public void generateSleepTime(){
-        this.sleepTime = 6 + (int)(Math.random() * 5);
+        this.sleepTime = 3;  // Fixed 3 turns for REQ4
     }
 
     /**
