@@ -2,7 +2,6 @@ package game.zombies;
 
 import edu.monash.fit2099.engine.GameEngineException;
 import edu.monash.fit2099.engine.actors.Actor;
-import edu.monash.fit2099.engine.actors.attributes.BaseAttributes;
 import edu.monash.fit2099.engine.positions.Location;
 import game.interfaces.Zombifier;
 
@@ -11,7 +10,7 @@ import game.interfaces.Zombifier;
  *
  * <p>
  * It removes the infected actor from the map and replace it with a
- * corresponding zombie type based on the max health
+ * corresponding zombie type
  * </p>
  *
  * @author Tan Le Han
