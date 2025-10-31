@@ -51,7 +51,8 @@ public class TriviaRewardSystem {
      * @param correct   {@code true} if the answer was correct; {@code false} otherwise
      * @return  a string describing the effect that was applied to the player
      */
-    public String applyResult(Actor player, boolean correct) {
+    public String applyResult(Actor player, boolean correct,
+                              String correctAnswer) {
         Scanner scanner = new Scanner(System.in);
 
         if (correct) {
@@ -65,7 +66,8 @@ public class TriviaRewardSystem {
             return chosen.applyEffect(player);
 
         } else {
-            display.println("\nYou answered incorrectly. Choose your punishment:");
+            display.println("\nThe correct answer is " + correctAnswer);
+            display.println("You answered incorrectly. Choose your punishment:");
             for (int i = 0; i < punishmentOptions.size(); i++) {
                 display.println((i + 1) + ". " + punishmentOptions.get(i).getClass().getSimpleName());
             }
