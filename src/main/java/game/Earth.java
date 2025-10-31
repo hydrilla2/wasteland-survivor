@@ -4,6 +4,8 @@ import edu.monash.fit2099.engine.GameEngineException;
 import edu.monash.fit2099.engine.displays.Display;
 import edu.monash.fit2099.engine.positions.*;
 import game.animal.Bear;
+import game.api.APIManager;
+import game.api.TriviaAPIService;
 import game.ground.*;
 import game.map.MapRegister;
 import game.map.MapType;
@@ -125,13 +127,16 @@ public class Earth extends World {
         MapRegister.register(forest,MapType.FOREST);
         MapRegister.register(plains,MapType.PLAINS);
 
-        // Place campfire for testing - at position (4, 4) - middle of map
-        forest.at(4, 4).setGround(new Campfire());
+        APIManager apiManager = new APIManager();
+        apiManager.registerService("trivia", new TriviaAPIService());
+
+        forest.addActor(new MysteryScholar(apiManager), forest.at(0, 0));
     }
 
     @Override
     protected void gameLoop() throws edu.monash.fit2099.engine.GameEngineException {
         game.time.TimeManager.getInstance().advanceTurn();
         super.gameLoop();
+
     }
 }
