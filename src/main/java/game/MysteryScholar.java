@@ -56,7 +56,6 @@ public class MysteryScholar extends NonPlayerActor{
         turnCounter++;
 
         if (turnCounter % TURN == 0) {
-            System.out.println("Calling...........");
             actions.add(new TriviaChallengeAction(apiManager));
         }
         return actions;
