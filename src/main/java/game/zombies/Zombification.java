@@ -20,10 +20,6 @@ import game.interfaces.Zombifier;
  */
 public class Zombification implements Zombifier {
 
-    /** The minimum of max hp the actor needed to zombify into Tank Zombie */
-    private static final int MINIMUM_HP_THRESHOLD_TO_TANK_ZOMBIE = 200;
-
-
     /**
      * Process the zombification progress for the infected.
      *
@@ -34,14 +30,11 @@ public class Zombification implements Zombifier {
     public String zombify(Location location, Actor actor) throws GameEngineException {
         String result = "";
         result += actor.unconscious(location.map()) + "\n";
-        if (actor.getMaximumAttribute(BaseAttributes.HEALTH) >= MINIMUM_HP_THRESHOLD_TO_TANK_ZOMBIE){
-            result += actor + " have been zombified into a Zombie Tank!";
-            location.addActor(new ZombieTank());
-        }
-        else{
-            result += actor + " have been zombified into a Zombie Infector!";
-            location.addActor(new ZombieInfector());
-        }
+
+        Zombie convertedZombieType = ZombificationFactory.createZombie(actor);
+
+        result += actor + " have been zombified into a " + convertedZombieType.getClass().getSimpleName();
+        location.addActor(convertedZombieType);
 
         return result;
     }

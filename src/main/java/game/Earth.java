@@ -119,6 +119,7 @@ public class Earth extends World {
 
 //        GameFactory.placeAnimals(forest);
 
+        GameFactory.placeZombieWithAnimals(forest);
 
         MapRegister.register(forest,MapType.FOREST);
         MapRegister.register(plains,MapType.PLAINS);
