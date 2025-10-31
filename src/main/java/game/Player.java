@@ -16,7 +16,8 @@ import game.interfaces.Flammable;
 import game.interfaces.Frostable;
 import game.interfaces.Poissonable;
 import game.weapon.BareFist;
-import game.action.LightCampfireAction; // ADD THIS IMPORT
+import game.action.LightCampfireAction;
+import game.status.SurvivalAttritionStatus;
 
 /**
  * Class representing the Player.
@@ -68,6 +69,9 @@ public class Player extends Actor implements Flammable, Bleedable, Frostable,
         this.enableAbility(AbilityInjector.getCanTame());
         this.addNewStatistic(Attribute.HYDRATION,new BaseActorAttribute(100));
         this.addNewStatistic(Attribute.WARMTH,new BaseActorAttribute(100));
+
+        // Add automatic survival decay and campfire warmth logic
+        this.addStatus(new SurvivalAttritionStatus(this));
     }
 
     /**
@@ -75,12 +79,10 @@ public class Player extends Actor implements Flammable, Bleedable, Frostable,
      * Each turn:
      * <ul>
      *   <li>Continues the last action if applicable.</li>
-     *   <li>Decreases hydration and warmth by 1.</li>
      *   <li>Handles unconscious state if one of hydration or warmth reaches zero.</li>
      *   <li>Displays the player's current information.</li>
      *   <li>Returns a chosen action via {@link Menu}.</li>
      * </ul>
-     *
      *
      * @param actions collection of possible Actions for this Actor
      * @param lastAction The Action this Actor took last turn. Can do
@@ -94,15 +96,20 @@ public class Player extends Actor implements Flammable, Bleedable, Frostable,
         if (lastAction.getNextAction() != null)
             return lastAction.getNextAction();
 
-        // ADD CAMPFIRE ACTION DURING DAYTIME - ADD THIS BLOCK
+        // ADD CAMPFIRE ACTION DURING DAYTIME
         if (!game.time.TimeManager.getInstance().isNight()) {
                 actions.add(new LightCampfireAction());
         }
 
         Menu menu = new Menu(actions);
+
+        // Removed manual hydration/warmth drain — handled by SurvivalAttritionStatus
+        /*
         this.modifyAttribute(Attribute.HYDRATION, ActorAttributeOperation.DECREASE,1);
         int warmthDrain = game.time.TimeManager.getInstance().isNight() ? 2 : 1;
         this.modifyAttribute(Attribute.WARMTH, ActorAttributeOperation.DECREASE, warmthDrain);
+        */
+
         if (!this.isConscious()){
             this.unconscious(map);
             return ActionInjector.getDoNothingAction();
