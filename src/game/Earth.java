@@ -2,6 +2,8 @@ package game;
 
 import edu.monash.fit2099.engine.displays.Display;
 import edu.monash.fit2099.engine.positions.*;
+import game.api.APIManager;
+import game.api.TriviaAPIService;
 import game.ground.*;
 import game.plant.*;
 import game.statefulCreature.Phoenix;
@@ -118,5 +120,9 @@ public class Earth extends World {
         // REQ2: ANIMAL SPAWNER INITIALIZATION
         GameFactory.registerSpawnAnimals(forest, plains);
 
+        APIManager apiManager = new APIManager();
+        apiManager.registerService("trivia", new TriviaAPIService());
+
+        forest.addActor(new MysteryScholar(apiManager), forest.at(0, 0));
     }
 }
