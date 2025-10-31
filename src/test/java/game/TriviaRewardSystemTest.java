@@ -31,7 +31,7 @@ public class TriviaRewardSystemTest {
         // Simulate user choosing option 1 for reward
         System.setIn(new ByteArrayInputStream("1\n".getBytes()));
 
-        String result = system.applyResult(mockActor, true);
+        String result = system.applyResult(mockActor, true, "N/A");
 
         verify(mockActor, atLeastOnce()).heal(anyInt());
         assertTrue(result.contains("healed"));
@@ -42,7 +42,8 @@ public class TriviaRewardSystemTest {
         // Simulate user choosing option 1 for punishment
         System.setIn(new ByteArrayInputStream("1\n".getBytes()));
 
-        String result = system.applyResult(mockActor, false);
+        String correctAnswer = "Nathan Steele";
+        String result = system.applyResult(mockActor, false, "N/A");
 
         verify(mockActor, atLeastOnce()).hurt(anyInt());
         assertTrue(result.contains("decrease HP"));
@@ -53,7 +54,7 @@ public class TriviaRewardSystemTest {
         // Simulate entering invalid 0, then valid 1
         System.setIn(new ByteArrayInputStream("0\n1\n".getBytes()));
 
-        String result = system.applyResult(mockActor, true);
+        String result = system.applyResult(mockActor, true, "N/A");
 
         verify(mockActor, atLeastOnce()).heal(anyInt());
         assertTrue(result.contains("healed"));

@@ -68,11 +68,11 @@ public class TriviaChallengeAction extends Action {
         int choice = scanner.nextInt();
 
         String answer = options.get(choice - 1);
-        boolean correct = answer.equals(question.getCorrectAnswer());
+        String correctAnswer = question.getCorrectAnswer();
+        boolean correct = answer.equals(correctAnswer);
 
         TriviaRewardSystem system = new TriviaRewardSystem();
-        String result = system.applyResult(actor, correct);
-        return result;
+        return system.applyResult(actor, correct, correctAnswer);
     }
 
     /**
@@ -83,6 +83,6 @@ public class TriviaChallengeAction extends Action {
      */
     @Override
     public String menuDescription (Actor actor) {
-        return "Talk to the Mystery Scholar";
+        return actor + " talk to the Mystery Scholar";
     }
 }
