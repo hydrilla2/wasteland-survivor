@@ -64,10 +64,10 @@ public final class GameFactory {
         player.addItemToInventory(new Bedroll());
         player.addItemToInventory(new Bottle());
 
-        TeleportCube teleportCube = new TeleportCube();
-        teleportCube.addLocation(forest.at(10, 0));
-        teleportCube.addLocation(plains.at(10, 0));
-        player.addItemToInventory(teleportCube);
+//        TeleportCube teleportCube = new TeleportCube();
+//        teleportCube.addLocation(forest.at(10, 0));
+//        teleportCube.addLocation(plains.at(10, 0));
+//        player.addItemToInventory(teleportCube);
 
         // Give player weapons to test REQ3 mechanics
         player.addItemToInventory(new Axe());

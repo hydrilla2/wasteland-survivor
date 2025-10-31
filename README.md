@@ -89,6 +89,34 @@ High-level class: Zombie abstract class(extends after NPA)
 Low-level class: classes of zombies (ZombieTank & ZombieInfector), zombie weapon(ZombieBite), Infection status
 Interface: Infectious(for ZombieBite)
 
+## REQ4: Day/Night Cycle - Survival After Dark!
+
+The frozen wasteland is no longer static! Time flows in the game world. The world alternates between Day and Night phases every 10 turns, affecting gameplay conditions.
+
+Now, there will be a day and night cycle in the game, where the world alternates between Day and Night phases every 10 turns.
+
+During Daytime, the game displays a sun symbol (☀) and conditions are normal.
+
+During Nighttime, the game displays a moon symbol (☾) and the Explorer's warmth decreases by 2 per turn instead of 1 due to the harsh cold.
+
+Campfires can be lit during the day using LightCampfireAction. At night, campfires provide +2 warmth per turn to adjacent actors. Campfires last for 5 turns and leave behind Ash when they burn out.
+
+The Sleep Mechanic allows the Explorer to rest at a Bedroll during nighttime only. Sleeping takes 3 turns and restores 50 HP, 10 Hydration, and 10 Warmth as usual.
+
+The following provides a summary of each concrete class mentioned in this requirement:
+
+TimeManager: Singleton that tracks current turn and phase. Changes phase every 10 turns. Display shows ☀ for day, ☾ for night.
+
+Campfire: Ground type that can be lit during daytime. At night provides +2 warmth per turn to adjacent actors. Lasts 5 turns then becomes Ash. Its character is '✦'
+
+Ash: Ground type left behind after Campfire burns out. No special properties. Its display character is '░'
+
+DayNightDisplay: Helper class that shows the current time phase symbol in the game display.
+
+LightCampfireAction: Action that places Campfire at Explorer's location. Only available during daytime.
+
+New classes: High-level class: TimeManager, DayNightDisplay Low-level classes: Campfire, Ash (ground types); LightCampfireAction (action)
+
 ## Contribution Log:
 https://docs.google.com/spreadsheets/d/16ePII8UrmL9jQURRNBG12nkbc75r4hQvJ4nVbP08CKc/edit?gid=1582995291#gid=1582995291
 

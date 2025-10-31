@@ -1,5 +1,4 @@
 package game;
-
 import edu.monash.fit2099.engine.actions.Action;
 import edu.monash.fit2099.engine.actions.ActionList;
 import edu.monash.fit2099.engine.actors.Actor;
@@ -17,6 +16,7 @@ import game.interfaces.Flammable;
 import game.interfaces.Frostable;
 import game.interfaces.Poissonable;
 import game.weapon.BareFist;
+import game.action.LightCampfireAction; // ADD THIS IMPORT
 
 /**
  * Class representing the Player.
@@ -27,7 +27,6 @@ import game.weapon.BareFist;
  */
 public class Player extends Actor implements Flammable, Bleedable, Frostable,
         Poissonable {
-
     /**
      * The min value of the health of player
      */
@@ -40,7 +39,6 @@ public class Player extends Actor implements Flammable, Bleedable, Frostable,
      * The min value of the warmth of player
      */
     public static final int MIN_WARMTH = 0;
-
     /**
      * Display instance used to output spawn messages to the console.
      */
@@ -58,7 +56,6 @@ public class Player extends Actor implements Flammable, Bleedable, Frostable,
      *   <li>Has Ability to be Attacked</li>
      *   <li>Has Ability to Tame</li>
      * </ul>
-     * </p>
      * @param name        Name to call the player in the UI
      * @param displayChar Character to represent the player in the UI
      * @param hitPoints   Player's starting number of hitpoints
@@ -75,7 +72,6 @@ public class Player extends Actor implements Flammable, Bleedable, Frostable,
 
     /**
      * Select and return an action to perform on the current turn.
-     *
      * Each turn:
      * <ul>
      *   <li>Continues the last action if applicable.</li>
@@ -95,24 +91,23 @@ public class Player extends Actor implements Flammable, Bleedable, Frostable,
      */
     @Override
     public Action playTurn(ActionList actions, Action lastAction, GameMap map, Display display) {
-
-        // Handle multi-turn Actions
         if (lastAction.getNextAction() != null)
             return lastAction.getNextAction();
 
-        // return/print the console menu
+        // ADD CAMPFIRE ACTION DURING DAYTIME - ADD THIS BLOCK
+        if (!game.time.TimeManager.getInstance().isNight()) {
+            actions.add(new LightCampfireAction());
+        }
+
         Menu menu = new Menu(actions);
-
         this.modifyAttribute(Attribute.HYDRATION, ActorAttributeOperation.DECREASE,1);
-        this.modifyAttribute(Attribute.WARMTH, ActorAttributeOperation.DECREASE,1);
-
+        int warmthDrain = game.time.TimeManager.getInstance().isNight() ? 2 : 1;
+        this.modifyAttribute(Attribute.WARMTH, ActorAttributeOperation.DECREASE, warmthDrain);
         if (!this.isConscious()){
             this.unconscious(map);
             return ActionInjector.getDoNothingAction();
         }
-
         display.print(this.showInformation());
-
         return menu.showMenu(this, display);
     }
 
@@ -122,7 +117,7 @@ public class Player extends Actor implements Flammable, Bleedable, Frostable,
      * @return A string value about the information of player
      */
     public String showInformation(){
-        String result = this + "\n";
+        String result = game.time.DayNightDisplay.getTimeDisplay() + " " + this + "\n";
         result += "Hydration: " + this.getAttribute(Attribute.HYDRATION)+ "\n";
         result += "Warmth: " + this.getAttribute(Attribute.WARMTH)+ "\n";
         return result;
@@ -130,14 +125,12 @@ public class Player extends Actor implements Flammable, Bleedable, Frostable,
 
     /**
      * Determines whether the player is conscious.
-     *
      * The player conscious if:
-     *
      * BaseAttributes.HEALTH > MIN_HEALTH
      * Attribute.HYDRATION > MIN_HYDRATION
      * Attribute.WARMTH > MIN_WARMTH
      *
-     * @return true if the player is conscious; false otherwise
+     * @return true if the player is conscious, false otherwise
      */
     @Override
     public boolean isConscious() {
@@ -154,7 +147,6 @@ public class Player extends Actor implements Flammable, Bleedable, Frostable,
     @Override
     public void burn(int damage){
         this.hurt(damage);
-
         display.println(this + " is burned, losing " + damage + " HP.");
     }
 
@@ -162,7 +154,7 @@ public class Player extends Actor implements Flammable, Bleedable, Frostable,
      * Applies bleed damage to this actor, simulating sustained blood loss from weapons like the {@link game.weapon.Axe}.
      * <p>
      * This method is typically invoked once per turn by {@link game.status.BleedingStatus}.
-     * It reduces the actor’s hit points and displays a bleeding message.
+     * It reduces the actor's hit points and displays a bleeding message.
      * </p>
      *
      * @param damage the amount of bleed damage to apply
@@ -170,7 +162,6 @@ public class Player extends Actor implements Flammable, Bleedable, Frostable,
     @Override
     public void bleed(int damage){
         this.hurt(damage);
-
         display.println(this + " is bleeding, losing " + damage + " HP.");
     }
 
@@ -196,5 +187,4 @@ public class Player extends Actor implements Flammable, Bleedable, Frostable,
         this.hurt(damage);
         display.println(this + " takes " + damage + " poisson damage!");
     }
-
 }

@@ -8,6 +8,8 @@ import game.ground.*;
 import game.map.MapRegister;
 import game.map.MapType;
 import game.plant.*;
+import game.statefulCreature.Phoenix;
+import game.statefulCreature.StatefulCreature;
 import game.zombies.Zombie;
 import game.zombies.ZombieTank;
 
@@ -76,6 +78,8 @@ public class Earth extends World {
         groundCreator.registerGround('O', TeleCircle::new);
         groundCreator.registerGround('T', WildAppleTree::new);
         groundCreator.registerGround('A', HazelnutTree::new);
+        groundCreator.registerGround('✦', Campfire::new);
+        groundCreator.registerGround('░', Ash::new);
 
         List<String> map1 = Arrays.asList(
                 ".#....................T..........Y......",
@@ -116,12 +120,18 @@ public class Earth extends World {
 //        GameFactory.placeAnimals(forest);
 
         GameFactory.registerTeleportLocations(forest, plains);
-
-        // REQ2: ANIMAL SPAWNER INITIALIZATION
         GameFactory.registerSpawnAnimals(forest, plains);
 
         MapRegister.register(forest,MapType.FOREST);
         MapRegister.register(plains,MapType.PLAINS);
 
+        // Place campfire for testing - at position (4, 4) - middle of map
+        forest.at(4, 4).setGround(new Campfire());
+    }
+
+    @Override
+    protected void gameLoop() throws edu.monash.fit2099.engine.GameEngineException {
+        game.time.TimeManager.getInstance().advanceTurn();
+        super.gameLoop();
     }
 }

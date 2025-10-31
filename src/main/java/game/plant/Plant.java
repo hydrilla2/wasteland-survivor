@@ -11,6 +11,9 @@ import game.map.MapType;
  * Each plant has a PlantType, a PlantBehaviour, and is affected by the MapType.
  * The plant updates its state on each game tick through its defined behaviour.
  *
+ * @author Tan Ying Bin
+ * @version 1.0
+ * @since 2025-09-11
  */
 
 public abstract class Plant extends Ground{

@@ -15,7 +15,7 @@ public class Claw extends IntrinsicWeapon {
      * Creates a Claw with 75 damage, 80% hit rate, and "claws" as verb and the name is "claw".
      */
     public Claw() {
-        super(75, "claws", 80, "claw");
+        super(1, "claws", 80, "claw");
     }
 
 }
