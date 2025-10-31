@@ -14,11 +14,4 @@ public class WildAppleSapling extends Plant{
         this.plantType = PlantType.WILD_APPLE_SAPLING;
     }
 
-    /**
-     * Sets the behaviour of the Wild Apple Sapling based on the map type.
-     */
-    @Override
-    protected void setBehaviour() {
-        this.behaviour = PlantTypeManager.WILD_APPLE_SAPLING.getBehaviour(mapType);
-    }
 }

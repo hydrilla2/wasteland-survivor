@@ -181,6 +181,24 @@ public enum PlantTypeManager {
         b.addAbility(PlantAbility.CAN_PRODUCE_SEED, 2, 0.8);
         return b;
     }
+
+
+    /**
+     * find the enum value based on the plant type
+     *
+     * @param type the type of the plant which is enum value
+     *
+     * @return plantTypeManager the enum value of it
+     */
+    public static PlantTypeManager searchPlantType(PlantType type) {
+        for (PlantTypeManager manager : PlantTypeManager.values()) {
+            if (manager.name().equals(type.name())) {
+                return manager;
+            }
+        }
+        return null; // or throw an exception if not found
+    }
+
 }
 
 

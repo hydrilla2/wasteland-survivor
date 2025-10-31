@@ -16,7 +16,7 @@ public class HazelnutTree extends DroppablePlant {
      * Creates a hazelnut tree that drops hazelnuts every 10 turns.
      */
     public HazelnutTree() {
-        super('A',"Hazelnut Tree",10);
+        super('A', "Hazelnut Tree", 10);
     }
 
     /**
@@ -27,13 +27,5 @@ public class HazelnutTree extends DroppablePlant {
     @Override
     public Item getDropItem() {
         return new Hazelnut();
-    }
-
-    /**
-     * define own behaviour
-     */
-    @Override
-    protected void setBehaviour() {
-
     }
 }
