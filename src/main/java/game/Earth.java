@@ -74,6 +74,8 @@ public class Earth extends World {
         groundCreator.registerGround('w', Meadow::new);
         groundCreator.registerGround('#', TeleDoor::new);
         groundCreator.registerGround('O', TeleCircle::new);
+        groundCreator.registerGround('T', WildAppleTree::new);
+        groundCreator.registerGround('A', HazelnutTree::new);
 
         List<String> map1 = Arrays.asList(
                 ".#....................T..........Y......",
@@ -111,21 +113,15 @@ public class Earth extends World {
         Player player = GameFactory.createPlayerWithStarterItems(forest, plains);
         this.addPlayer(player, forest.at(1, 1));
 
-        // Assignment 2 REQ5: Spawn Stateful Creature
-//        StatefulCreature phoenix = new Phoenix();
-//        forest.at(3, 2).addActor(phoenix);
-
-//        StatefulCreature dragon = new Dragon();
-//        forest.at(2, 3).addActor(dragon);
-
-
-
 //        GameFactory.placeAnimals(forest);
+
+        GameFactory.registerTeleportLocations(forest, plains);
+
+        // REQ2: ANIMAL SPAWNER INITIALIZATION
+        GameFactory.registerSpawnAnimals(forest, plains);
 
         MapRegister.register(forest,MapType.FOREST);
         MapRegister.register(plains,MapType.PLAINS);
 
-        // Assignment 3 REQ3: Test Zombie functionality
-        GameFactory.placeZombieWithAnimals(forest);
     }
 }
