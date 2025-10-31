@@ -20,16 +20,14 @@ public class APIManager {
      * @param name      a unique name used to identify the API service
      * @param service   the API service instance to register
      */
-    public void registerService(String name, ExternalAPIService<?> service) {
+    public <T> void registerService(String name,
+                                    ExternalAPIService<T> service) {
         services.put(name, service);
     }
 
-    /**
-     * Invokes {@link ExternalAPIService#fetchData()} on all registered services.
-     * Called once per turn to refresh live data from all APIs.
-     */
-    public void updateAll() {
-        for (ExternalAPIService<?> service : services.values()) {
+    public void update(String name) {
+        ExternalAPIService<?> service = services.get(name);
+        if (service != null) {
             service.fetchData();
         }
     }
@@ -41,8 +39,10 @@ public class APIManager {
      * @return  the latest data object from the service,
      *          or {@code null} if unavailable
      */
-    public Object getData(String name) {
-        ExternalAPIService<?> service = services.get(name);
+    public <T> T getData(String name, Class<T> type) {
+        @SuppressWarnings("unchecked")
+        ExternalAPIService<T> service =
+                (ExternalAPIService<T>) services.get(name);
         return (service != null && service.isAvailable()) ? service.fetchData() : null;
     }
 }
