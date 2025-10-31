@@ -4,7 +4,7 @@ import org.junit.jupiter.api.*;
 import static org.mockito.Mockito.*;
 import static org.junit.jupiter.api.Assertions.*;
 
-class TriviaAPIServiceTest {
+public class TriviaAPIServiceTest {
 
     @Test
     public void shouldReturnValidQuestion() {

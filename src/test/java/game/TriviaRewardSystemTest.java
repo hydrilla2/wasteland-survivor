@@ -15,7 +15,7 @@ import static org.mockito.Mockito.*;
  * Covers correct / incorrect / invalid input cases deterministically
  * using mocked {@link Actor} and simulated System.in input.
  */
-class TriviaRewardSystemTest {
+public class TriviaRewardSystemTest {
 
     private TriviaRewardSystem system;
     private Actor mockActor;

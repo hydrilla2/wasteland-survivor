@@ -8,7 +8,7 @@ import game.api.APIManager;
 import static org.junit.jupiter.api.Assertions.assertDoesNotThrow;
 import static org.mockito.Mockito.*;
 
-class MysteryScholarTest {
+public class MysteryScholarTest {
 
     @Test
     public void shouldTriggerTriviaEveryFiveTurns() {
