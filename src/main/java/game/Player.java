@@ -96,7 +96,7 @@ public class Player extends Actor implements Flammable, Bleedable, Frostable,
 
         // ADD CAMPFIRE ACTION DURING DAYTIME - ADD THIS BLOCK
         if (!game.time.TimeManager.getInstance().isNight()) {
-            actions.add(new LightCampfireAction());
+                actions.add(new LightCampfireAction());
         }
 
         Menu menu = new Menu(actions);
