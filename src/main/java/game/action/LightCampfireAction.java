@@ -36,6 +36,11 @@ public class LightCampfireAction extends Action {
             return actor + " can only light campfires during the day!";
         }
 
+        // Prevent lighting multiple campfires in the same spot
+        if (location.getGround() instanceof Campfire) {
+            return "A campfire is already burning here!";
+        }
+
         // Place campfire at current location
         location.setGround(new Campfire());
 

@@ -1,80 +1,100 @@
 package game.ground;
 
 import edu.monash.fit2099.engine.actors.Actor;
+import edu.monash.fit2099.engine.actors.attributes.ActorAttributeOperation;
 import edu.monash.fit2099.engine.positions.Ground;
 import edu.monash.fit2099.engine.positions.Location;
 import game.attribute.Attribute;
-import edu.monash.fit2099.engine.actors.attributes.ActorAttributeOperation;
+import game.time.TimeManager;
 
 /**
- * A campfire ground type that provides warmth to adjacent actors during nighttime.
- * The campfire burns for 5 turns (only counting night turns) before turning into ash.
- * During night, any actor adjacent to the campfire receives a warmth bonus of +2 per turn.
- * The campfire can be walked on by actors.
+ * Campfire ground type that can be lit during daytime.
+ * At night, it provides +2 warmth per turn to adjacent actors.
+ * The campfire burns for 5 turns, after which it turns into Ash.
+ * Its display character is '✦'.
  *
  * @author FARIDA
- * @version 1.0
- * @since 2025-10-28
+ * @version 2.0
+ * @since 2025-10-31
  */
 public class Campfire extends Ground {
 
     /**
-     * Number of turns remaining before the campfire burns out
+     * Number of turns before the campfire burns out.
      */
-    private int turnsRemaining = 5;
+    private int remainingTurns = 5; // burns for 5 turns only
+
+    /**
+     * Warmth bonus applied to nearby actors at night.
+     */
+    private static final int NIGHT_WARMTH_BONUS = 2;
 
     /**
      * Constructor for Campfire.
-     * Initializes the campfire with the sparkle symbol (✦) and 5 turns of burn time.
+     * Initializes the campfire with the glowing symbol '✦'.
      */
     public Campfire() {
         super('✦', "Campfire");
     }
 
     /**
-     * Called once per turn to update the campfire's state.
-     * During nighttime, provides warmth bonus to all adjacent actors.
-     * Decrements the burn timer and converts to ash when depleted.
+     * Updates the campfire each turn.
+     * <ul>
+     *     <li>Each turn decreases the remaining lifespan.</li>
+     *     <li>At night, increases warmth of nearby actors by +2 per turn.</li>
+     *     <li>After 5 turns, converts itself into {@link Ash}.</li>
+     * </ul>
      *
-     * @param location The location of this campfire on the game map
+     * @param location the location of the campfire on the map
      */
     @Override
     public void tick(Location location) {
-        // Only provide warmth and burn down at night
-        if (game.time.TimeManager.getInstance().isNight()) {
-            // Give warmth to all adjacent actors (8 surrounding tiles)
-            for (int x = -1; x <= 1; x++) {
-                for (int y = -1; y <= 1; y++) {
-                    if (x == 0 && y == 0) continue;
 
-                    Location adjacentLocation = location.map().at(
-                            location.x() + x,
-                            location.y() + y
-                    );
-                    if (adjacentLocation.containsAnActor()) {
-                        Actor actor = adjacentLocation.getActor();
-                        // Modify the WARMTH attribute directly
-                        actor.modifyAttribute(Attribute.WARMTH, ActorAttributeOperation.INCREASE, 2);
+        // 🌙 1. Provide warmth bonus to nearby actors at night
+        if (TimeManager.getInstance().isNight()) {
+            for (int dx = -1; dx <= 1; dx++) {
+                for (int dy = -1; dy <= 1; dy++) {
+                    int newX = location.x() + dx;
+                    int newY = location.y() + dy;
+
+                    // Ensure coordinates are within map bounds before accessing
+                    if (newX >= 0 && newX <= location.map().getXRange().max()
+                            && newY >= 0 && newY <= location.map().getYRange().max()) {
+
+                        Location nearby = location.map().at(newX, newY);
+
+                        if (nearby.containsAnActor()) {
+                            Actor actor = nearby.getActor();
+                            actor.modifyAttribute(Attribute.WARMTH,
+                                    ActorAttributeOperation.INCREASE,
+                                    NIGHT_WARMTH_BONUS);
+                            // optional: comment out if you don’t want the message
+                            // System.out.println(actor + " feels the warmth of the campfire (+2).");
+                        }
                     }
                 }
             }
+        }
 
-            // Only burn down at night
-            turnsRemaining--;
-            if (turnsRemaining <= 0) {
-                location.setGround(new Ash());
-            }
+        // 🔥 2. Decrease campfire lifespan each turn
+        remainingTurns--;
+
+        // 💨 3. When lifespan expires, replace with Ash
+        if (remainingTurns <= 0) {
+            location.setGround(new Ash());
+            System.out.println("The campfire at (" + location.x() + ", " + location.y() + ") burned out and turned into ash.");
         }
     }
 
     /**
-     * Determines if an actor can enter the campfire's location.
+     * Determines if an actor can stand on this ground.
+     * Actors cannot step directly onto a campfire.
      *
      * @param actor the Actor who wants to enter
-     * @return true, as actors can walk on campfires
+     * @return false, as campfires block movement
      */
     @Override
     public boolean canActorEnter(Actor actor) {
-        return true;
+        return false;
     }
 }

@@ -6,6 +6,7 @@ import edu.monash.fit2099.engine.items.Item;
 import edu.monash.fit2099.engine.positions.Location;
 import game.injector.ActionInjector;
 import game.interfaces.Sleepable;
+import game.time.TimeManager;
 
 /**
  * A class that implemented Sleepable that can be slept by an actor to have a rest.
@@ -37,7 +38,14 @@ public class Bedroll extends Item implements Sleepable {
      */
     @Override
     public ActionList allowableActions(Location location) {
-        return new ActionList(ActionInjector.getSleepAction(this));
+        ActionList actions = new ActionList();
+
+        // Only add SleepAction if it is currently night
+        if (TimeManager.getInstance().isNight()) {
+            actions.add(ActionInjector.getSleepAction(this));
+        }
+
+        return actions;
     }
 
     /**
