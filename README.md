@@ -67,6 +67,9 @@ When actor is infected, each turn they will have chance to zombify(turn into zom
 Infection has duration thus won't last forever(actor might not turn if they're lucky). 
 Note that the zombify chance and duration can be different based on zombie types.
 
+Edit: this part is now a new class(Zombification) to split responsibility, where it implements
+Zombifier to follow DIP(see more in rationale).
+
 Once zombified, the type of zombie they turn into depends on their max HP, where:
 1) Infected turns into a ZombieTank if their max HP is >= 200.
 2) Infected turns into a Zombie Infector if their max HP is < 200.
@@ -85,9 +88,10 @@ that infects other actor with 80% zombify chance that last 8 turns.
 Its display character is 'z'
 
 New classes:
-High-level class: Zombie abstract class(extends after NPA)
-Low-level class: classes of zombies (ZombieTank & ZombieInfector), zombie weapon(ZombieBite), Infection status
-Interface: Infectious(for ZombieBite)
+High-level class: Zombie abstract class(extends after NPA), Zombification
+Low-level class: classes of zombies (ZombieTank & ZombieInfector), zombie weapon(ZombieBite), 
+Infection status, Zombification
+Interface: Infectious(for ZombieBite), Zombifier(for Zombification)
 
 ## REQ4: Day/Night Cycle - Survival After Dark!
 
