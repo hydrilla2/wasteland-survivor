@@ -51,11 +51,11 @@ public class Bear extends Animal {
 
             for(Exit exit: location.getExits()) {
                 Location exitLoc = exit.getDestination();
-                if (Math.random() < 0.5) {
-                    Item apple = ItemFactory.create(ItemType.APPLE);
-                    if (apple != null) {
-                        exitLoc.addItem(apple);
-                    }
+                Item yewBerry = ItemFactory.create(ItemType.YEW_BERRY);
+
+                if (Math.random() < 0.5 && yewBerry != null) {
+                        exitLoc.addItem(yewBerry);
+
                 }
             }
     }
