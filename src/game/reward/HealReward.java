@@ -9,7 +9,7 @@ public class HealReward implements RewardStrategy {
     private final Display display = new Display();
 
     @Override
-    public String apply(Actor player) {
+    public String applyEffect(Actor player) {
         player.heal(HEALING_POINT);
         return player + " get healed by " + HEALING_POINT + " " +
                 "HP";

@@ -8,7 +8,7 @@ public class HealthLossPunishment implements PunishmentStrategy {
     private final int HEALTH_LOSS = 5;
     private final Display display = new Display();
     @Override
-    public String apply(Actor player) {
+    public String applyEffect(Actor player) {
         player.hurt(HEALTH_LOSS);
         return player + " decrease HP by " + HEALTH_LOSS;
     }
