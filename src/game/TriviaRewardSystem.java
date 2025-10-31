@@ -31,7 +31,7 @@ public class TriviaRewardSystem {
 
             int choice = getChoice(scanner, 1, rewardOptions.size());
             RewardStrategy chosen = rewardOptions.get(choice - 1);
-            return chosen.apply(player);
+            return chosen.applyEffect(player);
 
         } else {
             System.out.println("\nYou answered incorrectly. Choose your punishment:");
@@ -41,7 +41,7 @@ public class TriviaRewardSystem {
 
             int choice = getChoice(scanner, 1, punishmentOptions.size());
             PunishmentStrategy chosen = punishmentOptions.get(choice - 1);
-            return chosen.apply(player);
+            return chosen.applyEffect(player);
         }
     }
 
