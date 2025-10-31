@@ -2,9 +2,6 @@ package game.api;
 
 import edu.monash.fit2099.engine.displays.Display;
 import org.json.*;
-import java.io.*;
-import java.net.*;
-import java.nio.charset.StandardCharsets;
 import java.util.*;
 
 /**
@@ -27,6 +24,16 @@ public class TriviaAPIService implements ExternalAPIService<TriviaQuestion>{
     private String token;
 
     /**
+     * Network client responsible for performing HTTP requests.
+     */
+    private final TriviaNetworkClient networkClient = new TriviaNetworkClient();
+
+    /**
+     * Parser responsible for decoding trivia questions.
+     */
+    private final TriviaParser parser = new TriviaParser();
+
+    /**
      * Local cache to store multiple trivia questions to reduce API calls.
      */
     private final Queue<TriviaQuestion> cache = new LinkedList<>(); // Local cache
@@ -41,7 +48,7 @@ public class TriviaAPIService implements ExternalAPIService<TriviaQuestion>{
      * requests a session token from the Open Trivia DB API.
      */
     public TriviaAPIService() {
-        requestToken(); // Fetch a session token at startup
+        this.token = requestToken(); // Fetch a session token at startup
     }
 
     /**
@@ -71,21 +78,11 @@ public class TriviaAPIService implements ExternalAPIService<TriviaQuestion>{
      */
     public void refillCache() {
         try {
-            if (token == null) requestToken();
-            String urlStr = "https://opentdb.com/api" +
-                    ".php?amount=10&category9&difficulty=easy&encode=url3986&token=" + token;
-            HttpURLConnection conn = (HttpURLConnection) new URL(urlStr).openConnection();
-            conn.setRequestMethod("GET");
+            if (token == null) token = requestToken();
+            String url = "https://opentdb.com/api.php?amount=10&category9" +
+                    "&difficulty=easy&encode=url3986&token=" + token;
 
-            StringBuilder sb = new StringBuilder();
-            try (BufferedReader reader = new BufferedReader(
-                    new InputStreamReader(conn.getInputStream(), StandardCharsets.UTF_8))) {
-                String line;
-                while ((line = reader.readLine()) != null)
-                    sb.append(line);
-            }
-
-            JSONObject root = new JSONObject(sb.toString());
+            JSONObject root = networkClient.fetchJson(url);
             int code = root.getInt("response_code");
 
             if (code == 4) { // Token exhausted
@@ -94,21 +91,11 @@ public class TriviaAPIService implements ExternalAPIService<TriviaQuestion>{
                 return;
             }
 
-            JSONArray results = root.getJSONArray("results");
-            for (int i = 0; i < results.length(); i++) {
-                JSONObject q = results.getJSONObject(i);
-                String question = htmlDecode(q.getString("question"));
-                String correct = htmlDecode(q.getString("correct_answer"));
-                JSONArray incorrect = q.getJSONArray("incorrect_answers");
-
-                List<String> options = new ArrayList<>();
-                options.add(correct);
-                for (int j = 0; j < incorrect.length(); j++)
-                    options.add(htmlDecode(incorrect.getString(j)));
-                Collections.shuffle(options);
-                cache.add(new TriviaQuestion(question, options, correct));
-            }
+            List<TriviaQuestion> questions = parser.parseQuestions(root);
+            cache.addAll(questions);
             available = true;
+            display.println("[TriviaAPIService] Cache refilled with "
+                    + questions.size() + " questions.");
         } catch (Exception e) {
             available = false;
             display.println("[TriviaAPIService] Failed: " + e.getMessage());
@@ -118,53 +105,34 @@ public class TriviaAPIService implements ExternalAPIService<TriviaQuestion>{
     /**
      * Requests a new session token from the API.
      */
-    public void requestToken() {
+    public String requestToken() {
         try {
-            URL url = new URL("https://opentdb.com/api_token.php?command=request");
-            HttpURLConnection conn = (HttpURLConnection) url.openConnection();
-            conn.setRequestMethod("GET");
-
-            StringBuilder sb = new StringBuilder();
-            try (BufferedReader reader = new BufferedReader(
-                    new InputStreamReader(conn.getInputStream(), StandardCharsets.UTF_8))) {
-                String line;
-                while ((line = reader.readLine()) != null)
-                    sb.append(line);
-            }
-
-            JSONObject json = new JSONObject(sb.toString());
-            token = json.getString("token");
+            JSONObject response = networkClient.fetchJson("https://opentdb" +
+                    ".com/api_token.php?command=request");
+            String token = response.getString("token");
             display.println("[TriviaAPIService] Token acquired: " + token);
+            return token;
         } catch (Exception e) {
             display.println("[TriviaAPIService] Token request failed: " + e.getMessage());
-            token = null;
+            return null;
         }
     }
 
     /**
      * Resets the current session token when all available questions have been used.
      */
-    public void resetToken() {
+    public String resetToken() {
         try {
             if (token != null) {
-                new URL("https://opentdb.com/api_token.php?command=reset&token=" + token)
-                        .openStream().close();
+                networkClient.fetchJson("https://opentdb.com/api_token" +
+                    ".php?command=reset&token=" + token);
                 display.println("[TriviaAPIService] Token reset.");
-            } else requestToken();
+                return token;
+            }
         } catch (Exception e) {
             display.println("[TriviaAPIService] Token reset failed: " + e.getMessage());
         }
-    }
-
-    /**
-     * Decodes a string that uses RFC 3986 URL encoding, converting encoded
-     * symbols (e.g., {@code %27}) back to readable text.
-     *
-     * @param s the encoded string to decode
-     * @return  the decoded string
-     */
-    public String htmlDecode(String s) {
-        return URLDecoder.decode(s, StandardCharsets.UTF_8);
+        return resetToken();
     }
 
     /**
