@@ -1,37 +1,69 @@
 package game.api;
 
+import edu.monash.fit2099.engine.displays.Display;
 import org.json.*;
 import java.io.*;
 import java.net.*;
 import java.nio.charset.StandardCharsets;
 import java.util.*;
 
+/**
+ * The {@code TriviaAPIService} class provides live trivia questions by connecting to
+ * <a href="https://opentdb.com/">Open Trivia DB API</a>.
+ *
+ * @author Hng Wei En
+ * @version 1.0
+ * @since 2025-10-29
+ */
 public class TriviaAPIService implements ExternalAPIService<TriviaQuestion>{
+    /**
+     * Indicates if the API connection is currently available.
+     */
     private boolean available = false;
 
-    private String token;                          // Session token for unique question tracking
-    private final Queue<TriviaQuestion> cache = new LinkedList<>(); // Local cache
-    private static final long COOLDOWN_MS = 10000; // 10 s minimum between requests
-    private long lastFetch = 0;
+    /**
+     * Session token to track unique questions and avoid duplicates.
+     */
+    private String token;
 
+    /**
+     * Local cache to store multiple trivia questions to reduce API calls.
+     */
+    private final Queue<TriviaQuestion> cache = new LinkedList<>(); // Local cache
+
+    /**
+     * Shared display instance for in-game messages.
+     */
+    private final Display display = new Display();
+
+    /**
+     * Constructs a new {@code TriviaAPIService} instance and immediately
+     * requests a session token from the Open Trivia DB API.
+     */
     public TriviaAPIService() {
         requestToken(); // Fetch a session token at startup
     }
 
+    /**
+     * Fetches a trivia question from the API or from the local cache.
+     *
+     * @return  a {@link TriviaQuestion} containing the question, options, and correct answer
+     */
     @Override
     public TriviaQuestion fetchData() {
-        long now = System.currentTimeMillis();
-        if (!cache.isEmpty() && now - lastFetch < COOLDOWN_MS)
+        if (!cache.isEmpty())
             return cache.poll();
 
-        if (cache.isEmpty()) refillCache();
-        lastFetch = now;
+        refillCache();
         return cache.isEmpty()
                 ? new TriviaQuestion("Failed to load question.", List.of("N/A"), "N/A")
                 : cache.poll();
     }
 
-    /** Refill local cache with several questions at once */
+    /**
+     * Refills the local question cache by fetching multiple trivia questions at once
+     * from the Open Trivia DB API using the current session token.
+     */
     private void refillCache() {
         try {
             if (token == null) requestToken();
@@ -74,11 +106,13 @@ public class TriviaAPIService implements ExternalAPIService<TriviaQuestion>{
             available = true;
         } catch (Exception e) {
             available = false;
-            System.err.println("[TriviaAPIService] Failed: " + e.getMessage());
+            display.println("[TriviaAPIService] Failed: " + e.getMessage());
         }
     }
 
-    /** Request a new token from the API */
+    /**
+     * Requests a new session token from the API.
+     */
     private void requestToken() {
         try {
             URL url = new URL("https://opentdb.com/api_token.php?command=request");
@@ -95,35 +129,55 @@ public class TriviaAPIService implements ExternalAPIService<TriviaQuestion>{
 
             JSONObject json = new JSONObject(sb.toString());
             token = json.getString("token");
-            System.out.println("[TriviaAPIService] Token acquired: " + token);
+            display.println("[TriviaAPIService] Token acquired: " + token);
         } catch (Exception e) {
-            System.err.println("[TriviaAPIService] Token request failed: " + e.getMessage());
+            display.println("[TriviaAPIService] Token request failed: " + e.getMessage());
             token = null;
         }
     }
 
-    /** Reset token when all questions are exhausted */
+    /**
+     * Resets the current session token when all available questions have been used.
+     */
     private void resetToken() {
         try {
             if (token != null) {
                 new URL("https://opentdb.com/api_token.php?command=reset&token=" + token)
                         .openStream().close();
-                System.out.println("[TriviaAPIService] Token reset.");
+                display.println("[TriviaAPIService] Token reset.");
             } else requestToken();
         } catch (Exception e) {
-            System.err.println("[TriviaAPIService] Token reset failed: " + e.getMessage());
+            display.println("[TriviaAPIService] Token reset failed: " + e.getMessage());
         }
     }
 
+    /**
+     * Decodes a string that uses RFC 3986 URL encoding, converting encoded
+     * symbols (e.g., {@code %27}) back to readable text.
+     *
+     * @param s the encoded string to decode
+     * @return  the decoded string
+     */
     private String htmlDecode(String s) {
         return URLDecoder.decode(s, StandardCharsets.UTF_8);
     }
 
+    /**
+     * Checks whether the Trivia API is currently available.
+     *
+     * @return  {@code true} if the last fetch attempt succeeded;
+     *          {@code false} otherwise
+     */
     @Override
     public boolean isAvailable() {
         return available;
     }
 
+    /**
+     * Returns the source name of this API service.
+     *
+     * @return  the string literal {@code "Open Trivia DB"}
+     */
     @Override
     public String getSourceName() {
         return "Open Trivia DB";
