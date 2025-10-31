@@ -18,5 +18,8 @@ public enum PlantType {
     YEW_BERRY_SAPLING,
 
     /** Fully grown yew berry tree capable of producing berries. */
-    YEW_BERRY_TREE
+    YEW_BERRY_TREE,
+
+    /** yew berry tree with the special ability to produce fruit when an actor is nearby */
+    MATURE_YEW_BERRY_TREE
 }

@@ -1,18 +1,23 @@
 package game.animal;
 
 import edu.monash.fit2099.engine.actors.Actor;
+import edu.monash.fit2099.engine.actors.Behaviour;
 import edu.monash.fit2099.engine.actors.attributes.BaseActorAttribute;
 import edu.monash.fit2099.engine.items.Item;
 import edu.monash.fit2099.engine.positions.Exit;
+import edu.monash.fit2099.engine.positions.GameMap;
 import edu.monash.fit2099.engine.positions.Location;
 import game.attribute.Attribute;
 import game.injector.AbilityInjector;
 import game.injector.BehaviourInjector;
 import game.item.ItemFactory;
 import game.item.ItemType;
+import game.map.MapRegister;
+import game.map.MapType;
 import game.plant.Plant;
 import game.plant.PlantFactory;
 import game.plant.PlantType;
+import game.plant.YewBerryTree;
 import game.weapon.Bite;
 
 import java.util.List;
@@ -25,6 +30,9 @@ import java.util.List;
  * @since 2025-09-10
  */
 public class Wolf extends Animal {
+
+    /* The type of tree when a wolf is spawned**/
+    PlantType plantType = PlantType.MATURE_YEW_BERRY_TREE;
 
     /**
      * Creates a Wolf with default HP and attack and wander behaviours and hostile to the player with bite intrinsic weapon.
@@ -57,7 +65,7 @@ public class Wolf extends Animal {
         List<Exit> exits = location.getExits();
         int index = (int)(Math.random() * exits.size());
         Location chosen = exits.get(index).getDestination();
-        Plant yewBerryTree = PlantFactory.create(PlantType.YEW_BERRY_TREE);
+        Plant yewBerryTree = new YewBerryTree(plantType, MapRegister.getMapType(location.map()));
         if (yewBerryTree != null) {
             chosen.setGround(yewBerryTree);
         }

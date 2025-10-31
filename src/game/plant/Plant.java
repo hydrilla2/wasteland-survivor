@@ -61,7 +61,7 @@ public abstract class Plant extends Ground{
      * Sets the specific behaviour of the plant based on its type and map type.
      * Must be implemented by each plant subclass.
      */
-    public void setBehaviour(){
+    protected void setBehaviour(){
         PlantTypeManager manager = PlantTypeManager.searchPlantType(plantType);
         if (manager != null){
             this.behaviour = manager.getBehaviour(mapType);

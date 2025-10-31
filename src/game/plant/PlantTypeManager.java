@@ -38,6 +38,11 @@ public enum PlantTypeManager {
     YEW_BERRY_TREE(Map.of(
             MapType.FOREST, createForestYewTree(),
             MapType.PLAINS, createPlainYewTree()
+    )),
+
+    MATURE_YEW_BERRY_TREE(Map.of(
+            MapType.FOREST, createForestMatureYewTree(),
+            MapType.PLAINS, createPlainMatureYewTree()
     ));
 
     /** Holds the behaviour of each plant for different map types. */
@@ -165,6 +170,12 @@ public enum PlantTypeManager {
      */
     private static PlantBehaviour createForestYewTree() {
         PlantBehaviour b = new PlantBehaviour();
+        b.addAbility(PlantAbility.CAN_PRODUCE_FRUIT, 5, 1.0); // every 5 turns
+        return b;
+    }
+
+    private static PlantBehaviour createForestMatureYewTree() {
+        PlantBehaviour b = new PlantBehaviour();
         b.addAbility(PlantAbility.CAN_PRODUCE_FRUIT_SURROUNDED, 1, 1.0); //triggered when actor is nearby
         b.addAbility(PlantAbility.CAN_PRODUCE_FRUIT, 5, 1.0); // every 5 turns
         return b;
@@ -178,12 +189,18 @@ public enum PlantTypeManager {
      */
     private static PlantBehaviour createPlainYewTree() {
         PlantBehaviour b = new PlantBehaviour();
-        b.addAbility(PlantAbility.CAN_PRODUCE_FRUIT_SURROUNDED, 1, 1.0); //triggered when actor is nearby
         b.addAbility(PlantAbility.CAN_PRODUCE_FRUIT, 5, 1.0);
         b.addAbility(PlantAbility.CAN_PRODUCE_SEED, 2, 0.8);
         return b;
     }
 
+    private static PlantBehaviour createPlainMatureYewTree(){
+        PlantBehaviour b = new PlantBehaviour();
+        b.addAbility(PlantAbility.CAN_PRODUCE_FRUIT_SURROUNDED, 1, 1.0); //triggered when actor is nearby
+        b.addAbility(PlantAbility.CAN_PRODUCE_FRUIT, 5, 1.0);
+        b.addAbility(PlantAbility.CAN_PRODUCE_SEED, 2, 0.8);
+        return b;
+    }
 
     /**
      * find the enum value based on the plant type
