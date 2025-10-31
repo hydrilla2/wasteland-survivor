@@ -15,19 +15,19 @@ public interface ExternalAPIService<T> {
      *
      * @return The parsed data object retrieved from the API (never {@code null})
      */
-    T fetchData();
+    public T fetchData();
 
     /**
      * Indicates whether the API service is currently available or functioning properly.
      *
      * @return {@code true} if the last API call succeeded, {@code false} otherwise.
      */
-    boolean isAvailable();
+    public boolean isAvailable();
 
     /**
      * Returns a short human-readable name describing the external API source.
      *
      * @return The name of the API provider.
      */
-    String getSourceName();
+    public String getSourceName();
 }

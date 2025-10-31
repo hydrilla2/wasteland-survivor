@@ -21,13 +21,13 @@ class TriviaRewardSystemTest {
     private Actor mockActor;
 
     @BeforeEach
-    void setUp() {
+    public void setUp() {
         system = new TriviaRewardSystem();
         mockActor = mock(Actor.class);
     }
 
     @Test
-    void shouldApplyRewardWhenAnswerCorrect() {
+    public void shouldApplyRewardWhenAnswerCorrect() {
         // Simulate user choosing option 1 for reward
         System.setIn(new ByteArrayInputStream("1\n".getBytes()));
 
@@ -38,7 +38,7 @@ class TriviaRewardSystemTest {
     }
 
     @Test
-    void shouldApplyPunishmentWhenAnswerIncorrect() {
+    public void shouldApplyPunishmentWhenAnswerIncorrect() {
         // Simulate user choosing option 1 for punishment
         System.setIn(new ByteArrayInputStream("1\n".getBytes()));
 
@@ -49,7 +49,7 @@ class TriviaRewardSystemTest {
     }
 
     @Test
-    void shouldHandleInvalidInputAndRetry() {
+    public void shouldHandleInvalidInputAndRetry() {
         // Simulate entering invalid 0, then valid 1
         System.setIn(new ByteArrayInputStream("0\n1\n".getBytes()));
 

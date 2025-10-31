@@ -7,7 +7,7 @@ import static org.junit.jupiter.api.Assertions.*;
 class APIManagerTest {
 
     @Test
-    void shouldReturnDataFromRegisteredService() {
+    public void shouldReturnDataFromRegisteredService() {
         APIManager manager = new APIManager();
         ExternalAPIService<TriviaQuestion> service = mock(ExternalAPIService.class);
         when(service.isAvailable()).thenReturn(true);
@@ -19,7 +19,7 @@ class APIManagerTest {
     }
 
     @Test
-    void shouldReturnNullIfServiceUnavailable() {
+    public void shouldReturnNullIfServiceUnavailable() {
         APIManager manager = new APIManager();
         ExternalAPIService<TriviaQuestion> service = mock(ExternalAPIService.class);
         when(service.isAvailable()).thenReturn(false);
@@ -29,7 +29,7 @@ class APIManagerTest {
     }
 
     @Test
-    void shouldReturnNullForUnregisteredService() {
+    public void shouldReturnNullForUnregisteredService() {
         APIManager manager = new APIManager();
         assertNull(manager.getData("nonexistent"));
     }

@@ -17,5 +17,5 @@ public interface EffectStrategy {
      * @param actor the target actor that the effect is applied to
      * @return  a descriptive message of the applied effect for display
      */
-    String applyEffect(Actor actor);
+    public String applyEffect(Actor actor);
 }

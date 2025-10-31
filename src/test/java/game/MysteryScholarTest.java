@@ -11,7 +11,7 @@ import static org.mockito.Mockito.*;
 class MysteryScholarTest {
 
     @Test
-    void shouldTriggerTriviaEveryFiveTurns() {
+    public void shouldTriggerTriviaEveryFiveTurns() {
         APIManager api = mock(APIManager.class);
         MysteryScholar scholar = new MysteryScholar(api);
         Actor actor = mock(Actor.class);
@@ -32,7 +32,7 @@ class MysteryScholarTest {
 
 
     @Test
-    void shouldNotTriggerTriviaBeforeInterval() {
+    public void shouldNotTriggerTriviaBeforeInterval() {
         APIManager api = mock(APIManager.class);
         MysteryScholar scholar = new MysteryScholar(api);
         Actor actor = mock(Actor.class);
@@ -43,7 +43,7 @@ class MysteryScholarTest {
     }
 
     @Test
-    void shouldHandleNullTriviaDataGracefully() {
+    public void shouldHandleNullTriviaDataGracefully() {
         APIManager api = mock(APIManager.class);
         when(api.getData("trivia")).thenReturn(null);
         MysteryScholar scholar = new MysteryScholar(api);
