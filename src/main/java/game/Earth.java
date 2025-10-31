@@ -1,6 +1,5 @@
 package game;
 
-import edu.monash.fit2099.engine.GameEngineException;
 import edu.monash.fit2099.engine.displays.Display;
 import edu.monash.fit2099.engine.positions.*;
 import game.animal.Bear;
@@ -73,27 +72,26 @@ public class Earth extends World {
         groundCreator.registerGround(',', WildAppleSprout::new);
         groundCreator.registerGround('b', YewBerrySapling::new);
         groundCreator.registerGround('Y', YewBerryTree::new);
+        groundCreator.registerGround('~', Swamp::new);
         groundCreator.registerGround('_', Tundra::new);
         groundCreator.registerGround('C', Cave::new);
         groundCreator.registerGround('w', Meadow::new);
-        groundCreator.registerGround('#', TeleDoor::new);
-        groundCreator.registerGround('O', TeleCircle::new);
         groundCreator.registerGround('T', WildAppleTree::new);
         groundCreator.registerGround('A', HazelnutTree::new);
         groundCreator.registerGround('✦', Campfire::new);
         groundCreator.registerGround('░', Ash::new);
 
         List<String> map1 = Arrays.asList(
-                ".#....................T..........Y......",
-                "....T.A.Y..................A............",
-                ".O......................................",
-                "..............................T.........",
-                "...w.....T..............................",
-                "................................A.......",
-                ".............A................Y.........",
-                ".....T...........Y......................",
-                "..............A..........Y..............",
-                ".._....C................................"
+                "........................................",
+                "..._..C..w..~...........................",
+                "......,.................................",
+                "........................................",
+                ".........b..............................",
+                "........................................",
+                "........................................",
+                "........................................",
+                "........................................",
+                "........................................"
         );
 
         GameMap forest = new GameMap("Forest", groundCreator, map1);
@@ -102,13 +100,13 @@ public class Earth extends World {
 
         // Plains map setup
         List<String> map2 = Arrays.asList(
-                ".#...............T.......",
                 "..C......................",
-                ".O.....A..........w......",
+                ".....,...................",
+                "..........w..............",
+                "_........................",
+                ".........b...............",
                 ".........................",
-                "...................Y.....",
-                ".........................",
-                "..._.....................",
+                ".~...............Y.......",
                 "........................."
         );
 
@@ -121,11 +119,10 @@ public class Earth extends World {
 
 //        GameFactory.placeAnimals(forest);
 
-        GameFactory.registerTeleportLocations(forest, plains);
-        GameFactory.registerSpawnAnimals(forest, plains);
 
         MapRegister.register(forest,MapType.FOREST);
         MapRegister.register(plains,MapType.PLAINS);
+        GameFactory.registerSpawnAnimals(forest, plains);
 
         APIManager apiManager = new APIManager();
         apiManager.registerService("trivia", new TriviaAPIService());

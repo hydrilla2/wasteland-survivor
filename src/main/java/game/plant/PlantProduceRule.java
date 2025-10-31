@@ -33,6 +33,7 @@ public enum PlantProduceRule {
         produceMap.put(PlantType.WILD_APPLE_SPROUT, ItemType.APPLE);
         produceMap.put(PlantType.WILD_APPLE_SAPLING, ItemType.APPLE);
         produceMap.put(PlantType.YEW_BERRY_SAPLING, ItemType.YEW_BERRY);
+        produceMap.put(PlantType.MATURE_YEW_BERRY_TREE, ItemType.YEW_BERRY);
     }
 
     /**

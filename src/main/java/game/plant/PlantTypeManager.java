@@ -9,6 +9,10 @@ import java.util.*;
  * Each entry defines how a specific plant behaves in different environments (e.g., forest, plains).
  * This allows plants to dynamically adjust their growth, fruiting, and reproduction behaviour
  * depending on the map type they exist in.
+ *
+ * @author TAN YING BIN
+ * @version 1.0
+ * @since 2025-10-29
  */
 public enum PlantTypeManager {
     /** Behaviour definitions for Wild Apple Sprout across different map types. */
@@ -38,6 +42,12 @@ public enum PlantTypeManager {
     YEW_BERRY_TREE(Map.of(
             MapType.FOREST, createForestYewTree(),
             MapType.PLAINS, createPlainYewTree()
+    )),
+
+    /** Behaviour definitions for MATURE Yew Berry Tree across different map types. */
+    MATURE_YEW_BERRY_TREE(Map.of(
+            MapType.FOREST, createForestMatureYewTree(),
+            MapType.PLAINS, createPlainMatureYewTree()
     ));
 
     /** Holds the behaviour of each plant for different map types. */
@@ -170,6 +180,19 @@ public enum PlantTypeManager {
     }
 
     /**
+     * Defines the behaviour of mature Yew Berry Tree in forest maps.
+     * The tree produces berries when an actor is nearby every 5 turns.
+     *
+     * @return a configured {@link PlantBehaviour} for forest Yew Berry Tree
+     */
+    private static PlantBehaviour createForestMatureYewTree() {
+        PlantBehaviour b = new PlantBehaviour();
+        b.addAbility(PlantAbility.CAN_PRODUCE_FRUIT_SURROUNDED, 1, 1.0); //triggered when actor is nearby
+        b.addAbility(PlantAbility.CAN_PRODUCE_FRUIT, 5, 1.0); // every 5 turns
+        return b;
+    }
+
+    /**
      * Defines the behaviour of Yew Berry Tree in plains maps.
      * The tree produces berries every 5 turns and has an 80% chance to produce seeds every 2 turns.
      *
@@ -182,6 +205,18 @@ public enum PlantTypeManager {
         return b;
     }
 
+    /**
+     * Defines the behaviour of Yew Berry Tree in plains maps.
+     * The tree produces berries every 5 turns and when an actor is nearby.
+     *
+     * @return a configured {@link PlantBehaviour} for plains Yew Berry Tree
+     */
+    private static PlantBehaviour createPlainMatureYewTree(){
+        PlantBehaviour b = new PlantBehaviour();
+        b.addAbility(PlantAbility.CAN_PRODUCE_FRUIT_SURROUNDED, 1, 1.0); //triggered when actor is nearby
+        b.addAbility(PlantAbility.CAN_PRODUCE_FRUIT, 5, 1.0);
+        return b;
+    }
 
     /**
      * find the enum value based on the plant type

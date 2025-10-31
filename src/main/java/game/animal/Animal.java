@@ -8,11 +8,13 @@ import edu.monash.fit2099.engine.actors.attributes.BaseAttributes;
 import edu.monash.fit2099.engine.items.Item;
 import edu.monash.fit2099.engine.displays.Display;
 import edu.monash.fit2099.engine.positions.GameMap;
+import edu.monash.fit2099.engine.positions.Location;
 import game.NonPlayerActor;
 import game.attribute.Attribute;
 import game.injector.AbilityInjector;
 import game.injector.ActionInjector;
 import game.injector.StatusInjector;
+import game.interfaces.Spawning;
 
 
 /**
@@ -26,7 +28,7 @@ import game.injector.StatusInjector;
  * @version 1.0
  * @since 2025-09-10
  */
-public abstract class Animal extends NonPlayerActor implements Tameable {
+public abstract class Animal extends NonPlayerActor implements Tameable, Spawning {
 
 
     /**
@@ -43,13 +45,13 @@ public abstract class Animal extends NonPlayerActor implements Tameable {
     private Actor owner = null;
 
     /** Minimum health thresholds before the animal becomes unconscious. */
-    public static final int MIN_HEALTH = 0;
+    protected static final int MIN_HEALTH = 0;
 
     /** Minimum warmth thresholds before the animal becomes unconscious. */
-    public static final int MIN_WARMTH = 0;
+    protected static final int MIN_WARMTH = 0;
 
     /** Minimum hydration thresholds before the animal becomes unconscious. */
-    public static final int MIN_HYDRATION = 0;
+    protected static final int MIN_HYDRATION = 0;
 
     /**
      * Constructors
@@ -65,6 +67,9 @@ public abstract class Animal extends NonPlayerActor implements Tameable {
         this.enableAbility(AbilityInjector.getCanBeSpawn());
         this.addStatus(StatusInjector.getSurvivalAttritionStatus(this));
     }
+
+    @Override
+    public void applySpawningEffect(Location location){}
 
     /**
      * Adds new behaviour to the animal based on the priority when be tamed.

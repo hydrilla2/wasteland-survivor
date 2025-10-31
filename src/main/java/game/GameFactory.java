@@ -115,14 +115,32 @@ public final class GameFactory {
         teleCircle2.addLocation(plains.at(0, 0));
     }
 
+    /**
+     * Registers animals for spawning across all spawnable ground types on both maps.
+     * <p>
+     * This method links each {@link Spawnable} ground instance (e.g., {@code Tundra}, {@code Cave},
+     * {@code Meadow}, {@code Swamp}) with the appropriate animal species based on biome type.
+     * </p>
+     *
+     * <p><b>Spawn Mapping:</b></p>
+     * <ul>
+     *   <li>Tundra → Bears, Wolves, or Crocodiles</li>
+     *   <li>Cave → Bears, Deer, Wolves</li>
+     *   <li>Meadow → Deer, Bears, or Crocodiles</li>
+     *   <li>Swamp → Crocodiles and Deer (poisoned on spawn)</li>
+     * </ul>
+     *
+     * @param forest the forest {@link GameMap} containing various spawnable grounds
+     * @param plains the plains {@link GameMap} containing various spawnable grounds
+     */
     public static void registerSpawnAnimals(GameMap forest, GameMap plains) {
-        Location locationOfTundraAtForest = forest.at(2,9);
+        Location locationOfTundraAtForest = forest.at(3,1);
         Spawnable tundra1 = locationOfTundraAtForest.getGroundAs(Spawnable.class);
         if (tundra1 != null){
             tundra1.addCreature(new Bear());
         }
 
-        Location locationOfCaveAtForest = forest.at(7,9);
+        Location locationOfCaveAtForest = forest.at(6,1);
         Spawnable cave1 = locationOfCaveAtForest.getGroundAs(Spawnable.class);
         if (cave1 != null){
             cave1.addCreature(new Bear());
@@ -130,31 +148,49 @@ public final class GameFactory {
             cave1.addCreature(new Wolf());
         }
 
-        Location locationOfMeadowAtForest = forest.at(3,4);
+        Location locationOfMeadowAtForest = forest.at(9,1);
         Spawnable meadow1 = locationOfMeadowAtForest.getGroundAs(Spawnable.class);
         if (meadow1 != null){
             meadow1.addCreature(new Deer());
+            meadow1.addCreature(new Crocodile());
         }
 
-        Location locationOfTundraAtPlains = plains.at(3,6);
+        Location locationOfSwampAtForest = forest.at(12,1);
+        Spawnable swamp1 = locationOfSwampAtForest.getGroundAs(Spawnable.class);
+        if (swamp1 != null){
+            swamp1.addCreature(new Deer());
+            swamp1.addCreature(new Crocodile());
+        }
+
+        Location locationOfTundraAtPlains = plains.at(0,3);
         Spawnable tundra2 = locationOfTundraAtPlains.getGroundAs(Spawnable.class);
         if (tundra2 != null){
             tundra2.addCreature(new Wolf());
+            tundra2.addCreature(new Crocodile());
+
         }
 
-        Location locationOfCaveAtPlains = plains.at(2,1);
+        Location locationOfCaveAtPlains = plains.at(2,0);
         Spawnable cave2 = locationOfCaveAtPlains.getGroundAs(Spawnable.class);
         if (cave2 != null){
             cave2.addCreature(new Bear());
             cave2.addCreature(new Wolf());
         }
 
-        Location locationOfMeadowAtPlains = plains.at(18,2);
+        Location locationOfMeadowAtPlains = plains.at(10,2);
         Spawnable meadow2 = locationOfMeadowAtPlains.getGroundAs(Spawnable.class);
         if (meadow2 != null){
             meadow2.addCreature(new Deer());
             meadow2.addCreature(new Bear());
         }
+
+        Location locationOfSwampAtPlains = plains.at(1,6);
+        Spawnable swamp2 = locationOfSwampAtPlains.getGroundAs(Spawnable.class);
+        if (swamp2 != null){
+            swamp2.addCreature(new Crocodile());
+        }
+
+
     }
 
 

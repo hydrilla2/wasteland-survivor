@@ -12,6 +12,10 @@ import java.util.Map;
  *
  * This class was written with assistance from OpenAI's GPT-5 (ChatGPT).
  * Prompt guidance was provided by human.
+ *
+ * @author TAN YING BIN
+ * @version 1.0
+ * @since 2025-10-29
  */
 public enum PlantReproduceRule {
     /**

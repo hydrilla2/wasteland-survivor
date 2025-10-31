@@ -1,6 +1,7 @@
 package game.plant;
 
 import edu.monash.fit2099.engine.items.Item;
+import edu.monash.fit2099.engine.positions.Exit;
 import edu.monash.fit2099.engine.positions.Location;
 import game.item.ItemFactory;
 import game.item.ItemType;
@@ -24,7 +25,9 @@ import java.util.Map;
  * Fruit production
  * Seed reproduction
  *
- *
+ * @author TAN YING BIN
+ * @version 1.0
+ * @since 2025-10-29
  */
 public class PlantBehaviour {
 
@@ -109,17 +112,32 @@ public class PlantBehaviour {
      * @param location  the location of the plant
      */
     public void produceFruit(PlantType plantType, int counter, Location location) {
-        if (abilities.containsKey(PlantAbility.CAN_PRODUCE_FRUIT)) {
-            PlantAbilitySetting abilitySetting = getSetting(PlantAbility.CAN_PRODUCE_FRUIT);
-            if (counter % abilitySetting.getInterval() == 0) {
-                if (Math.random() < abilitySetting.getProbability()) {
-                    ItemType fruitType = PlantProduceRule.getFruit(plantType);
-                    if (fruitType != null) {
+        if(abilities.containsKey(PlantAbility.CAN_PRODUCE_FRUIT_SURROUNDED)) {
+            for(Exit exit: location.getExits()){
+                Location locOfExit = exit.getDestination();
+                ItemType fruitType = PlantProduceRule.getFruit(plantType);
+
+                if(locOfExit.containsAnActor() && fruitType != null){
                         Item fruit = ItemFactory.create(fruitType);
-                        Location chosen = chosenNearByLocation(location);
-                        chosen.addItem(fruit);
-                    }
+                        locOfExit.addItem(fruit);
+                        break;
+
                 }
+            }
+        }
+
+        if (abilities.containsKey(PlantAbility.CAN_PRODUCE_FRUIT)) {
+                PlantAbilitySetting abilitySetting = getSetting(PlantAbility.CAN_PRODUCE_FRUIT);
+                if (counter % abilitySetting.getInterval() == 0) {
+                    if (Math.random() < abilitySetting.getProbability()) {
+                        ItemType fruitType = PlantProduceRule.getFruit(plantType);
+                        if (fruitType != null) {
+                            Item fruit = ItemFactory.create(fruitType);
+                            Location chosen = chosenNearByLocation(location);
+                            chosen.addItem(fruit);
+                        }
+                    }
+
             }
         }
     }

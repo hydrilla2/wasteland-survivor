@@ -2,9 +2,19 @@ package game.animal;
 
 import edu.monash.fit2099.engine.actors.Actor;
 import edu.monash.fit2099.engine.actors.attributes.BaseActorAttribute;
+import edu.monash.fit2099.engine.items.Item;
+import edu.monash.fit2099.engine.positions.Location;
 import game.attribute.Attribute;
 import game.injector.AbilityInjector;
 import game.injector.BehaviourInjector;
+import game.interfaces.Poissonable;
+import game.item.ItemFactory;
+import game.item.ItemType;
+import game.plant.PlantProduceRule;
+
+import java.util.List;
+
+import static game.plant.PlantType.YEW_BERRY_TREE;
 
 /**
  * A deer can be attacked and wanders around.
@@ -15,6 +25,9 @@ import game.injector.BehaviourInjector;
  */
 public class Deer extends Animal{
 
+    /* type of item to be produced when a Deer is spawned*/
+    private final ItemType itemType = ItemType.APPLE;
+
     /**
      * Creates a Deer with default HP and wandering behaviour.
      */
@@ -24,6 +37,25 @@ public class Deer extends Animal{
         this.addBehaviour(2, BehaviourInjector.getWanderBehaviour());
         this.addNewStatistic(Attribute.WARMTH,new BaseActorAttribute(10));
         this.addNewStatistic(Attribute.HYDRATION, new BaseActorAttribute(30));
+    }
+
+    /**
+     * Applies spawning effects to the surrounding area when a Deer spawns.
+     * <p>
+     * While spawning a deer, an apple will be spawned in one “exit” of its spawner
+     * </p>
+     *
+     * @param location the location of the spawner that spawns the Deer
+     */
+    @Override
+    public void applySpawningEffect(Location location){
+        Item apple = ItemFactory.create(itemType);
+        if (apple != null){
+            List<Location> nearby = location.getNearbyLocations(1);
+            int index = (int)(Math.random() * nearby.size());
+            Location chosen = nearby.get(index);
+            chosen.addItem(apple);
+        }
     }
 
     /**

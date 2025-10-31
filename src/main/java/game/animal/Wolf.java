@@ -2,10 +2,18 @@ package game.animal;
 
 import edu.monash.fit2099.engine.actors.Actor;
 import edu.monash.fit2099.engine.actors.attributes.BaseActorAttribute;
+import edu.monash.fit2099.engine.positions.Exit;
+import edu.monash.fit2099.engine.positions.Location;
 import game.attribute.Attribute;
 import game.injector.AbilityInjector;
 import game.injector.BehaviourInjector;
+import game.map.MapRegister;
+import game.plant.Plant;
+import game.plant.PlantType;
+import game.plant.YewBerryTree;
 import game.weapon.Bite;
+
+import java.util.List;
 
 /**
  * A wolf attacks players, and hostile to the player, and can wander.
@@ -16,6 +24,9 @@ import game.weapon.Bite;
  */
 public class Wolf extends Animal {
 
+    /* The type of tree when a wolf is spawned**/
+    PlantType plantType = PlantType.MATURE_YEW_BERRY_TREE;
+
     /**
      * Creates a Wolf with default HP and attack and wander behaviours and hostile to the player with bite intrinsic weapon.
      */
@@ -24,12 +35,35 @@ public class Wolf extends Animal {
         this.enableAbility(AbilityInjector.getCanAttack());
         this.enableAbility(AbilityInjector.getCanBeAttacked());
         this.enableAbility(AbilityInjector.getHostileToPlayer());
-        this.setIntrinsicWeapon(new Bite());
+        this.setIntrinsicWeapon(new Bite(50,"bites",50,"bite"));
         this.addBehaviour(2, BehaviourInjector.getAttackBehaviour());
         this.addBehaviour(3, BehaviourInjector.getWanderBehaviour());
         this.addNewStatistic(Attribute.WARMTH, new BaseActorAttribute(25));
         this.addNewStatistic(Attribute.HYDRATION, new BaseActorAttribute(30));
     }
+
+    /**
+     * Applies a spawning effect when the Wolf appears in the world.
+     * <p>
+     * A random adjacent tile is selected, and a {@link PlantType#YEW_BERRY_TREE}
+     * is planted on it if possible. This visually links the wolf’s appearance
+     * with the environment’s growth cycle.
+     * </p>
+     *
+     * @param location the {@link Location} where the Wolf has spawned
+     */
+    @Override
+    public void applySpawningEffect(Location location) {
+
+        List<Exit> exits = location.getExits();
+        int index = (int)(Math.random() * exits.size());
+        Location chosen = exits.get(index).getDestination();
+        Plant yewBerryTree = new YewBerryTree(plantType, MapRegister.getMapType(location.map()));
+        if (yewBerryTree != null) {
+            chosen.setGround(yewBerryTree);
+        }
+    }
+
 
     /**
      * Adds new behaviour to the animal based on the priority when be tamed.

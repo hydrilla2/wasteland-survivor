@@ -11,9 +11,9 @@ import game.map.MapType;
  * Each plant has a PlantType, a PlantBehaviour, and is affected by the MapType.
  * The plant updates its state on each game tick through its defined behaviour.
  *
- * @author Tan Ying Bin
+ * @author TAN YING BIN
  * @version 1.0
- * @since 2025-09-11
+ * @since 2025-10-28
  */
 
 public abstract class Plant extends Ground{
@@ -64,7 +64,7 @@ public abstract class Plant extends Ground{
      * Sets the specific behaviour of the plant based on its type and map type.
      * Must be implemented by each plant subclass.
      */
-    public void setBehaviour(){
+    protected void setBehaviour(){
         PlantTypeManager manager = PlantTypeManager.searchPlantType(plantType);
         if (manager != null){
             this.behaviour = manager.getBehaviour(mapType);
