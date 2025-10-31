@@ -8,6 +8,8 @@ import edu.monash.fit2099.engine.displays.Display;
 import game.attribute.Attribute;
 import game.time.TimeManager;
 
+import java.util.List;
+
 
 /**
  * Campfire ground type that can be lit during daytime.
@@ -22,6 +24,11 @@ import game.time.TimeManager;
 public class Campfire extends Ground {
 
     /**
+     * Warmth Radius of the campfire
+     */
+    public static final int WARMTH_RADIUS = 1;
+
+    /**
      * Number of turns before the campfire burns out.
      */
     private int remainingTurns = 5; // burns for 5 turns only
@@ -30,6 +37,11 @@ public class Campfire extends Ground {
      * Warmth bonus applied to nearby actors at night.
      */
     private static final int NIGHT_WARMTH_BONUS = 2;
+
+    /**
+     * Display instance used to output spawn messages to the console.
+     */
+    protected final Display display = new Display();
 
     /**
      * Constructor for Campfire.
@@ -54,31 +66,21 @@ public class Campfire extends Ground {
 
         // 🌙 1. Provide warmth bonus to nearby actors at night
         if (TimeManager.getInstance().isNight()) {
-            for (int dx = -1; dx <= 1; dx++) {
-                for (int dy = -1; dy <= 1; dy++) {
-                    int newX = location.x() + dx;
-                    int newY = location.y() + dy;
+            List<Location> nearby_locations = location.getNearbyLocations(WARMTH_RADIUS);
+            for (Location nearby : nearby_locations) {
+                if (nearby.containsAnActor()) {
+                    Actor actor = nearby.getActor();
 
-                    // Ensure coordinates are within map bounds before accessing
-                    if (newX >= 0 && newX <= location.map().getXRange().max()
-                            && newY >= 0 && newY <= location.map().getYRange().max()) {
-
-                        Location nearby = location.map().at(newX, newY);
-
-                        if (nearby.containsAnActor()) {
-                            Actor actor = nearby.getActor();
-
-                            if (actor.hasStatistic(Attribute.WARMTH)) {
-                                actor.modifyAttribute(Attribute.WARMTH,
-                                        ActorAttributeOperation.INCREASE,
-                                        NIGHT_WARMTH_BONUS);
-                            }
-                                // optional: comment out if you don’t want the message
-                                // System.out.println(actor + " feels the warmth of the campfire (+2).");
-                        }
+                    if (actor.hasStatistic(Attribute.WARMTH)) {
+                        actor.modifyAttribute(Attribute.WARMTH,
+                                ActorAttributeOperation.INCREASE,
+                                NIGHT_WARMTH_BONUS);
+                        display.println(actor + " feels the warmth of the campfire (+" + NIGHT_WARMTH_BONUS + ")");
                     }
+
                 }
             }
+
         }
 
         // 🔥 2. Decrease campfire lifespan each turn
@@ -87,7 +89,6 @@ public class Campfire extends Ground {
         // 💨 3. When lifespan expires, replace with Ash
         if (remainingTurns <= 0) {
             location.setGround(new Ash());
-            Display display = new Display();
             display.println("The campfire at (" + location.x() + ", " + location.y() + ") burned out and turned into ash.");
         }
     }
