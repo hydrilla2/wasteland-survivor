@@ -54,7 +54,12 @@ public class TriviaAPIService implements ExternalAPIService<TriviaQuestion>{
         if (!cache.isEmpty())
             return cache.poll();
 
-        refillCache();
+        try {
+            refillCache();
+        } catch (Exception e) {
+            available = false;
+            display.println("[TriviaAPIService] Fetch failed: " + e.getMessage());
+        }
         return cache.isEmpty()
                 ? new TriviaQuestion("Failed to load question.", List.of("N/A"), "N/A")
                 : cache.poll();
@@ -64,7 +69,7 @@ public class TriviaAPIService implements ExternalAPIService<TriviaQuestion>{
      * Refills the local question cache by fetching multiple trivia questions at once
      * from the Open Trivia DB API using the current session token.
      */
-    private void refillCache() {
+    public void refillCache() {
         try {
             if (token == null) requestToken();
             String urlStr = "https://opentdb.com/api" +
@@ -113,7 +118,7 @@ public class TriviaAPIService implements ExternalAPIService<TriviaQuestion>{
     /**
      * Requests a new session token from the API.
      */
-    private void requestToken() {
+    public void requestToken() {
         try {
             URL url = new URL("https://opentdb.com/api_token.php?command=request");
             HttpURLConnection conn = (HttpURLConnection) url.openConnection();
@@ -139,7 +144,7 @@ public class TriviaAPIService implements ExternalAPIService<TriviaQuestion>{
     /**
      * Resets the current session token when all available questions have been used.
      */
-    private void resetToken() {
+    public void resetToken() {
         try {
             if (token != null) {
                 new URL("https://opentdb.com/api_token.php?command=reset&token=" + token)
@@ -158,7 +163,7 @@ public class TriviaAPIService implements ExternalAPIService<TriviaQuestion>{
      * @param s the encoded string to decode
      * @return  the decoded string
      */
-    private String htmlDecode(String s) {
+    public String htmlDecode(String s) {
         return URLDecoder.decode(s, StandardCharsets.UTF_8);
     }
 
