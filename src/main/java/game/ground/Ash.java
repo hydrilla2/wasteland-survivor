@@ -1,6 +1,5 @@
 package game.ground;
 
-import edu.monash.fit2099.engine.actors.Actor;
 import edu.monash.fit2099.engine.positions.Ground;
 
 /**
@@ -20,16 +19,5 @@ public class Ash extends Ground {
      */
     public Ash() {
         super('░', "Ash");
-    }
-
-    /**
-     * Determines if an actor can enter the ash location.
-     *
-     * @param actor the Actor who wants to enter
-     * @return true, as ash is passable terrain
-     */
-    @Override
-    public boolean canActorEnter(Actor actor) {
-        return true;
     }
 }
