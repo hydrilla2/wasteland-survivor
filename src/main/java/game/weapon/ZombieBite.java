@@ -1,6 +1,7 @@
 package game.weapon;
 
 import edu.monash.fit2099.engine.actors.Actor;
+import edu.monash.fit2099.engine.capabilities.Status;
 import edu.monash.fit2099.engine.positions.GameMap;
 import edu.monash.fit2099.engine.weapons.IntrinsicWeapon;
 import game.injector.StatusInjector;
@@ -53,7 +54,7 @@ public class ZombieBite extends IntrinsicWeapon implements Infectious {
         String result = super.attack(attacker, target, map);
         if (result.contains("misses")) return result;
 
-        if (!StatusInjector.isInfected(target))
+        if (!isTargetInfected(target))
             result += infect(target);
 
         return result;
@@ -66,9 +67,24 @@ public class ZombieBite extends IntrinsicWeapon implements Infectious {
      */
     @Override
     public String infect(Actor target) {
-        target.addStatus(
-                StatusInjector.getInfectionStatus(
-                        target,INFECT_DURATION,INFECT_ZOMBIFY_CHANCE));
+        // use wrapper to obtain the Infection instance
+        target.addStatus(createInfectionStatus(target));
         return ", " + target + " is now infected!";
+    }
+
+    /**
+     * Wrapper around StatusInjector.isInfected so tests can override it.
+     * Production implementation delegates to StatusInjector.
+     */
+    protected boolean isTargetInfected(Actor target) {
+        return StatusInjector.isInfected(target);
+    }
+
+    /**
+     * Wrapper around StatusInjector.getInfectionStatus so tests can override it.
+     * Production implementation delegates to StatusInjector.
+     */
+    protected Status createInfectionStatus(Actor target) {
+        return StatusInjector.getInfectionStatus(target, INFECT_DURATION, INFECT_ZOMBIFY_CHANCE);
     }
 }
