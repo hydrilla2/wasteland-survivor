@@ -3,8 +3,8 @@ package game;
 import edu.monash.fit2099.engine.actions.ActionList;
 import edu.monash.fit2099.engine.actors.Actor;
 import edu.monash.fit2099.engine.positions.GameMap;
-import game.action.TriviaChallengeAction;
 import game.api.APIManager;
+import game.injector.ActionInjector;
 
 /**
  * The {@code MysteryScholar} is a special non-player character (NPC) that
@@ -56,7 +56,7 @@ public class MysteryScholar extends NonPlayerActor{
         turnCounter++;
 
         if (turnCounter % TURN == 0) {
-            actions.add(new TriviaChallengeAction(apiManager));
+            actions.add(ActionInjector.getTriviaChallengeAction(apiManager));
         }
         return actions;
     }
