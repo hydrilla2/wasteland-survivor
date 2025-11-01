@@ -74,7 +74,7 @@ public class TriviaAPIServiceTest {
                 .put("results", List.of());
 
         when(mockNetworkClient.fetchJson(anyString())).thenReturn(mockResponse);
-        when(mockParser.parseQuestions(any(JSONObject.class)))
+        when(mockParser.parseData(any(JSONObject.class)))
                 .thenReturn(List.of(new TriviaQuestion("Q1", List.of("A", "B"), "A")));
 
         triviaAPIService.refillCache();

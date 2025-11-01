@@ -14,14 +14,14 @@ import java.util.*;
  * @version 1.0
  * @since 2025-10-31
  */
-public class TriviaParser {
+public class TriviaParser implements DataParser<TriviaQuestion>{
     /**
      * Parses the API response {@link JSONObject} into a list of {@link TriviaQuestion} objects.
      *
      * @param root  the root {@link JSONObject} returned by the Open Trivia DB API
      * @return  a list of parsed {@link TriviaQuestion} objects
      */
-    public List<TriviaQuestion> parseQuestions(JSONObject root) {
+    public List<TriviaQuestion> parseData(JSONObject root) {
         List<TriviaQuestion> list = new ArrayList<>();
         JSONArray results = root.getJSONArray("results");
 

@@ -13,7 +13,7 @@ import java.nio.charset.StandardCharsets;
  * @version 1.0
  * @since 2025-10-31
  */
-public class TriviaNetworkClient {
+public class TriviaNetworkClient implements APINetworkClient{
     /**
      * Executes an HTTP GET request to the specified URL and parses the result as
      * a {@link JSONObject}
