@@ -143,8 +143,8 @@ public final class GameFactory {
         Location locationOfCaveAtForest = forest.at(6,1);
         Spawnable cave1 = locationOfCaveAtForest.getGroundAs(Spawnable.class);
         if (cave1 != null){
-            cave1.addCreature(new Bear());
-            cave1.addCreature(new Deer());
+            //cave1.addCreature(new Bear());
+            //cave1.addCreature(new Deer());
             cave1.addCreature(new Wolf());
         }
 
@@ -152,14 +152,14 @@ public final class GameFactory {
         Spawnable meadow1 = locationOfMeadowAtForest.getGroundAs(Spawnable.class);
         if (meadow1 != null){
             meadow1.addCreature(new Deer());
-            meadow1.addCreature(new Crocodile());
+            //meadow1.addCreature(new Crocodile());
         }
 
         Location locationOfSwampAtForest = forest.at(12,1);
         Spawnable swamp1 = locationOfSwampAtForest.getGroundAs(Spawnable.class);
         if (swamp1 != null){
             swamp1.addCreature(new Deer());
-            swamp1.addCreature(new Crocodile());
+            //swamp1.addCreature(new Crocodile());
         }
 
         Location locationOfTundraAtPlains = plains.at(0,3);
