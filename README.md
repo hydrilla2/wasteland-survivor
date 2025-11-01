@@ -62,6 +62,7 @@ Currently in this requirement, we only have ZombieBIte as their intrinsic weapon
 
 When zombies that have infectious weapon attacks successfully, 
 they will infect other actor with their virus(as an infection status).
+Do note that infection status cannot be stacked, thus only one is possible on each actor.
 
 When actor is infected, each turn they will have chance to zombify(turn into zombie).
 Infection has duration thus won't last forever(actor might not turn if they're lucky). 
@@ -90,8 +91,69 @@ Its display character is 'z'
 New classes:
 High-level class: Zombie abstract class(extends after NPA), Zombification
 Low-level class: classes of zombies (ZombieTank & ZombieInfector), zombie weapon(ZombieBite), 
-Infection status, Zombification
+Infection status, Zombification, ZombificationFactory
 Interface: Infectious(for ZombieBite), Zombifier(for Zombification)
+
+### Unit Testing:
+
+Here are the Test list for the implementation of this requirement:
+
+#### ZombificationFactoryTest
+
+Purpose: Verify that the zombification factory returns the correct zombie subclass depending on an actor’s maximum HP.
+
+Tests
+
+##### createZombie_withHpExactlyAtThreshold_returnsZombieTank
+
+Setup: mocked Actor with getMaximumAttribute(BaseAttributes.HEALTH) == 200
+
+Assertion: factory returns an instance of ZombieTank (exact class equality).
+
+##### createZombie_withHpBelowThreshold_returnsZombieInfector
+
+Setup: mocked Actor with HP 199
+
+Assertion: factory returns ZombieInfector.
+
+#### ZombieBiteTest
+
+Purpose: Verify the ZombieBite intrinsic weapon infection logic across three scenarios.
+
+Tests
+
+##### attack_hits_and_targetNotInfected_addsInfectionStatus_and_returnsInfectionMessage
+
+Setup: ZombieBite forced to hit; subclass override simulates isTargetInfected(...) == false and returns a mocked Infection from createInfectionStatus(...).
+
+Assertion: target.addStatus(...) is called once with an Infection and result string contains “is now infected”.
+
+##### attack_misses_doesNotAddInfectionStatus
+
+Setup: ZombieBite forced to miss.
+
+Assertion: result string contains “misses”, target.addStatus(...) is never called.
+
+##### attack_hits_but_targetAlreadyInfected_doesNotAddAnotherStatus
+
+Setup: ZombieBite forced to hit; isTargetInfected(...) == true.
+
+Assertion: no addStatus(...) calls and result string does not mention infection.
+
+Note: tests achieve deterministic hit/miss by using a small TestZombieBite subclass that sets hitRate and overrides small protected wrapper methods to control injection points without static mocking.
+
+#### ZombificationLocationTest
+
+Purpose: Verify that Zombification.zombify(Location, Actor) adds the correct concrete zombie type to a Location as a side-effect.
+
+Test
+
+##### zombify_withHpAtThreshold_addsZombieTankToLocation
+
+Setup: mocked GameMap with a small in-test map that records addActor(...) calls; Actor mock returns HP 200 and a string from unconscious(...).
+
+Assertion: Location.containsAnActor() is true; location.getActor() returns an instance whose class is ZombieTank; returned message mentions a Zombie Tank.
+
 
 ## REQ4: Day/Night Cycle - Survival After Dark!
 
