@@ -79,7 +79,7 @@ public class TriviaAPIService implements ExternalAPIService<TriviaQuestion>{
     public void refillCache() {
         try {
             if (token == null) token = requestToken();
-            String url = "https://opentdb.com/api.php?amount=10&category9" +
+            String url = "https://opentdb.com/api.php?amount=10&category=9" +
                     "&difficulty=easy&encode=url3986&token=" + token;
 
             JSONObject root = networkClient.fetchJson(url);
@@ -87,7 +87,6 @@ public class TriviaAPIService implements ExternalAPIService<TriviaQuestion>{
 
             if (code == 4) { // Token exhausted
                 resetToken();
-                refillCache();
                 return;
             }
 
@@ -132,7 +131,7 @@ public class TriviaAPIService implements ExternalAPIService<TriviaQuestion>{
         } catch (Exception e) {
             display.println("[TriviaAPIService] Token reset failed: " + e.getMessage());
         }
-        return resetToken();
+        return null;
     }
 
     /**
