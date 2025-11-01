@@ -10,6 +10,7 @@ import edu.monash.fit2099.engine.items.PickUpAction;
 import edu.monash.fit2099.engine.positions.Location;
 import game.action.*;
 import game.animal.Tameable;
+import game.api.APIManager;
 import game.ground.Fire;
 import game.interfaces.*;
 import game.weapon.GameWeaponItem;
@@ -182,6 +183,10 @@ public final class ActionInjector {
      */
     public static Action getAbsorbHealthAction(Actor target, int absorbHealthPoint, String direction){
         return new AbsorbHealthAction(target,absorbHealthPoint,direction);
+    }
+
+    public static Action getTriviaChallengeAction(APIManager apiManager) {
+        return new TriviaChallengeAction(apiManager);
     }
 
 }

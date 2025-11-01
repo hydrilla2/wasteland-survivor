@@ -90,7 +90,7 @@ public class TriviaAPIService implements ExternalAPIService<TriviaQuestion>{
                 return;
             }
 
-            List<TriviaQuestion> questions = parser.parseQuestions(root);
+            List<TriviaQuestion> questions = parser.parseData(root);
             cache.addAll(questions);
             available = true;
             display.println("[TriviaAPIService] Cache refilled with "
