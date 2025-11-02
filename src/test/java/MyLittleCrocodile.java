@@ -125,6 +125,72 @@ public class MyLittleCrocodile extends World {
         }
     }
 
+    /**
+     * Tests that when a Crocodile spawns, it poisons nearby actors for 3 turns,
+     * dealing 10 damage per turn (total 30 HP loss).
+     *
+     * <p>Expected: Adjacent actors receive {@link game.status.Poissonate} and
+     * lose health progressively over 3 turns.</p>
+     */
+    @Test
+    void testCrocodile_PoisonEffectDeals10DamagePerTurnFor3Turns() throws Exception {
+        Deer deer = new Deer();
+        Crocodile croc = new Crocodile();
+        map.addActor(croc, spawnerLoc);
+        map.at(2, 3).addActor(deer);
+
+        croc.applySpawningEffect(spawnerLoc);
+        assertTrue(deer.hasStatus(Poissonate.class),
+                "Animals spawned from Swamp must be poisoned for 10 turns × 5 dmg");
+        // Record initial HP
+        int initialHP = deer.getAttribute(BaseAttributes.HEALTH);
+
+        // Simulate 10 turns of poison damage
+        for (int i = 0; i < 3; i++) {
+            map.tick();  // trigger poison damage per turn
+        }
+
+        int finalHP = deer.getAttribute(BaseAttributes.HEALTH);
+        int expectedHP = initialHP - (3 * 10);
+
+        assertEquals(expectedHP, finalHP,
+                "After 10 turns, deer should lose exactly 50 HP due to poison (5 per turn × 10 turns)");
+
+        map.removeActor(deer);
+
+    }
+
+    /**
+     * Tests that Crocodile's spawning effect does not cause errors
+     * or apply poison when there are no nearby actors.
+     *
+     * <p>Expected: No Poissonate status applied, no exceptions thrown.</p>
+     */
+    @Test
+    void testCrocodile_SpawnEffect_NoActorsNearby_NoPoisonApplied() throws Exception {
+        Crocodile croc = new Crocodile();
+        map.addActor(croc, spawnerLoc);
+
+        // Ensure all adjacent tiles are empty
+        for (Exit e : spawnerLoc.getExits()) {
+            assertFalse(e.getDestination().containsAnActor(),
+                    "Precondition failed: exit should be empty before test");
+        }
+
+        // Should not throw error or apply status
+        assertDoesNotThrow(() -> croc.applySpawningEffect(spawnerLoc),
+                "Crocodile spawn effect should safely handle no nearby actors");
+
+        for (Exit e : spawnerLoc.getExits()) {
+            Actor a = e.getDestination().getActor();
+            if (a != null) {
+                assertFalse(a.hasStatus(Poissonate.class),
+                        "No actor should be poisoned since none are nearby");
+            }
+        }
+    }
+
+
 
     /**
      * Tests that a Swamp only spawns animals when an actor is nearby.
@@ -164,22 +230,35 @@ public class MyLittleCrocodile extends World {
     }
 
     /**
-     * Tests that animals spawned from a Swamp start with a poison effect.
-     * <p>Expected: Spawned animals should have {@link game.status.Poissonate} applied.</p>
+     * Tests that a Swamp does NOT spawn any animals when there are
+     * no nearby actors in its surroundings.
+     *
+     * <p>This represents an invalid precondition where spawning
+     * should not occur because the trigger condition (nearby actor)
+     * is missing. Ensures that the swamp’s tick logic safely skips
+     * spawning attempts instead of producing unexpected behaviour.</p>
+     *
+     * <p><b>Expected:</b> No actor should appear on the swamp tile
+     * after ticking without nearby actors.</p>
      */
     @Test
-    void testSwamp_SpawnedAnimalStartsPoisoned() throws Exception {
-        Deer deer = new Deer();
-        Crocodile croc = new Crocodile();
-        map.addActor(croc, spawnerLoc);
-        map.at(2, 3).addActor(deer);
+    void testSwamp_NoActorNearby_NoSpawnOccurs() {
+        Swamp swamp = new Swamp();
+        spawnerLoc.setGround(swamp);
 
-        croc.applySpawningEffect(spawnerLoc);
-        assertTrue(deer.hasStatus(Poissonate.class),
-                "Animals spawned from Swamp must be poisoned for 10 turns × 5 dmg");
-        map.removeActor(deer);
+        // No nearby actors
+        for (Exit e : spawnerLoc.getExits()) {
+            Location adjecentLoc = e.getDestination();
+            Actor possibleActor = adjecentLoc.getActor();
+            if (possibleActor != null){
+                map.removeActor(possibleActor);
+            }
+        }
+
+        swamp.tick(spawnerLoc);
+        assertFalse(spawnerLoc.containsAnActor(),
+                "Swamp should not spawn animals when no actor is nearby");
     }
-
     // ------------------------------------------------------------
     // Deer / Bear / Wolf Effects
     // ------------------------------------------------------------
@@ -250,6 +329,44 @@ public class MyLittleCrocodile extends World {
         assertEquals(1, treeCount,
                 "Wolf spawn should grow exactly one mature YewBerryTree ('Y') in one exit");
     }
+
+    /**
+     * Tests that a YewBerryTree grown by a Wolf does NOT drop
+     * any YewBerries when there are no nearby actors.
+     *
+     * <p>This simulates an invalid trigger condition where the tree
+     * is active but no actor is present to provoke its reactive
+     * fruit-drop behaviour. Confirms that no berries spawn unless
+     * an actor is within range, avoiding unintended environmental
+     * side effects.</p>
+     *
+     * <p><b>Expected:</b> After several ticks with no nearby actors,
+     * no YewBerry ('x') items should be found adjacent to the tree.</p>
+     */
+    @Test
+    void testWolf_GrownTree_NoActorNearby_NoBerryDrop() throws Exception{
+        Wolf wolf = new Wolf();
+        Actor possibleActor = spawnerLoc.getActor();
+        if (possibleActor != null){
+            map.removeActor(possibleActor);
+        }
+        map.addActor(wolf,spawnerLoc);
+        wolf.applySpawningEffect(spawnerLoc);
+
+        // Find the tree location
+        Location treeLoc = spawnerLoc.getExits().stream()
+                .map(Exit::getDestination)
+                .filter(loc -> loc.getGround().getDisplayChar() == 'Y')
+                .findFirst().orElse(null);
+        assertNotNull(treeLoc);
+
+        // No nearby actors → tick tree a few times
+        for (int i = 0; i < 10; i++) treeLoc.tick();
+        boolean hasBerry = treeLoc.getItems().stream()
+                .anyMatch(i -> i.getDisplayChar() == 'x');
+        assertFalse(hasBerry, "No YewBerry should drop without nearby actors");
+    }
+
 
 
     // ------------------------------------------------------------
@@ -327,5 +444,6 @@ public class MyLittleCrocodile extends World {
         assertTrue(hasBerry,
                 "When an actor approaches a YewBerryTree, it should drop a YewBerry fruit");
     }
+
 
 }

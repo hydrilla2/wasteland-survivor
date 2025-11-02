@@ -46,6 +46,87 @@ IceState: Apply frostbite effect to the target when attacking(minus 1 warmth per
 
 GrowState: Restore health to max and increase max health by 5.
 
+
+## REQ 2: REQ2: Animal Spawning II – Revenge of the Spawners
+The wilderness has evolved — new animals and environmental interactions reshape the survival landscape!
+This requirement expands the existing spawning system by introducing Crocodiles (<), the Swamp (~) ground type,
+and new contextual spawn effects for all major animals.
+
+It also enhances the YewBerryTree to become reactive, dropping berries when an actor approaches
+
+# OVERVIEW
+Adds a new Crocodile (<) species with poison and warmth mechanics.
+
+Introduces Swamp (~) terrain that only spawns animals when a nearby actor is detected.
+
+Extends existing animals (Deer, Bear, Wolf) with unique post-spawn effects using the new Spawning interface.
+
+Enhances YewBerryTree to dynamically drop fruit when an actor is near.
+
+# Behaviour summary
+Crocodile
+
+HP: 300  Warmth: starts at 55
+
+Intrinsic Weapon: Bite — 80 damage, 75% hit rate
+
+Special Effect: Poisons all adjacent actors for 3 turns (10 damage per turn) when spawned
+
+Spawn Locations: Meadows (Forest) and Tundra (Plains)
+
+Removed from the map once warmth reaches 0
+
+Swamp (~)
+
+New spawnable ground that activates only if an actor is nearby
+
+50% chance to spawn either a Deer or a Crocodile
+
+All spawned animals start poisoned for 10 turns (5 damage per turn)
+
+Deer
+Post-Spawn Effect: Spawns an Apple in one random adjacent tile
+
+Bear
+Post-Spawn Effect: Spawns YewBerries with a 50% chance in each adjacent exit
+
+Wolf
+Post-Spawn Effect: Grows a YewBerryTree in one random exit
+Trees grown by wolves are special — they drop berries immediately when an actor is near
+
+New Classes and Interfaces
+Swamp -New ground type implementing Spawnable; detects nearby actors before spawning animals.
+Crocodile -New animal subclass with poison and warmth systems; implements Spawning.
+Spawning -Interface defining post-spawn environmental effects for animals.
+
+# Test coverage summary
+-> Crocodile test
+-testCrocodile_BaseAttributes() (Typical) 
+    -Verifies Crocodile starts with correct base stats — display char <, warmth = 55, HP = 300.
+-testCrocodile_RemovedWhenWarmthZero() (Edge) 
+    -Tests the removal logic when warmth reaches 0 (boundary condition for unconsciousness).
+- testCrocodile_PoisonEffectDeals10DamagePerTurnFor3Turns() (Edge)
+    - Tests poison duration (3 turns) and cumulative damage accuracy.
+- testCrocodile_SpawnEffect_NoActorsNearby_NoPoisonApplied() (INvalid)
+  -  No nearby actors — should not throw or apply status.
+-> Swamp Spawning Tests
+- testSwamp_SpawnsOnlyWhenActorNearby() (Typical) - Ensures swamps only spawn animals when at least one actor is nearby.
+- testSwamp_NoActorNearby_NoSpawnOccurs() (invalid)
+    - Confirms swamp does not spawn animals when trigger condition (nearby actor) is absent.
+
+-> Deer Spawning Tests
+- testDeer_SpawnsExactlyOneAppleInOneExit() (Typical)
+    - Validates that exactly one Apple (‘a’) spawns when a Deer appears.
+
+-> Bear Spawning Tests
+- testBear_SpawnsYewBerriesAround() (Typical)
+  - Checks 50% probability of spawning YewBerries (‘x’) around exits after a Bear spawn.
+
+-> Wolf Spawning & YewBerryTree Behaviour
+- testWolf_GrowsExactlyOneYewBerryTreeInOneExit() (Typical)
+  - Verifies exactly one mature YewBerryTree (‘Y’) grows after Wolf spawn.
+- testWolf_GrownYewBerryTreeDropsBerryWhenActorNearby() (Edge)
+  - Simulates an approaching actor to confirm the tree drops YewBerries (‘x’) contextually (dynamic proximity trigger).
 Contribution Log:
 https://docs.google.com/spreadsheets/d/16ePII8UrmL9jQURRNBG12nkbc75r4hQvJ4nVbP08CKc/edit?gid=1582995291#gid=1582995291
 
