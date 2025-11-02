@@ -126,7 +126,7 @@ public class PlantBehaviour {
             }
         }
 
-        if (abilities.containsKey(PlantAbility.CAN_PRODUCE_FRUIT)) {
+        if (abilities.containsKey(PlantAbility.CAN_PRODUCE_FRUIT) || abilities.containsKey(PlantAbility.CAN_PRODUCE_FRUIT_SURROUNDED) ){
                 PlantAbilitySetting abilitySetting = getSetting(PlantAbility.CAN_PRODUCE_FRUIT);
                 if (counter % abilitySetting.getInterval() == 0) {
                     if (Math.random() < abilitySetting.getProbability()) {
