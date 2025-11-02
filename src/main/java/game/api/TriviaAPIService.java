@@ -39,6 +39,11 @@ public class TriviaAPIService implements ExternalAPIService<TriviaQuestion>{
     private final Queue<TriviaQuestion> cache = new LinkedList<>(); // Local cache
 
     /**
+     * The name of the Trivia API.
+     */
+    private final String APIName = "Open Trivia DB";
+
+    /**
      * Shared display instance for in-game messages.
      */
     private final Display display = new Display();
@@ -175,6 +180,6 @@ public class TriviaAPIService implements ExternalAPIService<TriviaQuestion>{
      */
     @Override
     public String getSourceName() {
-        return "Open Trivia DB";
+        return APIName;
     }
 }

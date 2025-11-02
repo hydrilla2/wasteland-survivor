@@ -185,6 +185,13 @@ public final class ActionInjector {
         return new AbsorbHealthAction(target,absorbHealthPoint,direction);
     }
 
+    /**
+     * Creates a {@link TriviaChallengeAction} that allows an actor to interact with the
+     * trivia system powered by an external API.
+     *
+     * @param apiManager    the {@link APIManager} responsible for managing registered API services
+     * @return  a new {@link TriviaChallengeAction} that performs a trivia interaction using the API
+     */
     public static Action getTriviaChallengeAction(APIManager apiManager) {
         return new TriviaChallengeAction(apiManager);
     }
