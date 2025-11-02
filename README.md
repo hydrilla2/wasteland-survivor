@@ -48,6 +48,60 @@ IceState: Apply frostbite effect to the target when attacking(minus 1 warmth per
 GrowState: Restore health to max and increase max health by 5.
 
 # Assignment 3
+
+## REQ 2: REQ2: Animal Spawning II – Revenge of the Spawners
+The wilderness has evolved — new animals and environmental interactions reshape the survival landscape!
+This requirement expands the existing spawning system by introducing Crocodiles (<), the Swamp (~) ground type, 
+and new contextual spawn effects for all major animals.
+
+It also enhances the YewBerryTree to become reactive, dropping berries when an actor approaches
+
+# OVERVIEW
+Adds a new Crocodile (<) species with poison and warmth mechanics.
+
+Introduces Swamp (~) terrain that only spawns animals when a nearby actor is detected.
+
+Extends existing animals (Deer, Bear, Wolf) with unique post-spawn effects using the new Spawning interface.
+
+Enhances YewBerryTree to dynamically drop fruit when an actor is near.
+
+# Behaviour summary
+Crocodile
+
+HP: 300  Warmth: starts at 55
+
+Intrinsic Weapon: Bite — 80 damage, 75% hit rate
+
+Special Effect: Poisons all adjacent actors for 3 turns (10 damage per turn) when spawned
+
+Spawn Locations: Meadows (Forest) and Tundra (Plains)
+
+Removed from the map once warmth reaches 0
+
+Swamp (~)
+
+New spawnable ground that activates only if an actor is nearby
+
+50% chance to spawn either a Deer or a Crocodile
+
+All spawned animals start poisoned for 10 turns (5 damage per turn)
+
+Deer
+Post-Spawn Effect: Spawns an Apple in one random adjacent tile
+
+Bear
+Post-Spawn Effect: Spawns YewBerries with a 50% chance in each adjacent exit
+
+Wolf
+Post-Spawn Effect: Grows a YewBerryTree in one random exit
+Trees grown by wolves are special — they drop berries immediately when an actor is near
+
+New Classes and Interfaces
+Swamp -New ground type implementing Spawnable; detects nearby actors before spawning animals.
+Crocodile -New animal subclass with poison and warmth systems; implements Spawning.
+Spawning -Interface defining post-spawn environmental effects for animals.
+
+
 ## REQ 3: Zombies In Winter!
 
 Oh, no! Zombies have taken over the World of our game, will our explorer survive such apocalypse in the harsh winter?
