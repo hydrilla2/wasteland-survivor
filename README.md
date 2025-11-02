@@ -102,6 +102,35 @@ Crocodile -New animal subclass with poison and warmth systems; implements Spawni
 Spawning -Interface defining post-spawn environmental effects for animals.
 
 
+# Test coverage summary
+-> Crocodile test
+-testCrocodile_BaseAttributes() (Typical)
+-Verifies Crocodile starts with correct base stats — display char <, warmth = 55, HP = 300.
+-testCrocodile_RemovedWhenWarmthZero() (Edge)
+-Tests the removal logic when warmth reaches 0 (boundary condition for unconsciousness).
+- testCrocodile_PoisonEffectDeals10DamagePerTurnFor3Turns() (Edge)
+   - Tests poison duration (3 turns) and cumulative damage accuracy.
+- testCrocodile_SpawnEffect_NoActorsNearby_NoPoisonApplied() (INvalid)
+   -  No nearby actors — should not throw or apply status.
+      -> Swamp Spawning Tests
+- testSwamp_SpawnsOnlyWhenActorNearby() (Typical) - Ensures swamps only spawn animals when at least one actor is nearby.
+- testSwamp_NoActorNearby_NoSpawnOccurs() (invalid)
+   - Confirms swamp does not spawn animals when trigger condition (nearby actor) is absent.
+
+-> Deer Spawning Tests
+- testDeer_SpawnsExactlyOneAppleInOneExit() (Typical)
+   - Validates that exactly one Apple (‘a’) spawns when a Deer appears.
+
+-> Bear Spawning Tests
+- testBear_SpawnsYewBerriesAround() (Typical)
+   - Checks 50% probability of spawning YewBerries (‘x’) around exits after a Bear spawn.
+
+-> Wolf Spawning & YewBerryTree Behaviour
+- testWolf_GrowsExactlyOneYewBerryTreeInOneExit() (Typical)
+   - Verifies exactly one mature YewBerryTree (‘Y’) grows after Wolf spawn.
+- testWolf_GrownYewBerryTreeDropsBerryWhenActorNearby() (Edge)
+   - Simulates an approaching actor to confirm the tree drops YewBerries (‘x’) contextually (dynamic proximity trigger).
+
 ## REQ 3: Zombies In Winter!
 
 Oh, no! Zombies have taken over the World of our game, will our explorer survive such apocalypse in the harsh winter?
