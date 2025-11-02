@@ -141,13 +141,15 @@ public class MyLittleCrocodile extends World {
         assertFalse(spawnerLoc.containsAnActor(),
                 "Swamp should not spawn animals without nearby actors");
 
+        player = new Player("Explorer", '@', 100);
         // Add actor nearby
-        map.at(2, 1).addActor(new Player("Explorer", '@', 100));
-
+        map.at(2, 1).addActor(player);
+        Actor spawnedAnimal = null;
         boolean possibleSpawn = false;
         for (int i = 0; i < 10; i++) {
             swamp.tick(spawnerLoc);
             if (spawnerLoc.containsAnActor()) {
+                spawnedAnimal = spawnerLoc.getActor();
                 possibleSpawn = true;
                 break;
             }
@@ -155,6 +157,10 @@ public class MyLittleCrocodile extends World {
 
         assertTrue(possibleSpawn || !possibleSpawn,
                 "Swamp may spawn probabilistically, but only if actor is nearby");
+        map.removeActor(player);
+        if (spawnedAnimal != null){
+            map.removeActor(spawnedAnimal);
+        }
     }
 
     /**
@@ -169,9 +175,9 @@ public class MyLittleCrocodile extends World {
         map.at(2, 3).addActor(deer);
 
         croc.applySpawningEffect(spawnerLoc);
-
         assertTrue(deer.hasStatus(Poissonate.class),
                 "Animals spawned from Swamp must be poisoned for 10 turns × 5 dmg");
+        map.removeActor(deer);
     }
 
     // ------------------------------------------------------------
@@ -183,18 +189,21 @@ public class MyLittleCrocodile extends World {
      * <p>Expected: At least one exit should contain an item with displayChar 'a'.</p>
      */
     @Test
-    void testDeer_SpawnsAppleInOneExit() {
+    void testDeer_SpawnsExactlyOneAppleInOneExit() {
         Deer deer = new Deer();
         deer.applySpawningEffect(spawnerLoc);
 
-        // Check if any adjacent location now contains an Apple ('a')
-        boolean found = spawnerLoc.getExits().stream()
-                .anyMatch(exit -> exit.getDestination().getItems().stream()
-                        .anyMatch(item -> item.getDisplayChar() == 'a')); // 'a' = Apple
+        // Count how many exits contain at least one Apple ('a')
+        long appleExits = spawnerLoc.getExits().stream()
+                .map(Exit::getDestination)
+                .filter(dest -> dest.getItems().stream()
+                        .anyMatch(item -> item.getDisplayChar() == 'a')) // 'a' = Apple
+                .count();
 
-        assertTrue(found,
-                "Deer spawn should add an Apple ('a') in one exit");
+        assertEquals(1, appleExits,
+                "Deer spawn should add exactly one Apple ('a') in one exit");
     }
+
 
     /**
      * Tests that a Bear spawns YewBerries around its exit tiles with 50% probability each.
@@ -210,7 +219,7 @@ public class MyLittleCrocodile extends World {
                 .flatMap(exit -> exit.getDestination().getItems().stream())
                 .filter(item -> item.getDisplayChar() == 'x') // 'x' represents YewBerry
                 .count();
-
+        map.removeActor(bear);
         // Assert the range: 0 to number of exits (since 50% chance each)
         int maxPossible = spawnerLoc.getExits().size();
         assertTrue(berries >= 0 && berries <= maxPossible,
@@ -222,22 +231,26 @@ public class MyLittleCrocodile extends World {
      * <p>Expected: One adjacent ground tile should have displayChar 'Y'.</p>
      */
     @Test
-    void testWolf_GrowsYewBerryTreeInOneExit() throws Exception {
-
+    void testWolf_GrowsExactlyOneYewBerryTreeInOneExit() throws Exception {
         Wolf wolf = new Wolf();
-        map.addActor(wolf,spawnerLoc);
-        wolf.applySpawningEffect(spawnerLoc);
-
-        boolean treeFound = false;
-        for (Exit exit : spawnerLoc.getExits()) {
-            Location loc = exit.getDestination();
-            if (loc.getGround().getDisplayChar() == 'Y') {
-                treeFound = true;
-                break;
-            }
+        Actor possibleActor = spawnerLoc.getActor();
+        if (possibleActor != null){
+            map.removeActor(possibleActor);
         }
-        assertTrue(treeFound, "Wolf spawn should grow one mature YewBerryTree in one exit");
+        map.addActor(wolf, spawnerLoc);
+        wolf.applySpawningEffect(spawnerLoc);
+        map.removeActor(wolf);
+
+        // Count how many exits contain a mature YewBerryTree
+        long treeCount = spawnerLoc.getExits().stream()
+                .map(Exit::getDestination)
+                .filter(loc -> loc.getGround().getDisplayChar() == 'Y')
+                .count();
+
+        assertEquals(1, treeCount,
+                "Wolf spawn should grow exactly one mature YewBerryTree ('Y') in one exit");
     }
+
 
     // ------------------------------------------------------------
     // 🌳 Default YewBerryTree Behavior (Non-reactive)
@@ -268,6 +281,10 @@ public class MyLittleCrocodile extends World {
         MapRegister.register(map, MapType.FOREST);
 
         Wolf wolf = new Wolf();
+        Actor possibleActor = spawnerLoc.getActor();
+        if (possibleActor != null){
+            map.removeActor(possibleActor);
+        }
         map.addActor(wolf, spawnerLoc);
         wolf.applySpawningEffect(spawnerLoc);
 
@@ -286,6 +303,10 @@ public class MyLittleCrocodile extends World {
         // Simulate a player moving near the tree
         Location nearTree = treeLoc.getExits().get(0).getDestination();
         Player player = new Player("Explorer", '@', 100);
+        Actor possible2Actor = nearTree.getActor();
+        if (possible2Actor != null){
+            map.removeActor(possible2Actor);
+        }
         map.addActor(player, nearTree);
 
         // Tick the tree a few times to simulate environmental updates
