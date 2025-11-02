@@ -26,12 +26,12 @@ public class TriviaAPIService implements ExternalAPIService<TriviaQuestion>{
     /**
      * Network client responsible for performing HTTP requests.
      */
-    private final TriviaNetworkClient networkClient = new TriviaNetworkClient();
+    private final APINetworkClient networkClient;
 
     /**
      * Parser responsible for decoding trivia questions.
      */
-    private final TriviaParser parser = new TriviaParser();
+    private final DataParser<TriviaQuestion> parser;
 
     /**
      * Local cache to store multiple trivia questions to reduce API calls.
@@ -44,11 +44,34 @@ public class TriviaAPIService implements ExternalAPIService<TriviaQuestion>{
     private final Display display = new Display();
 
     /**
-     * Constructs a new {@code TriviaAPIService} instance and immediately
-     * requests a session token from the Open Trivia DB API.
+     * Constructs a {@code TriviaAPIService} with default components:
+     * <ul>
+     *   <li>{@link TriviaNetworkClient} for HTTP requests</li>
+     *   <li>{@link TriviaParser} for decoding question data</li>
+     * </ul>
+     * <p>
+     * This constructor is intended for use in the actual game.
+     * For testing or extending to another API, use the
+     * {@link #TriviaAPIService(APINetworkClient, DataParser)} constructor.
      */
     public TriviaAPIService() {
-        this.token = requestToken(); // Fetch a session token at startup
+        this.networkClient = new TriviaNetworkClient();
+        this.parser = new TriviaParser();
+    }
+
+    /**
+     * Constructs a {@code TriviaAPIService} with the specified network client and parser.
+     * <p>
+     * This constructor is primarily used for testing or for supporting different API sources.
+     * It immediately requests a session token upon creation.
+     *
+     * @param client  the network client responsible for HTTP requests
+     * @param parser  the parser responsible for decoding question data
+     */
+    public TriviaAPIService(APINetworkClient client, DataParser<TriviaQuestion> parser) {
+        this.networkClient = client;
+        this.parser = parser;
+        this.token = requestToken();  // Fetch a session token at startup
     }
 
     /**
