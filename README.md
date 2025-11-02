@@ -52,7 +52,7 @@ GrowState: Restore health to max and increase max health by 5.
 
 # Req 5: The Mystery Scholar
 
-In the quiet corners of the world, a mysterious figure known only as The Scholar appears without warning. 
+In the quiet corners of the world, a mysterious figure known only as The Scholar appears without warning.
 Cloaked in flowing robes and carrying ancient scrolls, he roams the lands of Forest, Plains, and beyond, 
 seeking curious adventurers who crave wisdom more than wealth.
 
@@ -64,7 +64,7 @@ The player must think carefully before answering — for The Scholar rewards int
 
 **Gameplay Flow**
 1. **Encounter**
-   - The *Mystery Scholar* spawns randomly on the game maps.
+   - The *Mystery Scholar* spawns on the game maps.
    - When the player interacts, the game fetches a live trivia question using the Open Trivia DB API.
    - The question includes multiple-choice answers shown in the console.
 
@@ -75,35 +75,47 @@ The player must think carefully before answering — for The Scholar rewards int
 3. **Outcome** (handled by `TriviaRewardSystem`)
    - **Correct Answer:**  
      The Scholar smiles and offers a choice:
-       - Recover 10 Health Points, or
-       - Receive a Magic Potion, which increases the player’s **hitRate** after drinking.
+       - Recover 10 Health Points
 
    - **Incorrect Answer:**  
      The Scholar frowns and lets the player choose their punishment:
-       - Lose 5 Health Points, or
-       - Become Cursed — unable to attack for 3 turns.
+       - Lose 5 Health Points
 
 The following provides a summary of each new classes introduced in this requirement:
 
 **Interface - ExternalAPIService<T>:**
   An abstraction for any external API integration in the game. 
   It handle communication with an external API, fetch and parse data into a usable format, and report status/failure to the game.
-  It is generic, so we can plug any data type (T) — a weather report, a joke, or even a JSON string. 
+  It is generic, so we can plug any data type (T) — a weather report, a joke, or even a JSON string.
 
 **High-level class - APIManager:**
-  Acts as a controller that coodinates all API services and exposes results to the rest of the game.
+  Acts as a controller that manages all API services and exposes results to the game entities.
   The game interacts only with this class, not individual APIs.
 
 **TriviaAPIService:**
   Implements ExternalAPIService<TriviaQuestion>
-  Calls Open Trivia DB API and returns TriviaQuestion.
+  Connects to Open Trivia DB, manages session tokens, caching, and JSON parsing.
+
+**Interface - APINetworkClient:**
+  Abstracts HTTP/JSON fetching logic from the service.
+
+**TriviaNetworkClient:**
+  Implements APINetworkClient.
+  Perform real API requests.
+  
+**Interface - DataParser<T>:**
+  Interface defining how to decode raw API responses into usable objects.
+
+**TriviaParser:**
+  Implements DataParser.
+  Converts JSON data into a list of TriviaQuestion objects.
 
 **TriviaQuestion:**
   Holds question, options, and correct answer.
 
 **MysteryScholar:**
   Extends Actor.
-  NPC that will triger trivia challenge by calling TriviaChallengAction.
+  NPC that will trigger trivia challenge by calling TriviaChallengAction.
 
 **TriviaChallengAction:**
   Extends Action.
@@ -112,33 +124,52 @@ The following provides a summary of each new classes introduced in this requirem
 **TriviaRewardSystem:**
   Handles the application of rewards and punishments for trivia outcomes.
 
+**Interface - EffectStrategy:**
+  Defines common method applyEffect(Actor actor) for RewardStrategy and PunishmentStrategy
+
 **Interface - RewardStrategy:**
+   Extends EffectStrategy.
    To apply a positive effect when the player answers correctly.
-   Provide a single apply(Actor player) method that executes the reward.
 
 **Interface - PunishmentStrategy:**
+  Extends EffectStrategy.
   To apply a negative effect when the player answers wrongly.
-  Provide a single apply(Actor player) method that enforces the punishment.
 
 **HealReward:**
   Implements RewardStrategy.
   Processing health increase.
 
-**PotionReward:**
-  Implements RewardStrategy.
-  Add the potion to inventory.
-
 **HealthLossPunishment:**
   Implements PunishmentStrategy.
   Processing health decrease.
 
-**CursePunishment:**
-  Implements PunishmentStrategy.
-  Add Status.CURSED to the player. 
+**How API Integration Works**
 
-**MagicPotion:**
-  Extends Item.
-  HitRate will be increased after the player drink the potion (add Status.BUFFED_HITRATE).
+API Source
+- API Used: Open Trivia DB
+- Access Type: Public, no API key required (keyless)
+- Request Example: https://opentdb.com/api.php?amount=10&category=9&difficulty=easy&encode=url3986
+
+Integration Steps
+1. When the Scholar interacts with the player, the game triggers TriviaChallengeAction.
+2. TriviaChallengeAction calls APIManager, which delegates to TriviaAPIService.
+3. TriviaAPIService:
+    - Fetches trivia questions using TriviaNetworkClient.
+    - Parses them using TriviaParser into TriviaQuestion objects.
+    - Caches them locally to minimize API calls.
+4. The chosen question is displayed to the player, and their response determines whether a reward or punishment is applied via the Effect Strategy system.
+
+**How to Run**
+1. Run the game. The Mystery Scholar will spawn on the map.
+2. Every 5 turn, interact with the scholar to trigger a live trivia challenge.
+3. Answer the question and observe the outcome.
+
+**Unittest**
+
+TriviaAPIServiceTest:
+- Normal case: Successfully fetches and parses questions
+- Edge case: Token exhausted (response code 4) triggers reset
+- Failure case: Network failure returns fallback question without crash
 
 Contribution Log:
 https://docs.google.com/spreadsheets/d/16ePII8UrmL9jQURRNBG12nkbc75r4hQvJ4nVbP08CKc/edit?gid=1582995291#gid=1582995291
