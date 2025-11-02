@@ -41,23 +41,11 @@ public class TriviaAPIServiceTest {
      * injecting mocked network and parser dependencies via reflection.
      */
     @BeforeEach
-    void setUp() {
+    public void setUp() {
         mockNetworkClient = mock(TriviaNetworkClient.class);
         mockParser = mock(TriviaParser.class);
 
-        triviaAPIService = new TriviaAPIService() {
-            {
-                try {
-                    var clientField = TriviaAPIService.class.getDeclaredField("networkClient");
-                    clientField.setAccessible(true);
-                    clientField.set(this, mockNetworkClient);
-
-                    var parserField = TriviaAPIService.class.getDeclaredField("parser");
-                    parserField.setAccessible(true);
-                    parserField.set(this, mockParser);
-                } catch (Exception ignored) {}
-            }
-        };
+        triviaAPIService = new TriviaAPIService(mockNetworkClient, mockParser);
     }
 
     /**
@@ -68,7 +56,7 @@ public class TriviaAPIServiceTest {
      * @throws Exception if any mock interaction fails
      */
     @Test
-    void testFetchDataReturnsQuestionOnSuccess() throws Exception{
+    public void testFetchDataReturnsQuestionOnSuccess() throws Exception{
         JSONObject mockResponse = new JSONObject()
                 .put("response_code", 0)
                 .put("results", List.of());
@@ -91,7 +79,7 @@ public class TriviaAPIServiceTest {
      * @throws Exception if any mock interaction fails
      */
     @Test
-    void testTokenResetTriggeredWhenResponseCodeIsFour() throws Exception{
+    public void testTokenResetTriggeredWhenResponseCodeIsFour() throws Exception{
         JSONObject exhaustedResponse = new JSONObject().put("response_code", 4);
 
         when(mockNetworkClient.fetchJson(contains("api.php"))).thenReturn(exhaustedResponse);
@@ -112,7 +100,7 @@ public class TriviaAPIServiceTest {
      * @throws Exception if any mock interaction fails
      */
     @Test
-    void testFetchDataReturnsFallbackOnFailure() throws Exception{
+    public void testFetchDataReturnsFallbackOnFailure() throws Exception{
         when(mockNetworkClient.fetchJson(anyString()))
                 .thenThrow(new RuntimeException("Network down"));
 
