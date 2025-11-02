@@ -65,7 +65,7 @@ public class MyLittleCrocodile extends World {
     }
 
     // ------------------------------------------------------------
-    // 🐊 Crocodile Tests
+    //Crocodile Tests
     // ------------------------------------------------------------
 
     /**
@@ -175,7 +175,7 @@ public class MyLittleCrocodile extends World {
     }
 
     // ------------------------------------------------------------
-    // 🦌 Deer / 🐻 Bear / 🐺 Wolf Effects
+    // Deer / Bear / Wolf Effects
     // ------------------------------------------------------------
 
     /**
