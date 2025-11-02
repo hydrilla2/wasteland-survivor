@@ -155,7 +155,7 @@ public final class GameFactory {
             meadow1.addCreature(new Crocodile());
         }
 
-        Location locationOfSwampAtForest = forest.at(39,9);
+        Location locationOfSwampAtForest = forest.at(10,9);
         Spawnable swamp1 = locationOfSwampAtForest.getGroundAs(Spawnable.class);
         if (swamp1 != null){
             swamp1.addCreature(new Deer());

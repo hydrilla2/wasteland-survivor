@@ -32,7 +32,10 @@ import java.util.List;
  */
 public class MyLittleCrocodile extends World {
 
+    /* The map represents the map itself */
     private GameMap map;
+
+    /* the spawnerLoc represents the location of spawner is going to be tested*/
     private Location spawnerLoc;
 
     /** Constructs a test world with a valid Display to initialise actor tracking. */
@@ -370,7 +373,7 @@ public class MyLittleCrocodile extends World {
 
 
     // ------------------------------------------------------------
-    // 🌳 Default YewBerryTree Behavior (Non-reactive)
+    // Default YewBerryTree Behavior (Non-reactive)
     // ------------------------------------------------------------
     /**
      * Tests that a default YewBerryTree does not drop berries automatically every tick.
