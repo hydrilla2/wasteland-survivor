@@ -1,5 +1,3 @@
-package game.test;
-
 import edu.monash.fit2099.engine.GameEngineException;
 import edu.monash.fit2099.engine.items.Item;
 import edu.monash.fit2099.engine.positions.DefaultGroundCreator;
