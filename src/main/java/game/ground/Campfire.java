@@ -64,7 +64,7 @@ public class Campfire extends Ground {
     @Override
     public void tick(Location location) {
 
-        // 🌙 1. Provide warmth bonus to nearby actors at night
+        // Provide warmth bonus to nearby actors at night
         if (TimeManager.getInstance().isNight()) {
             List<Location> nearby_locations = location.getNearbyLocations(WARMTH_RADIUS);
             for (Location nearby : nearby_locations) {
@@ -83,10 +83,10 @@ public class Campfire extends Ground {
 
         }
 
-        // 🔥 2. Decrease campfire lifespan each turn
+        // Decrease campfire lifespan each turn
         remainingTurns--;
 
-        // 💨 3. When lifespan expires, replace with Ash
+        // When lifespan expires, replace with Ash
         if (remainingTurns <= 0) {
             location.setGround(new Ash());
             display.println("The campfire at (" + location.x() + ", " + location.y() + ") burned out and turned into ash.");
