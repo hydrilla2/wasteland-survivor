@@ -1,11 +1,20 @@
 package game;
 
+import edu.monash.fit2099.engine.GameEngineException;
 import edu.monash.fit2099.engine.displays.Display;
 import edu.monash.fit2099.engine.positions.*;
+import game.animal.Bear;
+import game.api.APIManager;
+import game.api.TriviaAPIService;
 import game.ground.*;
 import game.map.MapRegister;
 import game.map.MapType;
 import game.plant.*;
+import game.statefulCreature.Phoenix;
+import game.statefulCreature.StatefulCreature;
+import game.zombies.Zombie;
+import game.zombies.ZombieTank;
+
 import java.util.Arrays;
 import java.util.HashMap;
 import java.util.List;
@@ -64,10 +73,18 @@ public class Earth extends World {
         groundCreator.registerGround(',', WildAppleSprout::new);
         groundCreator.registerGround('b', YewBerrySapling::new);
         groundCreator.registerGround('Y', YewBerryTree::new);
+        groundCreator.registerGround('~', Swamp::new);
+        groundCreator.registerGround('_', Tundra::new);
+        groundCreator.registerGround('C', Cave::new);
+        groundCreator.registerGround('w', Meadow::new);
+        groundCreator.registerGround('T', WildAppleTree::new);
+        groundCreator.registerGround('A', HazelnutTree::new);
+        groundCreator.registerGround('✦', Campfire::new);
+        groundCreator.registerGround('░', Ash::new);
 
         List<String> map1 = Arrays.asList(
-                "........................................",
-                "........................................",
+                ".......................................w",
+                "..._....................................",
                 "......,.................................",
                 "........................................",
                 ".........b..............................",
@@ -75,7 +92,7 @@ public class Earth extends World {
                 "........................................",
                 "........................................",
                 "........................................",
-                "........................................"
+                "C.........~............................."
         );
 
         GameMap forest = new GameMap("Forest", groundCreator, map1);
@@ -84,13 +101,13 @@ public class Earth extends World {
 
         // Plains map setup
         List<String> map2 = Arrays.asList(
-                ".........................",
+                "..C......................",
                 ".....,...................",
-                ".........................",
-                ".........................",
+                "..........w..............",
+                "_........................",
                 ".........b...............",
                 ".........................",
-                ".................Y.......",
+                ".~...............Y.......",
                 "........................."
         );
 
@@ -98,11 +115,27 @@ public class Earth extends World {
         this.addGameMap(plains);
         mapNames.put(plains, "Plains");
 
-        Player player = new Player("explorer",'@',1000);
-        this.addPlayer(player, plains.at(1, 1));
+        Player player = GameFactory.createPlayerWithStarterItems(forest, plains);
+        this.addPlayer(player, forest.at(1, 1));
+
+//        GameFactory.placeAnimals(forest);
+
+        GameFactory.placeZombieWithAnimals(forest);
 
         MapRegister.register(forest,MapType.FOREST);
         MapRegister.register(plains,MapType.PLAINS);
+        GameFactory.registerSpawnAnimals(forest, plains);
+
+        APIManager apiManager = new APIManager();
+        apiManager.registerService("trivia", new TriviaAPIService());
+
+        forest.addActor(new MysteryScholar(apiManager), forest.at(0, 0));
+    }
+
+    @Override
+    protected void gameLoop() throws GameEngineException {
+        game.time.TimeManager.getInstance().advanceTurn();
+        super.gameLoop();
 
     }
 }
