@@ -12,6 +12,7 @@ import game.map.MapType;
 import game.plant.*;
 import game.statefulCreature.Phoenix;
 import game.statefulCreature.StatefulCreature;
+import game.time.TimeManager;
 import game.zombies.Zombie;
 import game.zombies.ZombieTank;
 
@@ -134,7 +135,7 @@ public class Earth extends World {
 
     @Override
     protected void gameLoop() throws GameEngineException {
-        game.time.TimeManager.getInstance().advanceTurn();
+        TimeManager.getInstance().advanceTurn();
         super.gameLoop();
 
     }
