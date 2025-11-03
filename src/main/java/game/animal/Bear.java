@@ -59,7 +59,7 @@ public class Bear extends Animal {
 
                 if (Math.random() < PROBABILITY_SPAWN && yewBerry != null) {
                         exitLoc.addItem(yewBerry);
-
+                        display.println("yewberries have been spawned around the " + location);
                 }
             }
     }

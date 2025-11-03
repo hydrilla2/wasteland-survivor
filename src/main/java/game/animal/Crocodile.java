@@ -64,6 +64,7 @@ public class Crocodile extends Animal{
                 Actor target = adjacent.getActor();
                 Poissonable PoissonableTarget = adjacent.getActorAs(Poissonable.class);
                 target.addStatus(StatusInjector.getPoissonateStatus(PoissonableTarget, POISON_DURATION,POISON_DAMAGE));
+                display.println(target + "experiences poison effects!!");
             }
 
         }

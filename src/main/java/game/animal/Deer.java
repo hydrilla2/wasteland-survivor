@@ -55,6 +55,7 @@ public class Deer extends Animal{
             int index = (int)(Math.random() * nearby.size());
             Location chosen = nearby.get(index);
             chosen.addItem(apple);
+            display.println("an apple has been spawned at " + chosen);
         }
     }
 

@@ -54,6 +54,11 @@ public abstract class Animal extends NonPlayerActor implements Tameable, Spawnin
     protected static final int MIN_HYDRATION = 0;
 
     /**
+     * Display instance used to output spawn messages to the console.
+     */
+    protected final Display display = new Display();
+
+    /**
      * Constructors
      *
      * @param name        the animal's name
