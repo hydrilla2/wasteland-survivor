@@ -3,6 +3,8 @@ package game.plant;
 /**
  * Defines the different actions or abilities that a plant can perform.
  * Each ability can be configured with its own interval and probability.
+ *
+ * @author TAN YING BIN
  */
 public enum PlantAbility {
     /** Allows a plant to grow into its next stage. */

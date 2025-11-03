@@ -3,6 +3,8 @@ package game.plant;
 /**
  * Represents a Wild Apple Sapling plant in the game.
  * This plant can have different behaviour.
+ *
+ * @author TAN YING BIN
  */
 public class WildAppleSapling extends Plant{
 

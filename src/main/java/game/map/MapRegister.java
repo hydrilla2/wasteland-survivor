@@ -11,6 +11,9 @@ import java.util.Map;
  *
  * This allows game entities (such as plants and seeds) to adjust their
  * behaviours dynamically depending on which type of map they are on.
+ *
+ * @author TAN YING BIN
+ *
  */
 public class MapRegister {
     /** Stores mappings between GameMap instances and their corresponding MapType. */

@@ -17,6 +17,8 @@ import java.util.Map;
  * This code of the class was written with assistance from OpenAI's GPT-5 (ChatGPT).
  * Prompt guidance was provided by human and idea is from human.
  *
+ * @author TAN YING BIN
+ *
  */
 public class SeedRegistry {
 
