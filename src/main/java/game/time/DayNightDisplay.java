@@ -1,6 +1,9 @@
 package game.time;
 
 /**
+ * Helper class to display the current time (day or night) to the player.
+ * Shows a sun symbol (☀) during the day and moon symbol (☾) at night,
+ * along with the turn number.
  *
  * @author FARIDA
  * @version 1.0
