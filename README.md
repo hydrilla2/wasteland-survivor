@@ -293,6 +293,58 @@ LightCampfireAction: Action that places Campfire at Explorer's location. Only av
 
 New classes: High-level class: TimeManager, DayNightDisplay Low-level classes: Campfire, Ash (ground types); LightCampfireAction (action)
 
+**Unit Testing – REQ4: Day/Night Cycle**
+
+Here are the unit tests created to verify the implementation and behavior of the day/night cycle system, including time tracking, campfire interaction, and the sleep mechanic.
+
+1)**TimeManagerTest**
+
+Purpose:
+To ensure the TimeManager correctly tracks turns, alternates between day and night every 10 turns, and resets properly for test reproducibility.
+Tests:
+advanceTurn_incrementsTurnCountCorrectly
+Setup: Call advanceTurn() multiple times on a fresh instance.
+Assertion: getTurnCount() increases by one each call.
+testDayNightCycleSwitch:
+Setup: Simulate 20 turns and observe phase changes.
+Assertion: isNight() is false for the first 10 turns (☀ Day) and true for the next 10 turns (☾ Night).
+testResetFunctionality:
+Setup: Advance several turns, then call reset().
+Assertion: Turn count resets to 0 and phase returns to daytime.
+
+2)**CampfireTest**
+
+Purpose:
+To verify that the Campfire behaves correctly throughout its lifecycle — providing warmth at night, lasting exactly 5 turns, and transforming into Ash when it burns out.
+Tests:
+testCampfireBurnsOutAfterFiveTurns:
+Setup: Place a Campfire on a mock location and simulate five ticks.
+Assertion: After five turns, the ground becomes an Ash instance.
+testCampfireProvidesWarmthAtNight:
+Setup: Mock an Actor next to a campfire and set time to nighttime.
+Assertion: actor.modifyAttribute(WARMTH, INCREASE, 2) is called once per tick.
+testCampfireCannotBeEnteredByActor:
+Setup: Create a new campfire and a mock actor.
+Assertion: canActorEnter(actor) returns false.
+
+3)**SleepActionTest**
+
+Purpose:
+To validate that sleeping is only allowed at night and that it correctly restores health, hydration, and warmth once completed.
+Tests:
+testSleepNotAllowedDuringDay:
+Setup: Mock TimeManager to return false for isNight().
+Assertion: The result message indicates that the actor cannot sleep during daytime.
+testSleepRestoresStatsAtNight:
+Setup: Mock a Sleepable object and actor; simulate night phase.
+Assertion: After the final sleep turn, actor.heal(50) and actor.modifyAttribute(HYDRATION/WARMTH, INCREASE, 10) are called once each.
+testMenuDescriptionShowsRemainingSleepTurns:
+Setup: Mock Sleepable with getSleepTime() returning 3.
+Assertion: menuDescription(actor) displays “Sleep 3 turns”.
+
+These tests confirm that time transitions correctly between ☀ Day and ☾ Night every 10 turns, the Campfire lasts 5 turns and provides warmth only at night before turning into Ash, and the SleepAction restores attributes exclusively during nighttime.
+Each test includes typical, boundary, and invalid cases, ensuring REQ4’s day/night mechanics function reliably and integrate consistently within the game engine.
+
 ## Req 5: The Mystery Scholar
 
 In the quiet corners of the world, a mysterious figure known only as The Scholar appears without warning.
