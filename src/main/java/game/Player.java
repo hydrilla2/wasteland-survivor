@@ -15,6 +15,7 @@ import game.interfaces.Bleedable;
 import game.interfaces.Flammable;
 import game.interfaces.Frostable;
 import game.interfaces.Poissonable;
+import game.time.TimeManager;
 import game.weapon.BareFist;
 import game.action.LightCampfireAction;
 import game.status.SurvivalAttritionStatus;
@@ -97,7 +98,7 @@ public class Player extends Actor implements Flammable, Bleedable, Frostable,
             return lastAction.getNextAction();
 
         // ADD CAMPFIRE ACTION DURING DAYTIME
-        if (!game.time.TimeManager.getInstance().isNight()) {
+        if (!TimeManager.getInstance().isNight()) {
                 actions.add(new LightCampfireAction());
         }
 
