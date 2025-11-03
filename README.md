@@ -49,6 +49,34 @@ GrowState: Restore health to max and increase max health by 5.
 
 # Assignment 3
 
+## REQ1: WildAppleSproutTest
+This unit test verifies the growth stages of Wild Apple Sprouts in two different maps which are forest and plains, as well as fruit production behavior of Wild Apple Sprouts as described in REQ1: Flora II – Attack of the Plants.
+This can make sure
+Growth follows the correct timeline in each kind of map.
+Plants skip or include specific growth stages based on the environment.
+Apple production frequency matches the specification.
+
+Test Method
+testWildAppleSproutSkipSaplingInPlains()
+Description
+Ensures Wild Apple Sprouts in the Plains skip the sapling stage and directly grow into a tree ('T') after 3 turns.
+Input Cases
+Turn counts: 0–3 (boundary & normal)
+
+Test Method
+testWildAppleGrowToTreeInForest()
+Description
+Verifies that Wild Apple Sprouts in the Forest grow into Saplings ('t') after 3 turns, following normal progression.
+Input Cases
+Turn counts: 0–3 (edge at 3)
+
+Test Method
+testWildAppleSproutProduceAppleInPlains()
+Description
+Confirms that in the Plains, Wild Apple Sprouts produce apples every turn, accumulating correctly across consecutive turns.
+Input Cases
+Turns: 1 and 2 (production count check)
+
 ## REQ 2: REQ2: Animal Spawning II – Revenge of the Spawners
 The wilderness has evolved — new animals and environmental interactions reshape the survival landscape!
 This requirement expands the existing spawning system by introducing Crocodiles (<), the Swamp (~) ground type,
@@ -100,34 +128,6 @@ New Classes and Interfaces
 Swamp -New ground type implementing Spawnable; detects nearby actors before spawning animals.
 Crocodile -New animal subclass with poison and warmth systems; implements Spawning.
 Spawning -Interface defining post-spawn environmental effects for animals.
-
-# REQ1: WildAppleSproutTest
-This unit test verifies the growth stages of Wild Apple Sprouts in two different maps which are forest and plains, as well as fruit production behavior of Wild Apple Sprouts as described in REQ1: Flora II – Attack of the Plants.
-This can make sure
-Growth follows the correct timeline in each kind of map.
-Plants skip or include specific growth stages based on the environment.
-Apple production frequency matches the specification.
-
-Test Method
-testWildAppleSproutSkipSaplingInPlains()
-Description
-Ensures Wild Apple Sprouts in the Plains skip the sapling stage and directly grow into a tree ('T') after 3 turns.
-Input Cases
-Turn counts: 0–3 (boundary & normal)
-
-Test Method
-testWildAppleGrowToTreeInForest()
-Description
-Verifies that Wild Apple Sprouts in the Forest grow into Saplings ('t') after 3 turns, following normal progression.
-Input Cases
-Turn counts: 0–3 (edge at 3)
-
-Test Method
-testWildAppleSproutProduceAppleInPlains()
-Description
-Confirms that in the Plains, Wild Apple Sprouts produce apples every turn, accumulating correctly across consecutive turns.
-Input Cases
-Turns: 1 and 2 (production count check)
 
 # Test coverage summary
 -> Crocodile test
