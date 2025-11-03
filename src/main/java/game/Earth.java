@@ -132,7 +132,11 @@ public class Earth extends World {
 
         forest.addActor(new MysteryScholar(apiManager), forest.at(0, 0));
     }
-
+    /**
+     * Updates the game time and executes the main world loop for the turn.
+     *
+     * @throws GameEngineException If an error occurs during the main loop.
+     */
     @Override
     protected void gameLoop() throws GameEngineException {
         TimeManager.getInstance().advanceTurn();
