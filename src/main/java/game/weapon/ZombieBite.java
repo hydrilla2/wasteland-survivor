@@ -69,7 +69,7 @@ public class ZombieBite extends IntrinsicWeapon implements Infectious {
     public String infect(Actor target) {
         // use wrapper to obtain the Infection instance
         target.addStatus(createInfectionStatus(target));
-        return ", " + target + " is now infected!";
+        return "\n" + target + " is now infected!";
     }
 
     /**
