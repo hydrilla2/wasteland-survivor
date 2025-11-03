@@ -14,6 +14,9 @@ import game.plant.PlantAbilitySetting;
  * configured growth probability from SeedRegistry.
  *
  * Subclasses define the resulting plant that appears once the seed successfully germinates.
+ *
+ * @author TAN YING BIN
+ *
  */
 public abstract class Seed extends Item{
 

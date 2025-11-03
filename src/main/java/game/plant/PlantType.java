@@ -3,6 +3,8 @@ package game.plant;
 /**
  * Represents the different plant types in the game.
  * Used to identify plant categories and link them with specific behaviours.
+ *
+ * @author TAN YING BIN
  */
 public enum PlantType {
     /** Early growth stage of a wild apple plant. */

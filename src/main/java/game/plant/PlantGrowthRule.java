@@ -12,6 +12,8 @@ import java.util.Map;
  *
  * This class was written with assistance from OpenAI's GPT-5 (ChatGPT).
  * Prompt guidance was provided by human.
+ *
+ * @author TAN YING BIN
  */
 public enum PlantGrowthRule {
     /** Growth rules for forest maps. */

@@ -3,6 +3,8 @@ package game.plant;
 /**
  * Represents a Yew Berry Sapling Plant in the game.
  * This plant can have different behaviour.
+ *
+ * @author TAN YING BIN
  */
 public class YewBerrySapling extends Plant{
 

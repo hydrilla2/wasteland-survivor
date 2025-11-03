@@ -6,6 +6,8 @@ import game.plant.YewBerrySapling;
 /**
  * Represents a yew berry seed that grows into a {@link YewBerrySapling}.
  * When successfully germinated, it replaces the ground with the sapling.
+ *
+ * @author TAN YING BIN
  */
 public class YewBerrySeed extends Seed {
     /** Creates a new yew berry seed item. */

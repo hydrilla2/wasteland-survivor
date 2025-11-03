@@ -3,6 +3,8 @@ package game.plant;
 /**
  * Represents configuration details for a specific plant ability.
  * Each setting defines how frequently the ability occurs and its success probability.
+ *
+ * @author TAN YING BIN
  */
 public class PlantAbilitySetting {
     /**

@@ -6,6 +6,8 @@ import game.plant.WildAppleSprout;
 /**
  * Represents a wild apple seed item that can grow into a {@link WildAppleSprout}.
  * When successfully germinated, it replaces the ground with a new sprout.
+ *
+ * @author TAN YING BIN
  */
 public class WildAppleSeed extends Seed{
 
