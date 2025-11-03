@@ -5,6 +5,7 @@ import edu.monash.fit2099.engine.actors.Actor;
 import edu.monash.fit2099.engine.positions.GameMap;
 import edu.monash.fit2099.engine.positions.Location;
 import game.ground.Campfire;
+import game.time.TimeManager;
 
 /**
  * Action that allows an actor to light a campfire at their current location.
@@ -32,13 +33,8 @@ public class LightCampfireAction extends Action {
         Location location = map.locationOf(actor);
 
         // Check if it's daytime
-        if (game.time.TimeManager.getInstance().isNight()) {
+        if (TimeManager.getInstance().isNight()) {
             return actor + " can only light campfires during the day!";
-        }
-
-        // Prevent lighting multiple campfires in the same spot
-        if (location.getGround() instanceof Campfire) {
-            return "A campfire is already burning here!";
         }
 
         // Place campfire at current location
