@@ -10,6 +10,7 @@ import edu.monash.fit2099.engine.items.PickUpAction;
 import edu.monash.fit2099.engine.positions.Location;
 import game.action.*;
 import game.animal.Tameable;
+import game.api.APIManager;
 import game.ground.Fire;
 import game.interfaces.*;
 import game.weapon.GameWeaponItem;
@@ -182,6 +183,17 @@ public final class ActionInjector {
      */
     public static Action getAbsorbHealthAction(Actor target, int absorbHealthPoint, String direction){
         return new AbsorbHealthAction(target,absorbHealthPoint,direction);
+    }
+
+    /**
+     * Creates a {@link TriviaChallengeAction} that allows an actor to interact with the
+     * trivia system powered by an external API.
+     *
+     * @param apiManager    the {@link APIManager} responsible for managing registered API services
+     * @return  a new {@link TriviaChallengeAction} that performs a trivia interaction using the API
+     */
+    public static Action getTriviaChallengeAction(APIManager apiManager) {
+        return new TriviaChallengeAction(apiManager);
     }
 
 }

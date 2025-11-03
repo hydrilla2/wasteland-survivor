@@ -13,21 +13,21 @@
 Description for REQ5:
 We have two stateful creatures implemented for this requirement: Phoenix and Dragon.
 
-The Phoenix has three states that can be changed which are DestroyState,VerdantState and DrainingState. Each state can 
-be changed in predetermined ways, and the probability is 25% each for another two different states and 50% 
+The Phoenix has three states that can be changed which are DestroyState,VerdantState and DrainingState. Each state can
+be changed in predetermined ways, and the probability is 25% each for another two different states and 50%
 to remain this state.
 
 The effect for each State:
 
 DestroyState: Destroy the current ground which Phoenix is at to Dirt.
 
-VerdantState: Plants the current ground which Phoenix is at to HealingTree. If any actor walks to it, 
+VerdantState: Plants the current ground which Phoenix is at to HealingTree. If any actor walks to it,
 it will receive healing of 10 health for 3 turns(can be stacked)
 
-DrainingState: Phoenix has a new AbsorbHealthBehaviour that can absorb the health(50 health) 
+DrainingState: Phoenix has a new AbsorbHealthBehaviour that can absorb the health(50 health)
 from one of the nearest actors and regulate this health on its health point.
 
-The Dragon has three states that can be changed which are FireState,IceState and GrowState. 
+The Dragon has three states that can be changed which are FireState,IceState and GrowState.
 Each state can be changed in predetermined ways：
 
 The probability for each State:
@@ -40,7 +40,7 @@ GrowState: 50% each to other states
 
 The effect for each State:
 
-FireState: Ignite surroundings around it if no enemies are nearby(new IgniteSurroundingBehaviour), 
+FireState: Ignite surroundings around it if no enemies are nearby(new IgniteSurroundingBehaviour),
 apply burning effect to the target when attacking(3 damage per turn, last 5 turns)
 
 IceState: Apply frostbite effect to the target when attacking(minus 1 warmth per turn, last 5 turns)
@@ -48,24 +48,107 @@ IceState: Apply frostbite effect to the target when attacking(minus 1 warmth per
 GrowState: Restore health to max and increase max health by 5.
 
 # Assignment 3
+
+## REQ 2: REQ2: Animal Spawning II – Revenge of the Spawners
+The wilderness has evolved — new animals and environmental interactions reshape the survival landscape!
+This requirement expands the existing spawning system by introducing Crocodiles (<), the Swamp (~) ground type,
+and new contextual spawn effects for all major animals.
+
+It also enhances the YewBerryTree to become reactive, dropping berries when an actor approaches
+
+# OVERVIEW
+Adds a new Crocodile (<) species with poison and warmth mechanics.
+
+Introduces Swamp (~) terrain that only spawns animals when a nearby actor is detected.
+
+Extends existing animals (Deer, Bear, Wolf) with unique post-spawn effects using the new Spawning interface.
+
+Enhances YewBerryTree to dynamically drop fruit when an actor is near.
+
+# Behaviour summary
+Crocodile
+
+HP: 300  Warmth: starts at 55
+
+Intrinsic Weapon: Bite — 80 damage, 75% hit rate
+
+Special Effect: Poisons all adjacent actors for 3 turns (10 damage per turn) when spawned
+
+Spawn Locations: Meadows (Forest) and Tundra (Plains)
+
+Removed from the map once warmth reaches 0
+
+Swamp (~)
+
+New spawnable ground that activates only if an actor is nearby
+
+50% chance to spawn either a Deer or a Crocodile
+
+All spawned animals start poisoned for 10 turns (5 damage per turn)
+
+Deer
+Post-Spawn Effect: Spawns an Apple in one random adjacent tile
+
+Bear
+Post-Spawn Effect: Spawns YewBerries with a 50% chance in each adjacent exit
+
+Wolf
+Post-Spawn Effect: Grows a YewBerryTree in one random exit
+Trees grown by wolves are special — they drop berries immediately when an actor is near
+
+New Classes and Interfaces
+Swamp -New ground type implementing Spawnable; detects nearby actors before spawning animals.
+Crocodile -New animal subclass with poison and warmth systems; implements Spawning.
+Spawning -Interface defining post-spawn environmental effects for animals.
+
+
+# Test coverage summary
+-> Crocodile test
+-testCrocodile_BaseAttributes() (Typical)
+-Verifies Crocodile starts with correct base stats — display char <, warmth = 55, HP = 300.
+-testCrocodile_RemovedWhenWarmthZero() (Edge)
+-Tests the removal logic when warmth reaches 0 (boundary condition for unconsciousness).
+- testCrocodile_PoisonEffectDeals10DamagePerTurnFor3Turns() (Edge)
+   - Tests poison duration (3 turns) and cumulative damage accuracy.
+- testCrocodile_SpawnEffect_NoActorsNearby_NoPoisonApplied() (INvalid)
+   -  No nearby actors — should not throw or apply status.
+      -> Swamp Spawning Tests
+- testSwamp_SpawnsOnlyWhenActorNearby() (Typical) - Ensures swamps only spawn animals when at least one actor is nearby.
+- testSwamp_NoActorNearby_NoSpawnOccurs() (invalid)
+   - Confirms swamp does not spawn animals when trigger condition (nearby actor) is absent.
+
+-> Deer Spawning Tests
+- testDeer_SpawnsExactlyOneAppleInOneExit() (Typical)
+   - Validates that exactly one Apple (‘a’) spawns when a Deer appears.
+
+-> Bear Spawning Tests
+- testBear_SpawnsYewBerriesAround() (Typical)
+   - Checks 50% probability of spawning YewBerries (‘x’) around exits after a Bear spawn.
+
+-> Wolf Spawning & YewBerryTree Behaviour
+- testWolf_GrowsExactlyOneYewBerryTreeInOneExit() (Typical)
+   - Verifies exactly one mature YewBerryTree (‘Y’) grows after Wolf spawn.
+- testWolf_GrownYewBerryTreeDropsBerryWhenActorNearby() (Edge)
+   - Simulates an approaching actor to confirm the tree drops YewBerries (‘x’) contextually (dynamic proximity trigger).
+
 ## REQ 3: Zombies In Winter!
 
 Oh, no! Zombies have taken over the World of our game, will our explorer survive such apocalypse in the harsh winter?
 
 Now, there will be zombies in the game, where zombie can be in different types(currently Tank and Infector).
 
-Some type of zombie attack from their intrinsic weapon are infectious(implements Infectious), 
+Some type of zombie attack from their intrinsic weapon are infectious(implements Infectious),
 that can infect other actor. Do note that not all zombie types have infectious weapons.
 
 Currently in this requirement, we only have ZombieBIte as their intrinsic weapon
 (but future zombie type may have other weapon instead).
 
-When zombies that have infectious weapon attacks successfully, 
+When zombies that have infectious weapon attacks successfully,
 they will infect other actor with their virus(as an infection status).
 Do note that infection status cannot be stacked, thus only one is possible on each actor.
 
 When actor is infected, each turn they will have chance to zombify(turn into zombie).
-Infection has duration thus won't last forever(actor might not turn if they're lucky). 
+Infection has duration thus won't last forever(actor might not turn if they're lucky).
 Note that the zombify chance and duration can be different based on zombie types.
 
 Edit: this part is now a new class(Zombification) to split responsibility, where it implements
@@ -80,12 +163,12 @@ Here is a brief description of each concrete class I mentioned throughout this r
 Zombie Bite: has base damage of 10 with 80% hit rate, can infect other actor when attacking
 (Zombify Chance and duration are given by the zombie type)
 
-Zombie Tank: has 300 hp, use zombie bite to attack 
-that infects other actor with 50% zombify chance that last 3 turns. 
+Zombie Tank: has 300 hp, use zombie bite to attack
+that infects other actor with 50% zombify chance that last 3 turns.
 Its display character is 'Z'
 
-Zombie Infector: has 100 hp, use zombie bite to attack 
-that infects other actor with 80% zombify chance that last 8 turns. 
+Zombie Infector: has 100 hp, use zombie bite to attack
+that infects other actor with 80% zombify chance that last 8 turns.
 Its display character is 'z'
 
 New classes:
@@ -182,6 +265,128 @@ DayNightDisplay: Helper class that shows the current time phase symbol in the ga
 LightCampfireAction: Action that places Campfire at Explorer's location. Only available during daytime.
 
 New classes: High-level class: TimeManager, DayNightDisplay Low-level classes: Campfire, Ash (ground types); LightCampfireAction (action)
+
+## Req 5: The Mystery Scholar
+
+In the quiet corners of the world, a mysterious figure known only as The Scholar appears without warning.
+Cloaked in flowing robes and carrying ancient scrolls, he roams the lands of Forest, Plains, and beyond,
+seeking curious adventurers who crave wisdom more than wealth.
+
+When the player encounters The Scholar and chooses to speak with him, he poses a trivia question — not from
+the world of the game, but from the real world, fetched live through the Open Trivia Database (Open Trivia DB API).
+
+Each question is random, unpredictable, and drawn from a vast collection of global knowledge.
+The player must think carefully before answering — for The Scholar rewards intelligence but punishes ignorance.
+
+**Gameplay Flow**
+1. **Encounter**
+    - The *Mystery Scholar* spawns on the game maps.
+    - When the player interacts, the game fetches a live trivia question using the Open Trivia DB API.
+    - The question includes multiple-choice answers shown in the console.
+
+2. **Challenge**
+    - The player selects an answer.
+    - The system compares it with the correct answer returned by the API.
+
+3. **Outcome** (handled by `TriviaRewardSystem`)
+    - **Correct Answer:**  
+      The Scholar smiles and offers a choice:
+        - Recover 10 Health Points
+
+    - **Incorrect Answer:**  
+      The Scholar frowns and lets the player choose their punishment:
+        - Lose 5 Health Points
+
+The following provides a summary of each new classes introduced in this requirement:
+
+**Interface - ExternalAPIService<T>:**
+An abstraction for any external API integration in the game.
+It handle communication with an external API, fetch and parse data into a usable format, and report status/failure to the game.
+It is generic, so we can plug any data type (T) — a weather report, a joke, or even a JSON string.
+
+**High-level class - APIManager:**
+Acts as a controller that manages all API services and exposes results to the game entities.
+The game interacts only with this class, not individual APIs.
+
+**TriviaAPIService:**
+Implements ExternalAPIService<TriviaQuestion>
+Connects to Open Trivia DB, manages session tokens, caching, and JSON parsing.
+
+**Interface - APINetworkClient:**
+Abstracts HTTP/JSON fetching logic from the service.
+
+**TriviaNetworkClient:**
+Implements APINetworkClient.
+Perform real API requests.
+
+**Interface - DataParser<T>:**
+Interface defining how to decode raw API responses into usable objects.
+
+**TriviaParser:**
+Implements DataParser.
+Converts JSON data into a list of TriviaQuestion objects.
+
+**TriviaQuestion:**
+Holds question, options, and correct answer.
+
+**MysteryScholar:**
+Extends Actor.
+NPC that will trigger trivia challenge by calling TriviaChallengAction.
+
+**TriviaChallengAction:**
+Extends Action.
+Handles the question, user input, and outcome.
+
+**TriviaRewardSystem:**
+Handles the application of rewards and punishments for trivia outcomes.
+
+**Interface - EffectStrategy:**
+Defines common method applyEffect(Actor actor) for RewardStrategy and PunishmentStrategy
+
+**Interface - RewardStrategy:**
+Extends EffectStrategy.
+To apply a positive effect when the player answers correctly.
+
+**Interface - PunishmentStrategy:**
+Extends EffectStrategy.
+To apply a negative effect when the player answers wrongly.
+
+**HealReward:**
+Implements RewardStrategy.
+Processing health increase.
+
+**HealthLossPunishment:**
+Implements PunishmentStrategy.
+Processing health decrease.
+
+**How API Integration Works**
+
+API Source
+- API Used: Open Trivia DB
+- Access Type: Public, no API key required (keyless)
+- Request Example: https://opentdb.com/api.php?amount=10&category=9&difficulty=easy&encode=url3986
+
+Integration Steps
+1. When the Scholar interacts with the player, the game triggers TriviaChallengeAction.
+2. TriviaChallengeAction calls APIManager, which delegates to TriviaAPIService.
+3. TriviaAPIService:
+    - Fetches trivia questions using TriviaNetworkClient.
+    - Parses them using TriviaParser into TriviaQuestion objects.
+    - Caches them locally to minimize API calls.
+4. The chosen question is displayed to the player, and their response determines whether a reward or punishment is applied via the Effect Strategy system.
+
+**How to Run**
+1. Run the game. The Mystery Scholar will spawn on the map.
+2. Every 5 turn, interact with the scholar to trigger a live trivia challenge.
+3. Answer the question and observe the outcome.
+
+**Unittest**
+
+TriviaAPIServiceTest:
+- Normal case: Successfully fetches and parses questions
+- Edge case: Token exhausted (response code 4) triggers reset
+- Failure case: Network failure returns fallback question without crash
+
 
 ## Contribution Log:
 https://docs.google.com/spreadsheets/d/16ePII8UrmL9jQURRNBG12nkbc75r4hQvJ4nVbP08CKc/edit?gid=1582995291#gid=1582995291

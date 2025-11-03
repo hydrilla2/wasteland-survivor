@@ -55,12 +55,6 @@ public class Swamp extends Ground implements Spawnable {
     protected final int POISON_DURATION = 10;
 
     /**
-     * Number of turns between spawn attempts.
-     */
-    protected final int TURN = 1;
-
-
-    /**
      * Probability (in percentage) that an animal will spawn at each spawn check.
      * Set to {@code 100}, meaning animals always spawn when the turn condition is met.
      */

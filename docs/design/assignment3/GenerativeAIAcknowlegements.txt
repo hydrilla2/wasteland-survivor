@@ -1,0 +1,3 @@
+I used ChatGPT (https://chatgpt.com/) to generate the code for fetching data
+from API and unittest for testing API functionality. Then, I modified it to be
+more follow to OOP.

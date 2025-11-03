@@ -61,6 +61,7 @@ public class Wolf extends Animal {
         Plant yewBerryTree = new YewBerryTree(plantType, MapRegister.getMapType(location.map()));
         if (yewBerryTree != null) {
             chosen.setGround(yewBerryTree);
+            display.println("A mature yew berry tree has been spawned at " + chosen);
         }
     }
 

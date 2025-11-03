@@ -15,7 +15,5 @@ public class Bite extends IntrinsicWeapon {
      */
     public Bite(int damage, String verb, int hitRate, String name){
         super(damage, verb, hitRate, name);
-    //public Bite() {
-      //  super(50, "bites", 50, "bite");
     }
 }
