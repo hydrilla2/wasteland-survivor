@@ -410,10 +410,19 @@ Integration Steps
 **Unittest**
 
 TriviaAPIServiceTest:
-- Normal case: Successfully fetches and parses questions
-- Edge case: Token exhausted (response code 4) triggers reset
-- Failure case: Network failure returns fallback question without crash
+- Normal case: testFetchDataReturnsQuestionOnSuccess()
 
+   Successfully fetches and parses questions
+
+- Edge case: testTokenResetTriggeredWhenResponseCodeIsFour()
+
+   Token exhausted (response code 4) triggers reset
+   
+- Failure case: testFetchDataReturnsFallbackOnFailure()
+
+   Network failure returns fallback question without crash
+
+Refer javadoc in TriviaAPIServiceTest for more details.
 
 ## Contribution Log:
 https://docs.google.com/spreadsheets/d/16ePII8UrmL9jQURRNBG12nkbc75r4hQvJ4nVbP08CKc/edit?gid=1582995291#gid=1582995291
